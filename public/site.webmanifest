@@ -1,0 +1,17 @@
+{
+  "name": "Abtel Cloud Services",
+  "short_name": "Abtel",
+  "description": "Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#fe422f",
+  "icons": [
+    {
+      "src": "/uploads/acs-fav-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
