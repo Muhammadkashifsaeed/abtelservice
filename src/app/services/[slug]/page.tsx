@@ -2,7 +2,8 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import ServiceDetailClient from './ServiceDetailClient';
 import JsonLd from '@/components/JsonLd';
-import { getServiceSchema, getBreadcrumbSchema, siteUrl, brand } from '@/lib/structured-data';
+import { getServiceSchema, getBreadcrumbSchema, brand } from '@/lib/structured-data';
+import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
 
 export async function generateStaticParams() {
   const { services } = await import('@/lib/site.json');
@@ -14,7 +15,8 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   const s = services.find(x => x.slug === params.slug);
   if (!s) return { title: 'Service Not Found' };
   
-  const pageUrl = `${siteUrl}/services/${params.slug}`;
+  const siteUrl = getSiteUrl();
+  const pageUrl = getCanonicalUrl(`/services/${params.slug}`);
   const title = s.meta_title || `${s.title} | ${brand}`;
   const description = s.meta_description || s.summary;
 
@@ -30,7 +32,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       locale: 'en_US',
       images: [
         {
-          url: s.cover_image || '/uploads/og-image.png',
+          url: s.cover_image || '/uploads/contact.webp',
           width: 1200,
           height: 630,
           alt: `${s.title} - ${brand}`,
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       card: 'summary_large_image',
       title,
       description,
-      images: [s.cover_image || '/uploads/og-image.png'],
+      images: [s.cover_image || '/uploads/contact.webp'],
     },
     alternates: {
       canonical: pageUrl,
@@ -58,12 +60,13 @@ export default function ServiceDetail({ params }) {
   }
 
   const others = services.filter(x => x.id !== s.id);
-  const pageUrl = `${siteUrl}/services/${params.slug}`;
+  const siteUrl = getSiteUrl();
+  const pageUrl = getCanonicalUrl(`/services/${params.slug}`);
 
   return (
     <>
       <JsonLd data={getServiceSchema({ title: s.title, description: s.summary, url: pageUrl, image: s.cover_image, provider: brand })} />
-      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Services', url: `${siteUrl}/services` }, { name: s.title, url: pageUrl }])} />
+      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Services', url: getCanonicalUrl('/services') }, { name: s.title, url: pageUrl }])} />
       <ServiceDetailClient service={s} others={others} />
     </>
   );

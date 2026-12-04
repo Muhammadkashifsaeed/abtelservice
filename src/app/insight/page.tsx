@@ -1,43 +1,47 @@
 import { Metadata } from 'next';
 import InsightClient from './InsightClient';
 import JsonLd from '@/components/JsonLd';
-import { getWebPageSchema, getBreadcrumbSchema, siteUrl, brand } from '@/lib/structured-data';
+import { getWebPageSchema, getBreadcrumbSchema, brand } from '@/lib/structured-data';
+import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl();
+const canonicalUrl = getCanonicalUrl('/insight');
 
 export const metadata: Metadata = {
-  title: 'Insight',
-  description: 'Practical articles on websites, SEO, AI, apps and lead generation from the Abtel Cloud Services team.',
+  title: 'Insights | SEO, AI, Web Dev & Digital Growth Articles',
+  description: 'Practical articles on websites, digital marketing, apps, e-commerce, design, and integrations from the Abtel Cloud Services team.',
   openGraph: {
-    title: 'Insight | Abtel Cloud Services',
-    description: 'Practical articles on websites, SEO, AI, apps and lead generation from the Abtel Cloud Services team.',
-    url: `${siteUrl}/insight`,
+    title: 'Insights | SEO, AI, Web Dev & Digital Growth Articles',
+    description: 'Practical articles on websites, digital marketing, apps, e-commerce, design, and integrations from the Abtel Cloud Services team.',
+    url: canonicalUrl,
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-    images: [
+  images: [
       {
-        url: '/uploads/og-image.png',
+        url: '/uploads/contact.webp',
         width: 1200,
         height: 630,
-        alt: 'Abtel Cloud Services - Insights & Articles',
+        alt: 'Abtel Cloud Services - Expert Insights & Articles',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Insight | Abtel Cloud Services',
-    description: 'Practical articles on websites, SEO, AI, apps and lead generation from the Abtel Cloud Services team.',
-    images: ['/uploads/og-image.png'],
+    title: 'Insights | SEO, AI, Web Dev & Digital Growth Articles',
+    description: 'Practical articles on websites, digital marketing, apps, e-commerce, design, and integrations from the Abtel Cloud Services team.',
+    images: ['/uploads/contact.webp'],
   },
   alternates: {
-    canonical: `${siteUrl}/insight`,
+    canonical: canonicalUrl,
   },
 };
 
 export default function Insight() {
   return (
     <>
-      <JsonLd data={getWebPageSchema({ title: 'Insight', description: 'Practical articles on websites, SEO, AI, apps and lead generation from the Abtel Cloud Services team.', url: `${siteUrl}/insight` })} />
-      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Insight', url: `${siteUrl}/insight` }])} />
+      <JsonLd data={getWebPageSchema({ title: 'Insights | SEO, AI, Web Dev & Digital Growth Articles', description: 'Practical articles on websites, digital marketing, apps, e-commerce, design, and integrations from the Abtel Cloud Services team.', url: canonicalUrl })} />
+      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Insights', url: canonicalUrl }])} />
       <InsightClient />
     </>
   );

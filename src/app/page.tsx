@@ -7,7 +7,11 @@ import Process from '@/components/home/Process';
 import SelectedWork from '@/components/home/SelectedWork';
 import Reading from '@/components/home/Reading';
 import JsonLd from '@/components/JsonLd';
-import { getLocalBusinessSchema, getBreadcrumbSchema, siteUrl, brand } from '@/lib/structured-data';
+import { getLocalBusinessSchema, getBreadcrumbSchema, brand } from '@/lib/structured-data';
+import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl();
+const canonicalUrl = getCanonicalUrl('');
 
 export const metadata: Metadata = {
   title: 'IT Services & Website Development Company | Abtel Cloud Services',
@@ -33,9 +37,9 @@ export const metadata: Metadata = {
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-    images: [
+  images: [
       {
-        url: '/uploads/og-image.png',
+        url: '/uploads/contact.webp',
         width: 1200,
         height: 630,
         alt: 'Abtel Cloud Services - IT Services & Website Development',
@@ -46,10 +50,10 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'IT Services & Website Development Company | Abtel Cloud Services',
     description: 'Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software. Free consultation.',
-    images: ['/uploads/og-image.png'],
+    images: ['/uploads/contact.webp'],
   },
   alternates: {
-    canonical: siteUrl,
+    canonical: canonicalUrl,
   },
 };
 

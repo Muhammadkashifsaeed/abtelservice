@@ -1,43 +1,47 @@
 import { Metadata } from 'next';
 import NewsClient from './NewsClient';
 import JsonLd from '@/components/JsonLd';
-import { getWebPageSchema, getBreadcrumbSchema, siteUrl, brand } from '@/lib/structured-data';
+import { getWebPageSchema, getBreadcrumbSchema, brand } from '@/lib/structured-data';
+import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl();
+const canonicalUrl = getCanonicalUrl('/news');
 
 export const metadata: Metadata = {
-  title: 'News',
-  description: 'Updated briefs on AI search, performance, SEO, and digital growth — each with a link to the official source.',
+  title: 'Tech News | AI Search, Core Web Vitals, SEO Updates',
+  description: 'Curated industry news on AI search updates, Core Web Vitals, Google algorithm changes, and digital marketing trends. Verified sources with expert commentary.',
   openGraph: {
-    title: 'News | Abtel Cloud Services',
-    description: 'Updated briefs on AI search, performance, SEO, and digital growth — each with a link to the official source.',
-    url: `${siteUrl}/news`,
+    title: 'Tech News | AI Search, Core Web Vitals, SEO Updates',
+    description: 'Curated industry news on AI search updates, Core Web Vitals, Google algorithm changes, and digital marketing trends. Verified sources with expert commentary.',
+    url: canonicalUrl,
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-    images: [
+  images: [
       {
-        url: '/uploads/og-image.png',
+        url: '/uploads/contact.webp',
         width: 1200,
         height: 630,
-        alt: 'Abtel Cloud Services - Industry News',
+        alt: 'Abtel Cloud Services - Industry News & Updates',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'News | Abtel Cloud Services',
-    description: 'Updated briefs on AI search, performance, SEO, and digital growth — each with a link to the official source.',
-    images: ['/uploads/og-image.png'],
+    title: 'Tech News | AI Search, Core Web Vitals, SEO Updates',
+    description: 'Curated industry news on AI search updates, Core Web Vitals, Google algorithm changes, and digital marketing trends. Verified sources with expert commentary.',
+    images: ['/uploads/contact.webp'],
   },
   alternates: {
-    canonical: `${siteUrl}/news`,
+    canonical: canonicalUrl,
   },
 };
 
 export default function News() {
   return (
     <>
-      <JsonLd data={getWebPageSchema({ title: 'News', description: 'Updated briefs on AI search, performance, SEO, and digital growth — each with a link to the official source.', url: `${siteUrl}/news` })} />
-      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'News', url: `${siteUrl}/news` }])} />
+      <JsonLd data={getWebPageSchema({ title: 'Tech News | AI Search, Core Web Vitals, SEO Updates', description: 'Curated industry news on AI search updates, Core Web Vitals, Google algorithm changes, and digital marketing trends. Verified sources with expert commentary.', url: canonicalUrl })} />
+      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'News', url: canonicalUrl }])} />
       <NewsClient />
     </>
   );

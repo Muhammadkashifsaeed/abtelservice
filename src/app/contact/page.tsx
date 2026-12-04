@@ -1,35 +1,39 @@
 import { Metadata } from 'next';
 import ContactClient from './ContactClient';
 import JsonLd from '@/components/JsonLd';
-import { getLocalBusinessSchema, getBreadcrumbSchema, siteUrl, brand } from '@/lib/structured-data';
+import { getLocalBusinessSchema, getBreadcrumbSchema, brand } from '@/lib/structured-data';
+import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl();
+const canonicalUrl = getCanonicalUrl('/contact');
 
 export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Email, call or WhatsApp Abtel Cloud Services in San Antonio, Texas to start your website, app, marketing, e-commerce, design, or integration project.',
+  title: 'Contact Us | Free Consultation, San Antonio, TX',
+  description: 'Start your project with Abtel Cloud Services. Email sales@abtelcloudservices.com, call +1 800 484 4204, or WhatsApp. Web dev, mobile apps, Shopify, SEO, custom software. San Antonio, TX.',
   openGraph: {
-    title: 'Contact | Abtel Cloud Services',
-    description: 'Email, call or WhatsApp Abtel Cloud Services in San Antonio, Texas to start your website, app, marketing, e-commerce, design, or integration project.',
-    url: `${siteUrl}/contact`,
+    title: 'Contact Us | Free Consultation, San Antonio, TX',
+    description: 'Start your project with Abtel Cloud Services. Email sales@abtelcloudservices.com, call +1 800 484 4204, or WhatsApp. Web dev, mobile apps, Shopify, SEO, custom software. San Antonio, TX.',
+    url: canonicalUrl,
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-    images: [
+  images: [
       {
-        url: '/uploads/og-image.png',
+        url: '/uploads/contact.webp',
         width: 1200,
         height: 630,
-        alt: 'Contact Abtel Cloud Services',
+        alt: 'Contact Abtel Cloud Services - Free Consultation',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact | Abtel Cloud Services',
-    description: 'Email, call or WhatsApp Abtel Cloud Services in San Antonio, Texas to start your website, app, marketing, e-commerce, design, or integration project.',
-    images: ['/uploads/og-image.png'],
+    title: 'Contact Us | Free Consultation, San Antonio, TX',
+    description: 'Start your project with Abtel Cloud Services. Email sales@abtelcloudservices.com, call +1 800 484 4204, or WhatsApp. Web dev, mobile apps, Shopify, SEO, custom software. San Antonio, TX.',
+    images: ['/uploads/contact.webp'],
   },
   alternates: {
-    canonical: `${siteUrl}/contact`,
+    canonical: canonicalUrl,
   },
 };
 
@@ -37,7 +41,7 @@ export default function Contact() {
   return (
     <>
       <JsonLd data={getLocalBusinessSchema()} />
-      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Contact', url: `${siteUrl}/contact` }])} />
+      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Contact', url: canonicalUrl }])} />
       <ContactClient />
     </>
   );

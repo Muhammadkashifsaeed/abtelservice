@@ -1,6 +1,5 @@
 import { MetadataRoute } from 'next';
-
-const siteUrl = 'https://abtelcloudservices.com';
+import { PRODUCTION_SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -19,21 +18,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/consultation',
   ].map((route) => ({
-    url: `${siteUrl}${route}`,
+    url: `${PRODUCTION_SITE_URL}${route}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,
     priority: route === '' ? 1 : 0.8,
   }));
 
   const serviceRoutes = services.map((service) => ({
-    url: `${siteUrl}/services/${service.slug}`,
+    url: `${PRODUCTION_SITE_URL}/services/${service.slug}`,
     lastModified: new Date(),
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
   const insightRoutes = insights.map((insight) => ({
-    url: `${siteUrl}/insight/${insight.slug}`,
+    url: `${PRODUCTION_SITE_URL}/insight/${insight.slug}`,
     lastModified: new Date(insight.published_at),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
