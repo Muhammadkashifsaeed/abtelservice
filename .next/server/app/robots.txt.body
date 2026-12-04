@@ -1,0 +1,9 @@
+User-Agent: *
+Allow: /
+Disallow: /api/
+Disallow: /_next/
+Disallow: /static/
+Disallow: /private/
+
+Host: https://abtelcloudservices.com
+Sitemap: https://abtelcloudservices.com/sitemap.xml

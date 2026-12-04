@@ -1,0 +1,15 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/robots.txt/route": "app/robots.txt/route.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js",
+  "/consultation/page": "app/consultation/page.js",
+  "/news/page": "app/news/page.js",
+  "/contact/page": "app/contact/page.js",
+  "/insight/page": "app/insight/page.js",
+  "/about/page": "app/about/page.js",
+  "/page": "app/page.js",
+  "/work/page": "app/work/page.js",
+  "/services/page": "app/services/page.js",
+  "/services/[slug]/page": "app/services/[slug]/page.js",
+  "/insight/[slug]/page": "app/insight/[slug]/page.js"
+}

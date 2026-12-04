@@ -1,0 +1,924 @@
+{
+  "content": {
+    "settings.email": "sales@abtelcloud.com",
+    "settings.phone": "+1 800 484 4204",
+    "settings.whatsapp": "18004844204",
+    "settings.whatsapp_greeting": "Hi Abtel Cloud Services! I would like a free consultation.",
+    "settings.address": "San Antonio, Texas",
+    "settings.whatsapp_float": true,
+    "settings.brand": "Abtel Cloud Services",
+    "settings.brand_short": "Abtel",
+    "settings.logo": "/uploads/acs-logo.avif",
+    "settings.logo_dark": "/uploads/white-acs-logo.avif",
+    "settings.favicon": "/uploads/acs-fav-icon.png",
+    "settings.accent": "#fe422f",
+    "settings.instagram": "https://www.instagram.com/abtelcloud/",
+    "settings.facebook": "",
+    "settings.linkedin": "",
+    "home.hero.title": "IT services & website development that win clients",
+    "home.hero.cta": "Explore",
+    "home.hero.eyebrow": "Digital engineering studio",
+    "home.hero.text": "Professional IT services and website development that turn visitors into clients.",
+    "home.statement.text": "We design, engineer and grow websites, stores, apps and AI tools — with clear outcomes, modern delivery and agency-level craft.",
+    "home.statement.link_label": "What we do",
+    "home.statement.link_text": "Our services",
+    "home.journey.prefix": "Service",
+    "home.journey.link": "View service",
+    "home.build.title": "How we build",
+    "home.build.lead": "An agile, end-to-end development life cycle engineered for speed, transparency and reliability.",
+    "home.build.note": "Six stages, from first call to long-term support. You always know what happens next.",
+    "home.build.stages": [
+      {
+        "title": "Discovery",
+        "subtitle": "Scope, system specs, tech stack",
+        "text": "We analyze project requirements, design the database schema, map user flows, and define scalable system architecture before writing code."
+      },
+      {
+        "title": "UI/UX",
+        "subtitle": "Figma mockups, design system, prototypes",
+        "text": "We craft high-level visual interfaces, micro-animations, and responsive component design systems that wow clients."
+      },
+      {
+        "title": "Engineering",
+        "subtitle": "Full-stack React, MERN, Electron, APIs",
+        "text": "Clean, modular software development using modern frameworks (React, Next.js, Node, Flutter, Electron, Tauri) with clean REST/GraphQL APIs."
+      },
+      {
+        "title": "QA & security",
+        "subtitle": "Automation, Core Web Vitals, security audit",
+        "text": "Comprehensive end-to-end testing, vulnerability scanning, speed tuning, and Core Web Vitals optimization."
+      },
+      {
+        "title": "Cloud handoff",
+        "subtitle": "CI/CD pipelines, AWS / Vercel, SSL",
+        "text": "Automated CI/CD deployment to cloud servers with zero downtime, SSL certificates, custom domain setup, and production monitoring."
+      },
+      {
+        "title": "Maintenance",
+        "subtitle": "Monitoring, analytics, feature updates",
+        "text": "Continuous server health checks, uptime tracking, performance analytics, and rapid feature updates as your client base scales."
+      }
+    ],
+    "home.process.wordmark": "A process clients trust",
+    "home.process.title": "Discover. Build. Grow.",
+    "home.process.text": "Clear stages from discovery to launch — so stakeholders always know what happens next.",
+    "home.process.phases": [
+      {
+        "title": "Discover",
+        "text": "We clarify goals, audience, offers, and competition — so every decision serves growth."
+      },
+      {
+        "title": "Design & Build",
+        "text": "Premium UI, robust engineering, and conversion hooks crafted into a shippable product."
+      },
+      {
+        "title": "Launch & Grow",
+        "text": "Go-live with SEO, content, and optimization loops that keep momentum after launch."
+      }
+    ],
+    "home.work.title": "Selected work",
+    "home.work.link": "All work",
+    "home.insight.title": "Latest insights",
+    "home.insight.link": "All insights",
+    "home.news.title": "Industry news",
+    "home.news.link": "More industry news",
+    "home.seo.title": "IT Services & Website Development Company | Abtel Cloud Services",
+    "home.seo.description": "Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software. Free consultation.",
+    "services.hero.title": "Services built to impress",
+    "services.hero.text": "Original, premium delivery across web, mobile, e-commerce, design, and integrations — designed to catch serious clients and convert interest into projects.",
+    "services.details": "View full details",
+    "services.label.why": "Why clients choose this service",
+    "services.label.outcomes": "Business outcomes",
+    "services.label.deliverables": "What we deliver",
+    "services.label.technologies": "Technologies we use",
+    "services.label.form": "Start your project",
+    "services.label.form_text": "Share your goals. We respond with a clear next step — and you can continue on WhatsApp anytime.",
+    "services.label.more": "More services",
+    "services.seo.title": "IT Services & Website Development | Abtel Cloud Services",
+    "services.seo.description": "Web development, mobile apps, digital marketing, e-commerce, UI/UX design, and API integrations from Abtel Cloud Services. Free consultation.",
+    "work.hero.title": "Work that feels agency-grade",
+    "work.hero.text": "Selected outcomes across our services — crafted to look premium and drive measurable business results.",
+    "work.visit": "Visit project",
+    "work.seo.title": "Our Work | Abtel Cloud Services",
+    "work.seo.description": "Selected projects across web development, mobile apps, digital marketing, e-commerce, UI/UX design, and API integrations by Abtel Cloud Services.",
+    "insight.hero.title": "Ideas that rank and convert",
+    "insight.hero.text": "Practical articles from our team on web, apps, marketing, e-commerce, design, and integrations.",
+    "insight.submit_link": "Contribute an insight",
+    "insight.back": "All insights",
+    "insight.more": "Keep reading",
+    "insight.submit.title": "Add your insight",
+    "insight.submit.text": "Write with a clear topic. Publish under your name or stay anonymous — our team reviews every article before it goes live.",
+    "insight.submit.field_title": "Title",
+    "insight.submit.field_topic": "Topic (optional)",
+    "insight.submit.field_body": "Your insight",
+    "insight.submit.field_name": "Your name (leave empty to stay anonymous)",
+    "insight.submit.field_email": "Your email (optional, never published)",
+    "insight.submit.button": "Submit for approval",
+    "insight.submit.success": "Thank you. Your article is waiting for review.",
+    "insight.seo.title": "Insight — Web, SEO, AI & App Articles | Abtel Cloud Services",
+    "insight.seo.description": "Practical articles on websites, digital marketing, apps, e-commerce, design, and integrations from the Abtel Cloud Services team.",
+    "news.hero.title": "Trends that shape IT & web",
+    "news.hero.text": "Short original summaries of public industry trends — each with a link to the official or primary source.",
+    "news.takeaway": "Takeaway",
+    "news.source": "Read source",
+    "news.seo.title": "Industry News — IT, Web & Digital Trends | Abtel Cloud Services",
+    "news.seo.description": "Updated briefs on AI search, performance, SEO, and digital growth — each with a link to the official source.",
+    "about.hero.title": "A studio built to help brands look premium",
+    "about.hero.text": "Abtel Cloud Services combines creative taste with technical discipline — so your digital presence does more than exist. It wins trust and converts.",
+    "about.approach.title": "Premium work with practical outcomes",
+    "about.approach.text": "Abtel Cloud Services builds websites, apps, digital marketing, e-commerce, design, and integrations that look premium and convert.\n\nWe partner with founders and businesses that want original work — not template mediocrity. Discovery, delivery, and iteration keep every project clear and accountable.",
+    "about.approach.image": "/uploads/about.webp",
+    "about.principles.title": "Principles that guide every build",
+    "about.principles.items": [
+      {
+        "title": "Craft first",
+        "text": "Design and engineering that feel intentional — never template-default."
+      },
+      {
+        "title": "Clear delivery",
+        "text": "Discovery, milestones, and accountable handoffs on every project."
+      },
+      {
+        "title": "Growth mindset",
+        "text": "SEO, content, and conversion baked into how we build."
+      }
+    ],
+    "about.founder.title": "Founder",
+    "about.founder.role": "Founder",
+    "about.founder.text": "Abtel Cloud Services is led with a focus on premium digital craft — websites, apps, marketing, e-commerce, design, and integrations that help brands look sharp and win clients.\n\nFrom strategy through launch, the studio is built around clear communication, modern delivery, and results you can measure.",
+    "about.founder.image": "/uploads/img1.png",
+    "about.process.title": "How we deliver",
+    "about.seo.title": "About | Abtel Cloud Services",
+    "about.seo.description": "Meet Abtel Cloud Services, the studio in San Antonio building websites, apps, marketing, e-commerce, design, and integrations for brands that want to look premium and win clients.",
+    "contact.hero.title": "Let's build your next winning project",
+    "contact.hero.text": "Share the brief. We read every message — and you can continue instantly on WhatsApp.",
+    "contact.label.email": "Email",
+    "contact.label.phone": "Phone",
+    "contact.label.whatsapp": "WhatsApp",
+    "contact.label.whatsapp_link": "Open a chat",
+    "contact.label.address": "Studio",
+    "contact.form_title": "Send a message",
+    "consultation.hero.title": "Free consultation",
+    "consultation.hero.text": "Share your goals for website development, mobile apps, digital marketing, e-commerce, UI/UX design, or API integrations. We reply with a clear next-step plan — usually within one business day.",
+    "consultation.benefits_title": "What you get",
+    "consultation.benefits": [
+      {
+        "text": "A short discovery call or written reply on your goals"
+      },
+      {
+        "text": "Recommended stack and scope for your budget"
+      },
+      {
+        "text": "Rough timeline and next milestones"
+      },
+      {
+        "text": "No pressure — free advice whether you hire us or not"
+      }
+    ],
+    "consultation.form_title": "Request your free consultation",
+    "form.name": "Name",
+    "form.email": "Email",
+    "form.phone": "Phone / WhatsApp (optional)",
+    "form.service": "Service",
+    "form.service_general": "General inquiry",
+    "form.message": "Message",
+    "form.message_hint": "Tell us about your project goals, timeline, and budget.",
+    "form.button": "Send message",
+    "form.sending": "Sending...",
+    "form.success": "Thank you. Your message has reached us and we will reply soon.",
+    "contact.seo.title": "Contact | Abtel Cloud Services",
+    "contact.seo.description": "Email, call or WhatsApp Abtel Cloud Services in San Antonio, Texas to start your website, app, marketing, e-commerce, design, or integration project.",
+    "consultation.seo.title": "Free Consultation — IT & Website Development | Abtel Cloud Services",
+    "consultation.seo.description": "Book a free, no-obligation consultation. Tell us your goal and get a clear next-step plan.",
+    "nav.home": "Home",
+    "nav.services": "Services",
+    "nav.work": "Our Work",
+    "nav.insight": "Insight",
+    "nav.news": "News",
+    "nav.about": "About",
+    "nav.contact": "Contact",
+    "nav.consultation": "Free consultation",
+    "cta.title": "Book a free consultation",
+    "cta.text": "No obligation — tell us your goal and get a clear next-step plan.",
+    "cta.button": "Start a project",
+    "cta.whatsapp": "Chat on WhatsApp",
+    "footer.availability": "Available for web, mobile, marketing, e-commerce, design & integration projects",
+    "footer.copyright": "Abtel Cloud Services. All rights reserved.",
+    "notfound.title": "This page doesn't exist",
+    "notfound.text": "The link may be old or mistyped.",
+    "notfound.link": "Go to the home page"
+  },
+  "services": [
+    {
+      "id": 1,
+      "title": "Web Development",
+      "short_title": "Web Development",
+      "slug": "web-development",
+      "summary": "Modern websites and web platforms — built to convert visitors into paying clients.",
+      "intro": "Your website is often the first sales conversation. Abtel Cloud Services builds modern, SEO-ready sites and web apps that reflect brand authority and convert traffic into leads. From polished marketing pages to full-stack platforms, we combine strategy, design, and engineering so your digital presence works as hard as your team.",
+      "why": "We craft high-performing websites and web platforms that look premium, load fast, and guide every visitor toward action — inquiry, booking, or purchase.",
+      "benefits": [
+        "Conversion-focused UI/UX that builds trust",
+        "Mobile-first responsive builds",
+        "Technical SEO & Core Web Vitals ready",
+        "Secure, scalable MERN / modern architecture",
+        "CMS or admin options when you need control",
+        "Launch support + post-go-live checklist"
+      ],
+      "outcomes": [
+        "A website that feels premium on every device",
+        "Faster load times that keep bounce rates low",
+        "SEO structure ready for Google indexing",
+        "Clear CTAs that turn attention into inquiries"
+      ],
+      "deliverables": [
+        "Discovery workshop & conversion roadmap",
+        "UI/UX design system & responsive layouts",
+        "Frontend + backend development",
+        "Performance, security & SEO handoff"
+      ],
+      "technologies": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Vue.js",
+        "Laravel",
+        "WordPress",
+        "TypeScript",
+        "Tailwind",
+        "Vite",
+        "PostgreSQL"
+      ],
+      "cta_label": "Transform Your Website",
+      "image": "/uploads/web-main.webp",
+      "gallery": [
+        "/uploads/web-g1.webp",
+        "/uploads/web-g2.webp"
+      ],
+      "scene": "browser",
+      "meta_title": "",
+      "meta_description": "",
+      "is_active": true,
+      "sort_order": 10,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 2,
+      "title": "Mobile App Development",
+      "short_title": "Mobile Apps",
+      "slug": "mobile-app-development",
+      "summary": "Modern app interfaces — polished, native-feel experiences that retain users.",
+      "intro": "A great app does more than look good — it removes friction. We design and develop Flutter and native-ready applications that help customers book, buy, learn, or engage in a few taps. You get clear scopes, sprint visibility, and an app that is ready for store submission and real-world usage.",
+      "why": "From MVP to production, we ship mobile experiences with elegant UX, solid architecture, and reliable performance across Android and iOS ecosystems.",
+      "benefits": [
+        "Flutter, Dart, Kotlin & Java expertise",
+        "MVP to production delivery roadmaps",
+        "Clean UX flows that reduce drop-offs",
+        "API, payments & notification integrations",
+        "Admin panels for business operations",
+        "Store listing & launch support"
+      ],
+      "outcomes": [
+        "App experiences users actually enjoy opening",
+        "Faster MVPs without sacrificing quality",
+        "Stable performance under real device use",
+        "A path from prototype to public launch"
+      ],
+      "deliverables": [
+        "Product scope & feature prioritization",
+        "Wireframes and high-fidelity app UI",
+        "Flutter / Kotlin / Java implementation",
+        "QA testing + Play Store / App Store readiness"
+      ],
+      "technologies": [
+        "Flutter",
+        "Dart",
+        "Kotlin",
+        "Java",
+        "Swift",
+        "React Native"
+      ],
+      "cta_label": "Launch Your App",
+      "image": "/uploads/app-main.webp",
+      "gallery": [
+        "/uploads/app-g1.webp",
+        "/uploads/app-g2.webp"
+      ],
+      "scene": "phone",
+      "meta_title": "",
+      "meta_description": "",
+      "is_active": true,
+      "sort_order": 20,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 3,
+      "title": "Digital Marketing",
+      "short_title": "Digital Marketing",
+      "slug": "digital-marketing",
+      "summary": "Data-driven marketing strategies that grow traffic, leads, and revenue across search, social, and paid channels.",
+      "intro": "Marketing without measurement is guessing. Abtel Cloud Services builds integrated digital marketing programs — SEO, paid ads, social media, content, and email — tied to clear KPIs and ROI. We align every channel to your funnel so marketing spend becomes predictable revenue.",
+      "why": "We combine technical SEO, performance creative, and conversion-focused funnels so your brand gets found, clicked, and converted — not just seen.",
+      "benefits": [
+        "Technical SEO + content clusters that compound",
+        "Google Ads & Meta campaigns built for ROAS",
+        "Social content systems with sales follow-up",
+        "Email & automation sequences that nurture",
+        "Analytics dashboards tied to revenue",
+        "Monthly strategy reviews with action items"
+      ],
+      "outcomes": [
+        "Higher organic rankings for commercial keywords",
+        "Lower cost-per-acquisition on paid channels",
+        "Consistent pipeline from content & social",
+        "Measurable marketing ROI every month"
+      ],
+      "deliverables": [
+        "Full SEO audit & keyword roadmap",
+        "Paid campaign structure & creative direction",
+        "Social content calendar & production",
+        "Email flows & marketing automation setup",
+        "GA4 / Looker Studio reporting dashboard"
+      ],
+      "technologies": [
+        "Google Ads",
+        "Meta Ads",
+        "Google Analytics 4",
+        "Search Console",
+        "Semrush",
+        "Ahrefs",
+        "HubSpot",
+        "Klaviyo",
+        "Looker Studio",
+        "Hotjar"
+      ],
+      "cta_label": "Grow Your Traffic",
+      "image": "/uploads/digital-marketing-main.webp",
+      "gallery": [
+        "/uploads/digital-marketing-g1.webp",
+        "/uploads/digital-marketing-g2.webp"
+      ],
+      "scene": "chart",
+      "meta_title": "",
+      "meta_description": "",
+      "is_active": true,
+      "sort_order": 30,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 4,
+      "title": "E-Commerce Solutions",
+      "short_title": "E-Commerce",
+      "slug": "e-commerce-solutions",
+      "summary": "Modern Shopify storefronts & e-commerce platforms built with custom Liquid themes, mobile UX, and conversion checkout paths.",
+      "intro": "Your online store is the foundation of your e-commerce business. Abtel Cloud Services crafts bespoke Shopify storefronts and e-commerce platforms with custom Liquid code, high-converting product pages, fast mobile UX, seamless checkout, and custom app integrations. From theme customization and store migrations to payment gateways (Stripe, PayPal, Klarna), Klaviyo email setup, and inventory sync — we deliver storefronts that build trust and scale revenue.",
+      "why": "We design, engineer, and scale modern Shopify stores & e-commerce platforms — custom theme development, bespoke Liquid sections, payment gateway setup, app integrations, and conversion-driven checkout flows.",
+      "benefits": [
+        "Bespoke Shopify theme design & customization",
+        "Custom homepage, product & collection templates",
+        "Mobile-first UX with premium visual hierarchy",
+        "Conversion-focused checkout, trust badges & upsells",
+        "E-commerce migration from WooCommerce / WordPress",
+        "Third-party app integrations (Klaviyo, Yotpo, ERPs)",
+        "Speed optimization & Core Web Vitals targets",
+        "Post-launch store maintenance & CRO support"
+      ],
+      "outcomes": [
+        "A high-converting Shopify storefront tailored to your brand",
+        "Custom Liquid templates & mobile-first product layouts",
+        "Seamless payment gateway, currency & shipping integrations",
+        "Fast page load times optimized for Core Web Vitals"
+      ],
+      "deliverables": [
+        "E-commerce UX wireframes & conversion roadmap",
+        "Custom Shopify theme design & Liquid development",
+        "Payment gateway, checkout & app integration setup",
+        "Speed optimization, technical SEO & launch handoff"
+      ],
+      "technologies": [
+        "Shopify",
+        "Liquid",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "React",
+        "Node.js",
+        "Stripe",
+        "PayPal",
+        "Google Analytics",
+        "Klaviyo",
+        "Figma"
+      ],
+      "cta_label": "Launch My Shopify Store",
+      "image": "/uploads/shopify-main.webp",
+      "gallery": [
+        "/uploads/shopify-g1.webp",
+        "/uploads/shopify-g2.webp"
+      ],
+      "scene": "store",
+      "meta_title": "",
+      "meta_description": "",
+      "is_active": true,
+      "sort_order": 40,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 5,
+      "title": "UI/UX Design",
+      "short_title": "UI/UX Design",
+      "slug": "ui-ux-design",
+      "summary": "Premium interface design and user experience research that turns complex flows into intuitive, conversion-ready products.",
+      "intro": "Design is not decoration — it is problem solving. Abtel Cloud Services delivers end-to-end UI/UX: research, wireframes, design systems, prototypes, and handoff. We build component libraries that scale across web and mobile, so your product stays consistent as it grows.",
+      "why": "We bridge brand strategy and engineering — delivering pixel-perfect, accessible designs that developers can implement cleanly and users love to interact with.",
+      "benefits": [
+        "User research & journey mapping",
+        "Design systems with reusable components",
+        "High-fidelity prototypes for stakeholder buy-in",
+        "Accessibility (WCAG 2.1 AA) built in",
+        "Design tokens for cross-platform consistency",
+        "Developer handoff with specs & assets"
+      ],
+      "outcomes": [
+        "A cohesive design language across all touchpoints",
+        "Faster feature delivery via component reuse",
+        "Higher task completion rates in usability tests",
+        "Smooth design-to-code workflow"
+      ],
+      "deliverables": [
+        "Research report & user personas",
+        "Wireframes & user flow diagrams",
+        "Design system (colors, type, components, tokens)",
+        "High-fidelity screens & interactive prototype",
+        "Handoff package (Figma, specs, assets)"
+      ],
+      "technologies": [
+        "Figma",
+        "FigJam",
+        "Storybook",
+        "Tailwind",
+        "Radix UI",
+        "Framer Motion",
+        "Lottie",
+        "Spline"
+      ],
+      "cta_label": "Design My Product",
+      "image": "/uploads/ui-ux-design-main.webp",
+      "gallery": [
+        "/uploads/ui-ux-design-g1.webp",
+        "/uploads/ui-ux-design-g2.webp"
+      ],
+      "scene": "browser",
+      "meta_title": "",
+      "meta_description": "",
+      "is_active": true,
+      "sort_order": 50,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 6,
+      "title": "API Integrations",
+      "short_title": "API Integrations",
+      "slug": "api-integrations",
+      "summary": "Seamless connectivity between your systems — payment gateways, CRMs, ERPs, shipping, and custom third-party APIs.",
+      "intro": "Disconnected tools slow you down. Abtel Cloud Services builds reliable API integrations that sync data in real time — whether it's Stripe for payments, Salesforce for CRM, NetSuite for ERP, ShipStation for logistics, or custom internal APIs. We handle auth, rate limits, error handling, and monitoring so integrations just work.",
+      "why": "We engineer robust middleware layers with retry logic, webhook handling, and observability — so your stack stays in sync without manual work.",
+      "benefits": [
+        "REST, GraphQL, SOAP & webhook integrations",
+        "OAuth, API keys, JWT & custom auth flows",
+        "Real-time sync with conflict resolution",
+        "Rate-limit handling & exponential backoff",
+        "Logging, alerting & observability built in",
+        "Sandbox & production environment management"
+      ],
+      "outcomes": [
+        "Automated data flow between all your tools",
+        "Eliminated manual CSV imports/exports",
+        "Faster order-to-cash and lead-to-close cycles",
+        "Reliable uptime with monitoring dashboards"
+      ],
+      "deliverables": [
+        "Integration architecture & data mapping",
+        "Middleware layer (Node.js / Python / Edge)",
+        "Auth, retry, rate-limit & error handling",
+        "Webhook endpoints & event processing",
+        "Monitoring dashboard & runbook"
+      ],
+      "technologies": [
+        "Node.js",
+        "Express",
+        "Fastify",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "RabbitMQ",
+        "Kafka",
+        "Docker",
+        "AWS Lambda",
+        "Vercel Edge"
+      ],
+      "cta_label": "Connect My Stack",
+      "image": "/uploads/api-integrations-main.webp",
+      "gallery": [
+        "/uploads/api-integrations-g1.webp",
+        "/uploads/api-integrations-g2.webp"
+      ],
+      "scene": "chip",
+      "meta_title": "",
+      "meta_description": "",
+      "is_active": true,
+      "sort_order": 60,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Commerce Launch Site",
+      "category": "Web Development",
+      "description": "Premium storefront with conversion UX, SEO foundations, and Core Web Vitals targets.",
+      "image": "/uploads/work-web.webp",
+      "link_url": "",
+      "is_active": true,
+      "sort_order": 10,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 2,
+      "title": "Modern Shopify Store",
+      "category": "E-Commerce Solutions",
+      "description": "Custom modern theme, mobile-first product pages, and a premium brand experience that lifts conversions.",
+      "image": "/uploads/work-shopify.webp",
+      "link_url": "",
+      "is_active": true,
+      "sort_order": 20,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 3,
+      "title": "Service Booking App",
+      "category": "Mobile App Development",
+      "description": "Mobile booking experience with admin scheduling and real-time status updates.",
+      "image": "/uploads/work-app.webp",
+      "link_url": "",
+      "is_active": true,
+      "sort_order": 30,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 4,
+      "title": "Enterprise POS & Desktop Suite",
+      "category": "API Integrations",
+      "description": "Cross-platform desktop application with offline data sync, hardware printer integration, and fast local workflows.",
+      "image": "/uploads/work-desktop.webp",
+      "link_url": "",
+      "is_active": true,
+      "sort_order": 40,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 5,
+      "title": "Support Copilot",
+      "category": "Digital Marketing",
+      "description": "AI assistant that answers FAQs and hands hot leads to WhatsApp instantly.",
+      "image": "/uploads/work-ai.webp",
+      "link_url": "",
+      "is_active": true,
+      "sort_order": 50,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 6,
+      "title": "Local Rank Growth",
+      "category": "Digital Marketing",
+      "description": "Technical fixes, content clusters, and Search Console indexing that improved visibility.",
+      "image": "/uploads/work-seo.webp",
+      "link_url": "",
+      "is_active": true,
+      "sort_order": 60,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    }
+  ],
+  "news": [
+    {
+      "id": 1,
+      "title": "Google publishes guidance for generative AI features in Search",
+      "category": "AI & Search",
+      "summary": "Google's May 2026 Search Central guidance confirms AI Overviews and AI Mode still reward the same fundamentals: useful unique content, strong page experience, and clear local/trust signals — not gimmick \"AEO\" files.",
+      "takeaway": "Invest in helpful pages and Core Web Vitals before chasing AI-only tactics.",
+      "source_name": "Google Search Central Blog",
+      "source_url": "https://developers.google.com/search/blog/2026/05/a-new-resource-for-optimizing",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 10,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 2,
+      "title": "Core Web Vitals (LCP, INP, CLS) still shape search visibility",
+      "category": "Web Performance",
+      "summary": "LCP, INP, and CLS remain Google's key real-user experience metrics. Brands shipping redesigns in 2026 should treat mobile speed and interaction responsiveness as launch requirements, not late polish.",
+      "takeaway": "Run PageSpeed / CrUX checks on mobile before paid ads or a redesign go live.",
+      "source_name": "Google Search Central — Core Web Vitals",
+      "source_url": "https://developers.google.com/search/docs/appearance/core-web-vitals",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 20,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 3,
+      "title": "People-first content beats thin AI filler for lasting rankings",
+      "category": "SEO",
+      "summary": "Google's people-first guidance still applies: answer real questions with experience and clear authorship. Scaled thin pages without expertise keep losing ground as quality signals sit inside core ranking systems.",
+      "takeaway": "Build service + FAQ pages that prove expertise — skip keyword-only posts.",
+      "source_name": "Google — Creating helpful content",
+      "source_url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 30,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 4,
+      "title": "Practical AI assistants win for SMB support and lead routing",
+      "category": "AI & Automation",
+      "summary": "The strongest business AI rollouts remain simple: answer FAQs, capture intent, and hand hot leads to WhatsApp or email. Clear human handoff beats flashy demos that never convert.",
+      "takeaway": "Start with one high-volume question flow, then expand automation.",
+      "source_name": "IBM Think — AI chatbots",
+      "source_url": "https://www.ibm.com/think/topics/ai-chatbot",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 40,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 5,
+      "title": "Mobile-first funnels still outperform desktop-only journeys",
+      "category": "Apps & Commerce",
+      "summary": "Service and retail brands that cut taps between discovery and checkout convert better. Progressive web apps and light native builds remain popular when heavy store apps slow the path to book or buy.",
+      "takeaway": "Map a three-tap path from ad click to booked or paid on mobile.",
+      "source_name": "Google — Mobile-first indexing",
+      "source_url": "https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 50,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 6,
+      "title": "Short-form video stays a top awareness channel — and can feed search",
+      "category": "Video & Social",
+      "summary": "Reels and short clips still deliver cheap reach when the first seconds sell the outcome. Pairing video hooks with a fast website and WhatsApp follow-up converts better than video-only funnels.",
+      "takeaway": "Hook first, offer second, CTA third — then send traffic to a fast landing page.",
+      "source_name": "Meta Business — Instagram Reels",
+      "source_url": "https://www.facebook.com/business/instagram/reels",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 60,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 7,
+      "title": "HTTPS, spam controls, and admin hardening remain non-negotiable",
+      "category": "Security",
+      "summary": "Basic security is now a trust signal for SMBs online: valid SSL, rate-limited contact forms, and locked-down admin paths. Broken locks and spam inboxes still kill credibility with buyers.",
+      "takeaway": "Ship HTTPS redirects, security headers, and form throttling on every new site.",
+      "source_name": "Google — HTTPS on search",
+      "source_url": "https://developers.google.com/search/docs/crawling-indexing/https",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 70,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    },
+    {
+      "id": 8,
+      "title": "PageSpeed Insights + field data remain the practical performance checklist",
+      "category": "Web Performance",
+      "summary": "Lab scores alone mislead. Combining Lighthouse checks with Chrome UX Report field data shows how real visitors experience LCP and INP — the numbers that matter for search and conversion.",
+      "takeaway": "Fix field \"Poor\" URLs first; then polish lab scores.",
+      "source_name": "Google — About PageSpeed Insights",
+      "source_url": "https://developers.google.com/speed/docs/insights/v5/about",
+      "published_at": null,
+      "is_active": true,
+      "sort_order": 80,
+      "created_at": "2026-12-02 19:46:10",
+      "updated_at": "2026-12-02 19:46:10"
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Local SEO for Service Businesses: Pages That Rank and Convert",
+      "slug": "local-seo-for-service-businesses-pages-that-rank-and-convert",
+      "category": "Local SEO",
+      "excerpt": "If you sell services in a city or region, generic blog posts are not enough. Local SEO needs service pages people can trust.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:24",
+      "meta_title": "",
+      "meta_description": "If you sell services in a city or region, generic blog posts are not enough. Local SEO needs service pages people can trust."
+    },
+    {
+      "id": 2,
+      "title": "How AI Chatbots Should Hand Off to Humans",
+      "slug": "how-ai-chatbots-should-hand-off-to-humans",
+      "category": "AI chatbots",
+      "excerpt": "The best AI chatbot is not the one that talks forever. It is the one that resolves simple questions and escalates hot leads cleanly.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:23",
+      "meta_title": "",
+      "meta_description": "The best AI chatbot is not the one that talks forever. It is the one that resolves simple questions and escalates hot leads cleanly."
+    },
+    {
+      "id": 3,
+      "title": "Brand Storytelling With Short Video Ads That Convert",
+      "slug": "brand-storytelling-with-short-video-ads-that-convert",
+      "category": "Video advertising",
+      "excerpt": "Short video is not decoration — it is distribution. The brands that win treat every second as a sales conversation.",
+      "cover_image": "",
+      "author_name": "Abtel Admin",
+      "published_at": "2026-07-22 08:58:22",
+      "meta_title": "",
+      "meta_description": "Short video is not decoration — it is distribution. The brands that win treat every second as a sales conversation."
+    },
+    {
+      "id": 5,
+      "title": "WhatsApp Lead Flow: From Website Click to Conversation",
+      "slug": "whatsapp-lead-flow-from-website-click-to-conversation",
+      "category": "WhatsApp marketing",
+      "excerpt": "In many markets, WhatsApp is where deals actually start. Your website should make that handoff effortless.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:21",
+      "meta_title": "",
+      "meta_description": "In many markets, WhatsApp is where deals actually start. Your website should make that handoff effortless."
+    },
+    {
+      "id": 4,
+      "title": "Flutter Apps for Startups: When an MVP Is Enough",
+      "slug": "flutter-apps-for-startups-when-an-mvp-is-enough",
+      "category": "Flutter app development",
+      "excerpt": "Not every product needs a full native rewrite on day one. For many startups, a Flutter MVP is the smartest path to learning.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:21",
+      "meta_title": "",
+      "meta_description": "Not every product needs a full native rewrite on day one. For many startups, a Flutter MVP is the smartest path to learning."
+    },
+    {
+      "id": 6,
+      "title": "Why Your Business Website Needs Technical SEO From Day One",
+      "slug": "why-your-business-website-needs-technical-seo-from-day-one",
+      "category": "Technical SEO",
+      "excerpt": "Content alone cannot save a slow or broken site. Technical SEO is the foundation that helps Google crawl, understand, and trust your pages.",
+      "cover_image": "",
+      "author_name": "Abtel Admin",
+      "published_at": "2026-07-22 08:58:20",
+      "meta_title": "",
+      "meta_description": "Content alone cannot save a slow or broken site. Technical SEO is the foundation that helps Google crawl, understand, and trust your pages."
+    },
+    {
+      "id": 7,
+      "title": "Landing Pages That Turn Ads Into Inquiries",
+      "slug": "landing-pages-that-turn-ads-into-inquiries",
+      "category": "Landing page design",
+      "excerpt": "Paid traffic is expensive. A weak landing page wastes it.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:19",
+      "meta_title": "",
+      "meta_description": "Paid traffic is expensive. A weak landing page wastes it."
+    },
+    {
+      "id": 8,
+      "title": "IT Services SMBs Actually Need in 2026",
+      "slug": "it-services-smbs-actually-need-in-2026",
+      "category": "IT services",
+      "excerpt": "Not every business needs a complex enterprise stack. Most growing brands need a reliable set of IT services:",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:18",
+      "meta_title": "",
+      "meta_description": "Not every business needs a complex enterprise stack. Most growing brands need a reliable set of IT services:"
+    },
+    {
+      "id": 9,
+      "title": "Website Development Checklist Before You Hire an Agency",
+      "slug": "website-development-checklist-before-you-hire-an-agency",
+      "category": "Website development",
+      "excerpt": "Hiring for website development is easier when you know what \"done\" means.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:17",
+      "meta_title": "",
+      "meta_description": "Hiring for website development is easier when you know what \"done\" means."
+    },
+    {
+      "id": 10,
+      "title": "How to Prepare for a Free Digital Consultation",
+      "slug": "how-to-prepare-for-a-free-digital-consultation",
+      "category": "Free consultation",
+      "excerpt": "A free consultation works best when you arrive with clarity. You do not need a perfect brief — just honest answers.",
+      "cover_image": "",
+      "author_name": "Abtel Admin",
+      "published_at": "2026-07-22 08:58:16",
+      "meta_title": "",
+      "meta_description": "A free consultation works best when you arrive with clarity. You do not need a perfect brief — just honest answers."
+    },
+    {
+      "id": 11,
+      "title": "Video That Sells in the First Three Seconds",
+      "slug": "video-that-sells-in-the-first-three-seconds",
+      "category": "Video",
+      "excerpt": "People scroll fast. If your video does not earn attention in the first moments, the rest never gets watched.",
+      "cover_image": "",
+      "author_name": "",
+      "published_at": "2026-07-22 08:58:15",
+      "meta_title": "",
+      "meta_description": "People scroll fast. If your video does not earn attention in the first moments, the rest never gets watched."
+    },
+    {
+      "id": 13,
+      "title": "Social Content That Builds Pipeline",
+      "slug": "social-content-that-builds-pipeline",
+      "category": "Social media",
+      "excerpt": "Social growth is not random posting. It is a content system with a clear brand voice, consistent creatives, and follow-up that sales teams can use.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:14",
+      "meta_title": "",
+      "meta_description": "Social growth is not random posting. It is a content system with a clear brand voice, consistent creatives, and follow-up that sales teams can use."
+    },
+    {
+      "id": 12,
+      "title": "AI Integration Without the Hype",
+      "slug": "ai-integration-without-the-hype",
+      "category": "AI",
+      "excerpt": "AI should reduce friction — not add complexity for its own sake.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:14",
+      "meta_title": "",
+      "meta_description": "AI should reduce friction — not add complexity for its own sake."
+    },
+    {
+      "id": 14,
+      "title": "When Your Business Needs a Mobile App",
+      "slug": "when-your-business-needs-a-mobile-app",
+      "category": "App development",
+      "excerpt": "Not every brand needs an app on day one. But when your customers rely on repeated actions — bookings, orders, dashboards, push updates — a mobile app becomes a growth engine.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:13",
+      "meta_title": "",
+      "meta_description": "Not every brand needs an app on day one. But when your customers rely on repeated actions — bookings, orders, dashboards, push updates — a mobile app becomes a growth engine."
+    },
+    {
+      "id": 15,
+      "title": "SEO That Actually Moves Rankings",
+      "slug": "seo-that-actually-moves-rankings",
+      "category": "SEO",
+      "excerpt": "Ranking is not a one-time checklist. It is a system: technical health, page clarity, content usefulness, and ongoing improvements.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:12",
+      "meta_title": "",
+      "meta_description": "Ranking is not a one-time checklist. It is a system: technical health, page clarity, content usefulness, and ongoing improvements."
+    },
+    {
+      "id": 16,
+      "title": "Why Premium Websites Convert Better",
+      "slug": "why-premium-websites-convert-better",
+      "category": "Web design",
+      "excerpt": "A premium website is not only about visuals. It is clarity, speed, trust, and a path to action.",
+      "cover_image": "",
+      "author_name": "Abtel Team",
+      "published_at": "2026-07-22 08:58:11",
+      "meta_title": "",
+      "meta_description": "A premium website is not only about visuals. It is clarity, speed, trust, and a path to action."
+    }
+  ]
+}

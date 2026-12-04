@@ -1,0 +1,83 @@
+'use client';
+
+import { Suspense, useRef, useState, useEffect } from 'react';
+import { ArrowLink } from '@/components/ui';
+import { useSite, useText } from '@/lib/site';
+import JourneyScene from '@/scenes/JourneyScene';
+
+function Scene({ children }) {
+  const [hasWebGL, setHasWebGL] = useState(false);
+
+  useEffect(() => {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      setHasWebGL(Boolean(gl));
+    } catch {
+      setHasWebGL(false);
+    }
+  }, []);
+
+  return hasWebGL ? <Suspense fallback={null}>{children}</Suspense> : null;
+}
+
+function ServiceText({ service, number, active }) {
+  const t = useText();
+  return (
+    <li className={active ? 'is-active' : ''}>
+      <h2>{(service.short_title || service.title).replaceAll('-', '‑')}</h2>
+      <div>
+        <h3>{t('home.journey.prefix')} {number}.0</h3>
+        <p>{service.summary}</p>
+        <ArrowLink to={`/services/${service.slug}`}>{t('home.journey.link')}</ArrowLink>
+      </div>
+    </li>
+  );
+}
+
+export default function Journey() {
+  const t = useText();
+  const { services } = useSite();
+  const section = useRef(null);
+  const [active, setActive] = useState(0);
+  const [hasWebGL, setHasWebGL] = useState(false);
+
+  useEffect(() => {
+    try {
+      const gl = document.createElement('canvas').getContext('webgl2');
+      gl?.getExtension('WEBGL_lose_context')?.loseContext();
+      setHasWebGL(Boolean(gl));
+    } catch {
+      setHasWebGL(false);
+    }
+  }, []);
+
+  if (!services.length) return null;
+
+  if (!hasWebGL) {
+    return <section className="journey-plain" data-theme="light"><ol>{services.map((s, i) => <ServiceText key={s.id} service={s} number={i + 1} active />)}</ol></section>;
+  }
+
+  const goTo = (i) => {
+    const el = section.current;
+    const top = el.getBoundingClientRect().top + scrollY;
+    scrollTo({ top: top + ((el.offsetHeight - innerHeight) * i) / Math.max(services.length - 1, 1), behavior: 'smooth' });
+  };
+
+  return (
+    <section className="journey" data-theme="light" ref={section} style={{ '--steps': services.length }}>
+      <div className="journey-stage">
+        <Scene><JourneyScene services={services} accent={t('settings.accent')} sectionRef={section} onActive={setActive} /></Scene>
+        <div className="journey-shade" />
+        <ol className="journey-text">
+          {services.map((s, i) => <ServiceText key={s.id} service={s} number={i + 1} active={i === active} />)}
+        </ol>
+        <div className="journey-nav">
+          {services.map((s, i) => (
+            <button key={s.id} type="button" aria-label={s.title} aria-current={i === active ? 'step' : undefined} onClick={() => goTo(i)}>{i + 1}.0</button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,70 @@
+import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import ServiceDetailClient from './ServiceDetailClient';
+import JsonLd from '@/components/JsonLd';
+import { getServiceSchema, getBreadcrumbSchema, siteUrl, brand } from '@/lib/structured-data';
+
+export async function generateStaticParams() {
+  const { services } = await import('@/lib/site.json');
+  return services.map(s => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }): Promise<Metadata> {
+  const { services } = await import('@/lib/site.json');
+  const s = services.find(x => x.slug === params.slug);
+  if (!s) return { title: 'Service Not Found' };
+  
+  const pageUrl = `${siteUrl}/services/${params.slug}`;
+  const title = s.meta_title || `${s.title} | ${brand}`;
+  const description = s.meta_description || s.summary;
+
+  return {
+    title,
+    description,
+    openGraph: {
+      title,
+      description,
+      url: pageUrl,
+      siteName: brand,
+      type: 'website',
+      locale: 'en_US',
+      images: [
+        {
+          url: s.cover_image || '/uploads/og-image.png',
+          width: 1200,
+          height: 630,
+          alt: `${s.title} - ${brand}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [s.cover_image || '/uploads/og-image.png'],
+    },
+    alternates: {
+      canonical: pageUrl,
+    },
+  };
+}
+
+export default function ServiceDetail({ params }) {
+  const { services } = require('@/lib/site.json');
+  const s = services.find(x => x.slug === params.slug);
+  
+  if (!s) {
+    notFound();
+  }
+
+  const others = services.filter(x => x.id !== s.id);
+  const pageUrl = `${siteUrl}/services/${params.slug}`;
+
+  return (
+    <>
+      <JsonLd data={getServiceSchema({ title: s.title, description: s.summary, url: pageUrl, image: s.cover_image, provider: brand })} />
+      <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Services', url: `${siteUrl}/services` }, { name: s.title, url: pageUrl }])} />
+      <ServiceDetailClient service={s} others={others} />
+    </>
+  );
+}
