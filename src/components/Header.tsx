@@ -8,7 +8,7 @@ import { telLink, whatsappLink } from '@/lib/utils';
 
 export const navLinks = [
   ['/', 'nav.home'], ['/services', 'nav.services'], ['/work', 'nav.work'], ['/insight', 'nav.insight'],
-  ['/news', 'nav.news'], ['/about', 'nav.about'], ['/contact', 'nav.contact'],
+  ['/news', 'nav.news'], ['/blog', 'nav.blog'], ['/about', 'nav.about'], ['/contact', 'nav.contact'],
 ];
 
 const pageTitles: Record<string, string> = {

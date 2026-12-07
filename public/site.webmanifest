@@ -8,7 +8,7 @@
   "theme_color": "#fe422f",
   "icons": [
     {
-      "src": "/uploads/acs-fav-icon.png",
+      "src": "/uploads/acs_cloud_monogram_favicon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"

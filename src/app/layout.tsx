@@ -1,5 +1,6 @@
 import './globals.css';
 import '@fontsource-variable/libre-franklin';
+import '@fontsource/almarai';
 import RootLayoutClient from './RootLayoutClient';
 import JsonLd from '@/components/JsonLd';
 import { getOrganizationSchema, getWebsiteSchema, brand, getLocalBusinessSchema } from '@/lib/structured-data';
@@ -70,9 +71,9 @@ export const metadata = {
     canonical: siteUrl,
   },
   icons: {
-    icon: '/uploads/acs-fav-icon.png',
-    shortcut: '/uploads/acs-fav-icon.png',
-    apple: '/uploads/acs-fav-icon.png',
+    icon: '/uploads/acs_cloud_monogram_favicon.png',
+    shortcut: '/uploads/acs_cloud_monogram_favicon.png',
+    apple: '/uploads/acs_cloud_monogram_favicon.png',
   },
   manifest: '/site.webmanifest',
 };
@@ -81,10 +82,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/uploads/acs-fav-icon.png" />
-        <link rel="apple-touch-icon" href="/uploads/acs-fav-icon.png" />
+        <link rel="icon" href="/uploads/acs_cloud_monogram_favicon.png" />
+        <link rel="apple-touch-icon" href="/uploads/acs_cloud_monogram_favicon.png" />
         <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#fe422f" />
+        <meta name="theme-color" content="#3E9ACF" />
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebsiteSchema()} />
         <JsonLd data={getLocalBusinessSchema()} />

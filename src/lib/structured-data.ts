@@ -9,7 +9,7 @@ export function getOrganizationSchema() {
     '@type': 'Organization',
     name: brand,
     url: siteUrl,
-    logo: `${siteUrl}/uploads/acs-logo.avif`,
+    logo: `${siteUrl}/uploads/black_acs_cloud_services_logo.png`,
     sameAs: [
       'https://www.instagram.com/abtelcloud/',
     ],
@@ -98,7 +98,7 @@ export function getArticleSchema({ title, description, url, image, authorName, d
       name: publisher,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteUrl}/uploads/acs-logo.avif`,
+        url: `${siteUrl}/uploads/black_acs_cloud_services_logo.png`,
       },
     },
     datePublished,

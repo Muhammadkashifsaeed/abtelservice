@@ -19,7 +19,7 @@ export function Divider({ at = '50%' }) {
   return (
     <div className="divider" style={{ '--at': at }} aria-hidden="true">
       <i />
-      <svg viewBox="0 0 14 14" width="14" height="14"><path d="M0 13.5 13.5 0" fill="none" stroke="currentColor" /></svg>
+      <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M0 13.5 13.5 0" fill="none" stroke="currentColor" /></svg>
       <i />
     </div>
   );

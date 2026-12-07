@@ -2,7 +2,6 @@
 
 import { useLayoutEffect } from 'react';
 import { useSite } from '@/lib/site';
-import { readableOn } from '@/lib/utils';
 import SiteProvider from '@/components/providers/SiteProvider';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -10,11 +9,12 @@ import Footer from '@/components/Footer';
 export default function RootLayoutClient({ children }) {
   const { content } = useSite();
   const accent = content['settings.accent'];
+  const onAccent = content['settings.on_accent'];
 
   useLayoutEffect(() => {
     document.documentElement.style.setProperty('--accent', accent);
-    document.documentElement.style.setProperty('--on-accent', readableOn(accent));
-  }, [accent]);
+    document.documentElement.style.setProperty('--on-accent', onAccent);
+  }, [accent, onAccent]);
 
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });

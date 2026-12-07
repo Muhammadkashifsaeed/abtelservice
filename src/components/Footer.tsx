@@ -9,6 +9,7 @@ import { navLinks } from './Header';
 import { ArrowLink, Divider } from './ui';
 
 const socials = [['settings.instagram', 'Instagram'], ['settings.facebook', 'Facebook'], ['settings.linkedin', 'LinkedIn']];
+const contactSocials = [['settings.facebook', 'Facebook'], ['settings.instagram', 'Instagram']];
 
 function Wordmark({ text }) {
   const ref = useRef(null);
@@ -57,6 +58,24 @@ export default function Footer() {
           {phone && <a href={telLink(phone)}>{phone}</a>}
           <p>{t('settings.address')}</p>
           <p className="muted">{t('footer.availability')}</p>
+          <p className="footer-contact-social">
+            {contactSocials.filter(([key]) => t(key)).map(([key, name]) => (
+              <a key={key} href={t(key)} target="_blank" rel="noreferrer" aria-label={name}>
+                {name === 'Facebook' && (
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                )}
+                {name === 'Instagram' && (
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="18" cy="6" r="1.5" />
+                  </svg>
+                )}
+              </a>
+            ))}
+          </p>
         </div>
         <nav className="footer-main" aria-label="Footer">
           {navLinks.map(([to, key]) => <Link key={to} href={to}>{t(key)}</Link>)}
@@ -68,9 +87,6 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} {t('footer.copyright')}</p>
-        <p className="footer-social">
-          {socials.filter(([key]) => t(key)).map(([key, name]) => <a key={key} href={t(key)} target="_blank" rel="noreferrer">{name}</a>)}
-        </p>
       </div>
       <Wordmark text={t('settings.brand_short')} />
 
