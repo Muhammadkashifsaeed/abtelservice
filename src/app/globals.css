@@ -299,7 +299,7 @@ main > .band:last-child, main > .card-grid:last-child { padding-bottom: var(--sp
 .prose th { background: rgba(0,0,0,0.04); font-weight: 800; }
 .text-image-pair { display: flex; gap: 60px; align-items: center; margin: 64px 0; flex-wrap: wrap; width: 100%; }
 .text-image-text { flex: 2; min-width: 300px; }
-.text-image-img { width: 100%; max-width: 600px; height: auto; object-fit: cover; border-radius: 20px; box-shadow: 0 28px 70px rgba(0,0,0,0.20); border: 1px solid rgba(0,0,0,0.08); display: block; background: #000; margin-left: auto; }
+.text-image-img { width: 100%; max-width: 600px; height: auto; object-fit: contain; border-radius: 20px; box-shadow: 0 28px 70px rgba(0,0,0,0.20); border: 1px solid rgba(0,0,0,0.08); display: block; background: #000; margin-left: auto; }
 @media (max-width: 900px) {
   .text-image-pair { flex-direction: column; gap: 36px; }
   .text-image-img { max-width: 100%; width: 100%; margin-left: 0; }
