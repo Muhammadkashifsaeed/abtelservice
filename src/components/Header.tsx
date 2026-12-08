@@ -18,6 +18,7 @@ const pageTitles: Record<string, string> = {
   '/work': 'nav.work',
   '/insight': 'nav.insight',
   '/news': 'nav.news',
+  '/blog': 'nav.blog',
   '/contact': 'nav.contact',
   '/consultation': 'nav.consultation',
 };
@@ -28,6 +29,9 @@ function getPageTitle(pathname: string): string {
   }
   if (pathname.startsWith('/insight/') && pathname !== '/insight') {
     return 'nav.insight';
+  }
+  if (pathname.startsWith('/blog/') && pathname !== '/blog') {
+    return 'nav.blog';
   }
   return pageTitles[pathname] || 'settings.brand_short';
 }

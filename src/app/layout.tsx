@@ -86,6 +86,7 @@ export default function RootLayout({ children }) {
         <link rel="apple-touch-icon" href="/uploads/acs_cloud_monogram_favicon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#3E9ACF" />
+        <meta name="robots" content="index, follow" />
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebsiteSchema()} />
         <JsonLd data={getLocalBusinessSchema()} />

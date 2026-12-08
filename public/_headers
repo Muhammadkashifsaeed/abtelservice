@@ -1,0 +1,8 @@
+/*
+  X-Robots-Tag: index, follow
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/404*
+  X-Robots-Tag: noindex, nofollow
