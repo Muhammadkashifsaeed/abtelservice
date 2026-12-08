@@ -1,4 +1,4 @@
-export const PRODUCTION_SITE_URL = 'https://abtel-frontend.vercel.app';
+export const PRODUCTION_SITE_URL = 'https://abtelservice.vercel.app';
 export const DEVELOPMENT_SITE_URL = 'http://localhost:3000';
 
 export function getSiteUrl(): string {
