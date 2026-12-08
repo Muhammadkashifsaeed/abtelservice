@@ -100,7 +100,7 @@ main:focus { outline: none; }
 .header > * { pointer-events: auto; }
 .logo { display: grid; width: 118px; transition: width 0.7s var(--ease); }
 .logo img { grid-area: 1 / 1; width: 100%; transition: opacity 0.3s; }
-.is-large .logo { width: clamp(170px, 19vw, 330px); }
+.is-large .logo { width: clamp(100px, 9vw, 150px); }
 .on-dark .logo-light, .on-light .logo-dark { opacity: 0; }
 
 .menu-button {

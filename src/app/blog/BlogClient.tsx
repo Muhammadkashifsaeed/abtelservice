@@ -1,7 +1,41 @@
 'use client';
 
+import Link from 'next/link';
 import { useText } from '@/lib/site';
-import { Divider, ArrowLink } from '@/components/ui';
+import { Divider } from '@/components/ui';
+
+const posts = [
+  {
+    slug: 'the-roi-of-a-professional-website',
+    image: '/uploads/The-ROI-of-a-Professional-Website.png',
+    title: 'The ROI of a Professional Website',
+    text: 'Why Your Business Can’t Afford to Settle',
+    excerpt: 'In today’s digital landscape, a professional website is more than a brochure — it’s a revenue engine. Learn how design, performance, and trust directly impact your bottom line.',
+    author: 'Abner Hill',
+    authorImage: '/uploads/Abner Hill.png',
+    date: 'April 4, 2025',
+  },
+  {
+    slug: 'why-diy-website-builders-cost-you-more-in-the-long-run',
+    image: '/uploads/Why-DIY-Website-Builders-Cost-You-More-in-the-Long-Run-768x512.png',
+    title: 'Why DIY Website Builders Cost You More in the Long Run',
+    text: 'For many small business owners, the appeal of DIY website builders is understandable — low upfront cost, drag-and-drop simplicity, and fast launch. But the hidden costs add up.',
+    excerpt: 'For many small business owners, the appeal of DIY website builders is understandable — low upfront cost, drag-and-drop simplicity, and fast launch.',
+    author: 'Abner Hill',
+    authorImage: '/uploads/Abner Hill.png',
+    date: 'February 7, 2025',
+  },
+  {
+    slug: '5-things-every-small-business-website-needs-in-2025',
+    image: '/uploads/Man-Working-At-Laptop-768x768.png',
+    title: '5 Things Every Small Business Website Needs in 2025',
+    text: 'The digital landscape is evolving faster than ever, and for small businesses, keeping up can feel overwhelming.',
+    excerpt: 'The digital landscape is evolving faster than ever, and for small businesses, keeping up can feel overwhelming.',
+    author: 'Abner Hill',
+    authorImage: '/uploads/Abner Hill.png',
+    date: 'January 3, 2025',
+  },
+];
 
 export default function BlogClient() {
   const t = useText();
@@ -18,43 +52,36 @@ export default function BlogClient() {
         </div>
         <h1>{t('nav.blog')}</h1>
         <div className="page-hero-side">
-          <p className="lead">Latest articles on web, apps, marketing, e-commerce, design, and integrations.</p>
+          <p className="lead">Check Out Our Latest Blog Posts</p>
         </div>
       </section>
 
       <section className="band" data-theme="light">
         <div className="band-head">
-          <h2>Coming Soon</h2>
-          <p className="muted">We're preparing fresh content for you.</p>
+          <h2>Latest Articles</h2>
         </div>
         <div className="card-grid">
-          <article className="card">
-            <span className="cover notch">
-              <span className="cover-generated">Web</span>
-            </span>
-            <span className="card-row">
-              <h3>Web Development Insights</h3>
-              <p className="muted">Modern frameworks, performance, and conversion-focused builds.</p>
-            </span>
-          </article>
-          <article className="card">
-            <span className="cover notch">
-              <span className="cover-generated">Marketing</span>
-            </span>
-            <span className="card-row">
-              <h3>Digital Marketing Strategies</h3>
-              <p className="muted">SEO, paid ads, content, and growth tactics.</p>
-            </span>
-          </article>
-          <article className="card">
-            <span className="cover notch">
-              <span className="cover-generated">Apps</span>
-            </span>
-            <span className="card-row">
-              <h3>Mobile App Development</h3>
-              <p className="muted">Flutter, native, and cross-platform insights.</p>
-            </span>
-          </article>
+          {posts.map((post) => (
+              <article key={post.slug} className="blog-card">
+                <Link href={`/blog/${post.slug}`} className="blog-link">
+                  <span className="blog-cover">
+                    <img src={post.image} alt={post.title} loading="lazy" />
+                  </span>
+                  <div className="blog-text">
+                    <h3>{post.title}</h3>
+                    <p className="blog-excerpt">{post.excerpt}</p>
+                    <div className="blog-meta">
+                      <div className="blog-author">
+                        <img src={post.authorImage} alt={post.author} className="blog-author-img" loading="lazy" />
+                        <span className="blog-author-name">{post.author}</span>
+                        <span className="blog-date">{post.date}</span>
+                      </div>
+                    </div>
+                    <span className="read-more">Read more <span className="arrow inline">→</span></span>
+                  </div>
+                </Link>
+              </article>
+          ))}
         </div>
       </section>
 
