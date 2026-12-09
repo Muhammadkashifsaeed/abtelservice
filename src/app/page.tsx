@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: {
     absolute: 'IT Services & Website Development Company | Abtel Cloud Services',
   },
-  description: 'Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software. Free consultation.',
+  description: 'IT services and website development that turn visitors into clients. Custom websites, Shopify stores, mobile apps, AI, and SEO. Free consultation.',
   keywords: [
     'IT services',
     'website development',
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'IT Services & Website Development Company | Abtel Cloud Services',
-    description: 'Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software. Free consultation.',
+    description: 'IT services and website development that turn visitors into clients. Custom websites, Shopify stores, mobile apps, AI, and SEO. Free consultation.',
     url: siteUrl,
     siteName: brand,
     type: 'website',
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'IT Services & Website Development Company | Abtel Cloud Services',
-    description: 'Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software. Free consultation.',
+    description: 'IT services and website development that turn visitors into clients. Custom websites, Shopify stores, mobile apps, AI, and SEO. Free consultation.',
     images: ['/uploads/contact.webp'],
   },
   alternates: {

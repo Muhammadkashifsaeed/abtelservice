@@ -17,7 +17,6 @@ export default function Build() {
             <li key={i}>
               <Divider at="30%" />
               <h3>{s.title}</h3>
-              <span className="num">{i + 1}.0</span>
               <div>
                 <h4>{s.subtitle}</h4>
                 <p>{s.text}</p>

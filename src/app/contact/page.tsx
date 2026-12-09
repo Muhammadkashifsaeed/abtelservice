@@ -9,10 +9,10 @@ const canonicalUrl = getCanonicalUrl('/contact');
 
 export const metadata: Metadata = {
   title: 'Contact Us | Free Consultation, San Antonio, TX',
-  description: 'Start your project with Abtel Cloud Services. Email sales@abtelcloudservices.com, call +1 800 484 4204, or WhatsApp. Web dev, mobile apps, Shopify, SEO, custom software. San Antonio, TX.',
+  description: 'Contact Abtel Cloud Services in San Antonio, TX. Email sales@abtelcloudservices.com, call +1 800 484 4204, or message us on WhatsApp.',
   openGraph: {
     title: 'Contact Us | Free Consultation, San Antonio, TX',
-    description: 'Start your project with Abtel Cloud Services. Email sales@abtelcloudservices.com, call +1 800 484 4204, or WhatsApp. Web dev, mobile apps, Shopify, SEO, custom software. San Antonio, TX.',
+    description: 'Contact Abtel Cloud Services in San Antonio, TX. Email sales@abtelcloudservices.com, call +1 800 484 4204, or message us on WhatsApp.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Us | Free Consultation, San Antonio, TX',
-    description: 'Start your project with Abtel Cloud Services. Email sales@abtelcloudservices.com, call +1 800 484 4204, or WhatsApp. Web dev, mobile apps, Shopify, SEO, custom software. San Antonio, TX.',
+    description: 'Contact Abtel Cloud Services in San Antonio, TX. Email sales@abtelcloudservices.com, call +1 800 484 4204, or message us on WhatsApp.',
     images: ['/uploads/contact.webp'],
   },
   alternates: {

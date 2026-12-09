@@ -14,7 +14,7 @@ export const metadata = {
     default: 'IT Services & Website Development Company | Abtel Cloud Services',
     template: '%s | Abtel Cloud Services',
   },
-  description: 'San Antonio digital studio building premium websites, mobile apps, Shopify stores & custom software since 2018. 6-stage process, transparent pricing, measurable ROI. Meet the team.',
+  description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
   keywords: [
     'IT services',
     'website development',
@@ -50,7 +50,7 @@ export const metadata = {
     url: siteUrl,
     siteName: brand,
     title: 'IT Services & Website Development Company | Abtel Cloud Services',
-    description: 'San Antonio digital studio building premium websites, mobile apps, Shopify stores & custom software since 2018. 6-stage process, transparent pricing, measurable ROI. Meet the team.',
+    description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
     images: [
       {
         url: '/uploads/contact.webp',
@@ -63,7 +63,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'IT Services & Website Development Company | Abtel Cloud Services',
-    description: 'San Antonio digital studio building premium websites, mobile apps, Shopify stores & custom software since 2018. 6-stage process, transparent pricing, measurable ROI. Meet the team.',
+    description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
     images: ['/uploads/contact.webp'],
     creator: '@abtelcloud',
   },

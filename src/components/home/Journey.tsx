@@ -21,13 +21,13 @@ function Scene({ children }) {
   return hasWebGL ? <Suspense fallback={null}>{children}</Suspense> : null;
 }
 
-function ServiceText({ service, number, active }) {
+function ServiceText({ service, active }) {
   const t = useText();
   return (
     <li className={active ? 'is-active' : ''}>
       <h2>{(service.short_title || service.title).replaceAll('-', '‑')}</h2>
       <div>
-        <h3>{t('home.journey.prefix')} {number}</h3>
+        <h3>{t('home.journey.prefix')}</h3>
         <p>{service.summary}</p>
         <ArrowLink to={`/services/${service.slug}`}>{t('home.journey.link')}</ArrowLink>
       </div>
@@ -55,7 +55,7 @@ export default function Journey() {
   if (!services.length) return null;
 
   if (!hasWebGL) {
-    return <section className="journey-plain" data-theme="light"><ol>{services.map((s, i) => <ServiceText key={s.id} service={s} number={i + 1} active />)}</ol></section>;
+    return <section className="journey-plain" data-theme="light"><ol>{services.map((s) => <ServiceText key={s.id} service={s} active />)}</ol></section>;
   }
 
   const goTo = (i) => {
@@ -70,11 +70,13 @@ export default function Journey() {
         <Scene><JourneyScene services={services} accent={t('settings.accent')} sectionRef={section} onActive={setActive} /></Scene>
         <div className="journey-shade" />
         <ol className="journey-text">
-          {services.map((s, i) => <ServiceText key={s.id} service={s} number={i + 1} active={i === active} />)}
+          {services.map((s, i) => <ServiceText key={s.id} service={s} active={i === active} />)}
         </ol>
         <div className="journey-nav">
           {services.map((s, i) => (
-            <button key={s.id} type="button" aria-label={s.title} aria-current={i === active ? 'step' : undefined} onClick={() => goTo(i)}>{i + 1}</button>
+            <button key={s.id} type="button" aria-label={s.title} aria-current={i === active ? 'step' : undefined} onClick={() => goTo(i)}>
+              <span className="visually-hidden">{s.title}</span>
+            </button>
           ))}
         </div>
       </div>

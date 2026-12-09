@@ -8,11 +8,13 @@ const siteUrl = getSiteUrl();
 const canonicalUrl = getCanonicalUrl('/about');
 
 export const metadata: Metadata = {
-  title: 'About Abtel Cloud Services | San Antonio Digital Studio',
-  description: 'San Antonio digital studio building premium websites, mobile apps, Shopify stores & custom software since 2018. 6-stage process, transparent pricing, measurable ROI. Meet the team.',
+  title: {
+    absolute: 'About Abtel Cloud Services | San Antonio Digital Studio',
+  },
+  description: 'Meet Abtel Cloud Services — a digital engineering studio delivering custom web platforms, mobile apps, Shopify stores, and measurable ROI since 2018.',
   openGraph: {
     title: 'About Abtel Cloud Services | San Antonio Digital Studio',
-    description: 'San Antonio digital studio building premium websites, mobile apps, Shopify stores & custom software since 2018. 6-stage process, transparent pricing, measurable ROI. Meet the team.',
+    description: 'Meet Abtel Cloud Services — a digital engineering studio delivering custom web platforms, mobile apps, Shopify stores, and measurable ROI since 2018.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'About Abtel Cloud Services | San Antonio Digital Studio',
-    description: 'San Antonio digital studio building premium websites, mobile apps, Shopify stores & custom software since 2018. 6-stage process, transparent pricing, measurable ROI. Meet the team.',
+    description: 'Meet Abtel Cloud Services — a digital engineering studio delivering custom web platforms, mobile apps, Shopify stores, and measurable ROI since 2018.',
     images: ['/uploads/contact.webp'],
   },
   alternates: {
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
-      <JsonLd data={getWebPageSchema({ title: 'About Abtel Cloud Services | San Antonio Digital Studio', description: 'San Antonio digital studio building premium websites, mobile apps, Shopify stores & custom software since 2018. 6-stage process, transparent pricing, measurable ROI. Meet the team.', url: canonicalUrl })} />
+      <JsonLd data={getWebPageSchema({ title: 'About Abtel Cloud Services | San Antonio Digital Studio', description: 'Meet Abtel Cloud Services — a digital engineering studio delivering custom web platforms, mobile apps, Shopify stores, and measurable ROI since 2018.', url: canonicalUrl })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'About Us', url: canonicalUrl }])} />
       <AboutClient />
     </>

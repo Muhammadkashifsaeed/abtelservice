@@ -9,10 +9,10 @@ const canonicalUrl = getCanonicalUrl('/work');
 
 export const metadata: Metadata = {
   title: 'Our Work | Web, Mobile, Shopify & AI Case Studies',
-  description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify stores, Flutter apps, desktop software, AI tools, and SEO campaigns. Real results for real clients.',
+  description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify storefronts, mobile apps, desktop software, AI tools, and SEO campaigns.',
   openGraph: {
     title: 'Our Work | Web, Mobile, Shopify & AI Case Studies',
-    description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify stores, Flutter apps, desktop software, AI tools, and SEO campaigns. Real results for real clients.',
+    description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify storefronts, mobile apps, desktop software, AI tools, and SEO campaigns.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Our Work | Web, Mobile, Shopify & AI Case Studies',
-    description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify stores, Flutter apps, desktop software, AI tools, and SEO campaigns. Real results for real clients.',
+    description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify storefronts, mobile apps, desktop software, AI tools, and SEO campaigns.',
     images: ['/uploads/contact.webp'],
   },
   alternates: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 export default function Work() {
   return (
     <>
-      <JsonLd data={getWebPageSchema({ title: 'Our Work | Web, Mobile, Shopify & AI Case Studies', description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify stores, Flutter apps, desktop software, AI tools, and SEO campaigns. Real results for real clients.', url: canonicalUrl })} />
+      <JsonLd data={getWebPageSchema({ title: 'Our Work | Web, Mobile, Shopify & AI Case Studies', description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify storefronts, mobile apps, desktop software, AI tools, and SEO campaigns.', url: canonicalUrl })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Our Work', url: canonicalUrl }])} />
       <WorkClient />
     </>

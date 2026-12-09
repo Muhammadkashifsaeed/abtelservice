@@ -7,14 +7,14 @@ const canonicalUrl = getCanonicalUrl('/404');
 
 export const metadata: Metadata = {
   title: 'Page Not Found',
-  description: 'The page you\'re looking for doesn\'t exist. Return to the homepage or explore our services, portfolio, insights, or contact us for a free consultation.',
+  description: 'The page you are looking for does not exist. Return to the homepage or explore our services, portfolio, blog, or contact us.',
   robots: {
     index: false,
     follow: false,
   },
   openGraph: {
     title: 'Page Not Found | Abtel Cloud Services',
-    description: 'The page you\'re looking for doesn\'t exist. Return to the homepage or explore our services, portfolio, insights, or contact us for a free consultation.',
+    description: 'The page you are looking for does not exist. Return to the homepage or explore our services, portfolio, blog, or contact us.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Page Not Found | Abtel Cloud Services',
-    description: 'The page you\'re looking for doesn\'t exist. Return to the homepage or explore our services, portfolio, insights, or contact us for a free consultation.',
+    description: 'The page you are looking for does not exist. Return to the homepage or explore our services, portfolio, blog, or contact us.',
     images: ['/uploads/contact.webp'],
   },
 };

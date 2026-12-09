@@ -9,10 +9,10 @@ const canonicalUrl = getCanonicalUrl('/consultation');
 
 export const metadata: Metadata = {
   title: 'Free Consultation | Web, App, SEO & Digital Strategy',
-  description: 'Book a free 30-minute consultation with Abtel Cloud Services. Discuss your web, mobile, Shopify, SEO, or AI project. No obligation — get a clear roadmap and quote.',
+  description: 'Book a free 30-minute consultation with Abtel Cloud Services for your web, mobile app, Shopify, SEO, or AI project and get a clear roadmap.',
   openGraph: {
     title: 'Free Consultation | Web, App, SEO & Digital Strategy',
-    description: 'Book a free 30-minute consultation with Abtel Cloud Services. Discuss your web, mobile, Shopify, SEO, or AI project. No obligation — get a clear roadmap and quote.',
+    description: 'Book a free 30-minute consultation with Abtel Cloud Services for your web, mobile app, Shopify, SEO, or AI project and get a clear roadmap.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Free Consultation | Web, App, SEO & Digital Strategy',
-    description: 'Book a free 30-minute consultation with Abtel Cloud Services. Discuss your web, mobile, Shopify, SEO, or AI project. No obligation — get a clear roadmap and quote.',
+    description: 'Book a free 30-minute consultation with Abtel Cloud Services for your web, mobile app, Shopify, SEO, or AI project and get a clear roadmap.',
     images: ['/uploads/contact.webp'],
   },
   alternates: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
 export default function Consultation() {
   return (
     <>
-      <JsonLd data={getServiceSchema({ title: 'Free Consultation | Web, App, SEO & Digital Strategy', description: 'Book a free 30-minute consultation with Abtel Cloud Services. Discuss your web, mobile, Shopify, SEO, or AI project. No obligation — get a clear roadmap and quote.', url: canonicalUrl, provider: brand })} />
+      <JsonLd data={getServiceSchema({ title: 'Free Consultation | Web, App, SEO & Digital Strategy', description: 'Book a free 30-minute consultation with Abtel Cloud Services for your web, mobile app, Shopify, SEO, or AI project and get a clear roadmap.', url: canonicalUrl, provider: brand })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Free Consultation', url: canonicalUrl }])} />
       <ConsultationClient />
     </>

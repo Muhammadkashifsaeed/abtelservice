@@ -16,7 +16,6 @@ export default function ServicesClient() {
           <article key={s.id}>
             <Divider at="38%" />
             <div className="service-head">
-              <span className="num">{i + 1}</span>
               <h2>{s.title}</h2>
             </div>
             {s.image && <span className="cover notch"><img src={s.image} alt="" loading={i ? 'lazy' : undefined} /></span>}

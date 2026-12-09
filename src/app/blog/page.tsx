@@ -8,11 +8,11 @@ const canonicalUrl = getCanonicalUrl('/blog');
 
 export const metadata: Metadata = {
   title: 'Blog',
-  description: 'Latest articles on web development, digital marketing, mobile apps, e-commerce, design, and integrations from the Abtel Cloud Services team.',
+  description: 'Practical insights on web development, digital marketing, mobile apps, Shopify e-commerce, UI/UX design, and API integrations from Abtel Cloud Services.',
   keywords: ['blog', 'web development', 'digital marketing', 'mobile apps', 'e-commerce', 'UI/UX design', 'API integrations', 'SEO', 'Shopify', 'AI'],
   openGraph: {
     title: 'Blog | Abtel Cloud Services',
-    description: 'Latest articles on web development, digital marketing, mobile apps, e-commerce, design, and integrations from the Abtel Cloud Services team.',
+    description: 'Practical insights on web development, digital marketing, mobile apps, Shopify e-commerce, UI/UX design, and API integrations from Abtel Cloud Services.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Blog | Abtel Cloud Services',
-    description: 'Latest articles on web development, digital marketing, mobile apps, e-commerce, design, and integrations from the Abtel Cloud Services team.',
+    description: 'Practical insights on web development, digital marketing, mobile apps, Shopify e-commerce, UI/UX design, and API integrations from Abtel Cloud Services.',
     images: ['/uploads/contact.webp'],
   },
   alternates: {

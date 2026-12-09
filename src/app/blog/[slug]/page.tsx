@@ -10,6 +10,7 @@ const posts = [
     image: '/uploads/web-main.webp',
     title: 'The ROI of a Professional Website',
     text: 'Why Your Business Can’t Afford to Settle',
+    seoDescription: 'Discover why a professionally engineered website outperforms DIY templates with higher traffic, stronger conversions, and measurable long-term ROI.',
     body: `
       <h2>Why Your Business Can’t Afford to Settle</h2>
       <p>In today’s digital-first world, your website isn’t just an online brochure — it’s your 24/7 salesperson, brand ambassador, and conversion engine. Yet, too many businesses still rely on outdated, DIY solutions that cost them far more than they save.</p>
@@ -90,6 +91,7 @@ const posts = [
     image: '/uploads/desktop-main.webp',
     title: 'Why DIY Website Builders Cost You More in the Long Run',
     text: 'For many small business owners, the appeal of DIY website builders is understandable — low upfront cost, drag-and-drop simplicity, and fast launch. But the hidden costs add up.',
+    seoDescription: 'Learn the hidden costs of DIY website builders—from recurring fees and SEO limits to poor scalability—and why custom websites pay off faster.',
     body: `
       <h2>Why DIY Website Builders Cost You More in the Long Run</h2>
       <p>For many small business owners, the appeal of DIY website builders like Wix, Squarespace, or GoDaddy seems obvious: low monthly costs, quick setup, and no coding required. On the surface, it feels like a bargain—until you realize that bargain often comes with hidden costs that eat away at your time, growth, and profits.</p>
@@ -128,6 +130,7 @@ const posts = [
     image: '/uploads/app-main.webp',
     title: '5 Things Every Small Business Website Needs in 2025',
     text: 'The digital landscape is evolving faster than ever, and for small businesses, keeping up can feel overwhelming.',
+    seoDescription: 'Five essentials every small business website needs in 2025: fast mobile speed, SSL security, clear lead funnels, automation, and quality content.',
     body: `
       <h2>5 Things Every Small Business Website Needs in 2025</h2>
       <p>The digital landscape is evolving faster than ever, and for small businesses, your website is no longer just a digital business card—it’s your storefront, salesperson, and customer support hub all rolled into one. In 2025, the bar is higher, and customers expect more than just a clean design. They want speed, trust, and a seamless experience. If your site isn’t delivering, you’re leaving opportunities (and revenue) on the table.</p>
@@ -193,12 +196,14 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const pageUrl = getCanonicalUrl(`/blog/${params.slug}`);
 
+  const description = post.seoDescription || post.text;
+
   return {
     title: post.title,
-    description: post.text,
+    description,
     openGraph: {
       title: `${post.title} | ${brand}`,
-      description: post.text,
+      description,
       url: pageUrl,
       siteName: brand,
       type: 'article',
@@ -216,7 +221,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} | ${brand}`,
-      description: post.text,
+      description,
       images: [post.image],
     },
     alternates: {

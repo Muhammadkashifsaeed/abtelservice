@@ -56,7 +56,7 @@ export default function AboutClient() {
         <div className="story-grid">
           <div className="story-left">
             <span className="story-kicker">OUR STORY</span>
-            <h1 className="story-heading">A Trusted Team of Software Developers, Pioneers in Innovative Technology!</h1>
+            <h2 className="story-heading">A Trusted Team of Software Developers, Pioneers in Innovative Technology!</h2>
           </div>
           <div className="story-right">
             <p className="story-intro">We are an ORGANIZED TEAM, dedicated to maximizing client ROI.</p>
@@ -80,7 +80,7 @@ export default function AboutClient() {
         </div>
       </section>
 
-      <section className="band band-split" data-theme="light">
+      <section className="band band-split about-approach" data-theme="light">
         <div className="band-head"><h2>{t('about.approach.title')}</h2></div>
         <div className="prose">
           <p>{t('about.approach.text')}</p>
@@ -97,7 +97,7 @@ export default function AboutClient() {
         </ul>
       </section>
 
-      <section className="customers dark" data-theme="dark">
+      <section className="customers" data-theme="light">
         <h3 className="customers-subhead">Join our 30,000 happy customers</h3>
         <div className="logo-carousel">
           <div className="logo-track">
