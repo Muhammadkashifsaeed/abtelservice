@@ -7,7 +7,7 @@ const siteUrl = getSiteUrl();
 const canonicalUrl = getCanonicalUrl('/blog');
 
 export const metadata: Metadata = {
-  title: 'Blog | Abtel Cloud Services',
+  title: 'Blog',
   description: 'Latest articles on web development, digital marketing, mobile apps, e-commerce, design, and integrations from the Abtel Cloud Services team.',
   keywords: ['blog', 'web development', 'digital marketing', 'mobile apps', 'e-commerce', 'UI/UX design', 'API integrations', 'SEO', 'Shopify', 'AI'],
   openGraph: {

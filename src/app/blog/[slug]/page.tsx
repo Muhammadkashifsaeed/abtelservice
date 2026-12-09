@@ -194,7 +194,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   const pageUrl = getCanonicalUrl(`/blog/${params.slug}`);
 
   return {
-    title: `${post.title} | ${brand}`,
+    title: post.title,
     description: post.text,
     openGraph: {
       title: `${post.title} | ${brand}`,

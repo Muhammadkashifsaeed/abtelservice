@@ -17,14 +17,15 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   
   const siteUrl = getSiteUrl();
   const pageUrl = getCanonicalUrl(`/services/${params.slug}`);
-  const title = s.meta_title || `${s.title} | ${brand}`;
+  const ogTitle = s.meta_title || `${s.title} | ${brand}`;
   const description = s.meta_description || s.summary;
+  const ogImage = s.image || '/uploads/contact.webp';
 
   return {
-    title,
+    title: s.meta_title ? { absolute: s.meta_title } : s.title,
     description,
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       url: pageUrl,
       siteName: brand,
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       locale: 'en_US',
       images: [
         {
-          url: s.cover_image || '/uploads/contact.webp',
+          url: ogImage,
           width: 1200,
           height: 630,
           alt: `${s.title} - ${brand}`,
@@ -41,9 +42,9 @@ export async function generateMetadata({ params }): Promise<Metadata> {
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: ogTitle,
       description,
-      images: [s.cover_image || '/uploads/contact.webp'],
+      images: [ogImage],
     },
     alternates: {
       canonical: pageUrl,
@@ -65,7 +66,7 @@ export default function ServiceDetail({ params }) {
 
   return (
     <>
-      <JsonLd data={getServiceSchema({ title: s.title, description: s.summary, url: pageUrl, image: s.cover_image, provider: brand })} />
+      <JsonLd data={getServiceSchema({ title: s.title, description: s.summary, url: pageUrl, image: s.image, provider: brand })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Services', url: getCanonicalUrl('/services') }, { name: s.title, url: pageUrl }])} />
       <ServiceDetailClient service={s} others={others} />
     </>

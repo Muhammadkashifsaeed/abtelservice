@@ -4,8 +4,7 @@ import Statement from '@/components/home/Statement';
 import Journey from '@/components/home/Journey';
 import Build from '@/components/home/Build';
 import Process from '@/components/home/Process';
-import SelectedWork from '@/components/home/SelectedWork';
-import Reading from '@/components/home/Reading';
+import Customers from '@/components/home/Customers';
 import JsonLd from '@/components/JsonLd';
 import { getLocalBusinessSchema, getBreadcrumbSchema, brand } from '@/lib/structured-data';
 import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
@@ -14,7 +13,9 @@ const siteUrl = getSiteUrl();
 const canonicalUrl = getCanonicalUrl('');
 
 export const metadata: Metadata = {
-  title: 'IT Services & Website Development Company | Abtel Cloud Services',
+  title: {
+    absolute: 'IT Services & Website Development Company | Abtel Cloud Services',
+  },
   description: 'Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software. Free consultation.',
   keywords: [
     'IT services',
@@ -67,8 +68,7 @@ export default function Home() {
       <Journey />
       <Build />
       <Process />
-      <SelectedWork />
-      <Reading />
+      <Customers />
     </>
   );
 }

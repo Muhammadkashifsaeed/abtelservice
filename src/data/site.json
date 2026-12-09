@@ -359,8 +359,8 @@
       "cta_label": "Grow Your Traffic",
       "image": "/uploads/digital-marketing-main.webp",
       "gallery": [
-        "/uploads/digital-marketing-g1.webp",
-        "/uploads/digital-marketing-g2.webp"
+        "/uploads/marketing-g1.jpg",
+        "/uploads/marketing-g2.jpg"
       ],
       "scene": "chart",
       "meta_title": "",
@@ -470,8 +470,8 @@
       "cta_label": "Design My Product",
       "image": "/uploads/ui-ux-design-main.webp",
       "gallery": [
-        "/uploads/ui-ux-design-g1.webp",
-        "/uploads/o6xbhcys8098n431syla.jpg"
+        "/uploads/ui-ux-g1.jpg",
+        "/uploads/ui-ux-g2.jpg"
       ],
       "scene": "browser",
       "meta_title": "",
@@ -527,8 +527,8 @@
       "cta_label": "Connect My Stack",
       "image": "/uploads/api-integrations-main.webp",
       "gallery": [
-        "/uploads/api-integrations-g1.webp",
-        "/uploads/01-how-to-integrate-with-multiple-apis.jpg"
+        "/uploads/api-g1.jpg",
+        "/uploads/api-g2.jpg"
       ],
       "scene": "chip",
       "meta_title": "",

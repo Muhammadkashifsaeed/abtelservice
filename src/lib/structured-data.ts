@@ -1,6 +1,6 @@
-import { Metadata } from 'next';
+import { getSiteUrl } from './seo';
 
-export const siteUrl = 'https://abtelcloudservices.com';
+export const siteUrl = getSiteUrl();
 export const brand = 'Abtel Cloud Services';
 
 export function getOrganizationSchema() {
@@ -12,6 +12,7 @@ export function getOrganizationSchema() {
     logo: `${siteUrl}/uploads/black_acs_cloud_services_logo.png`,
     sameAs: [
       'https://www.instagram.com/abtelcloud/',
+      'https://www.facebook.com/abtelcloud/',
     ],
     contactPoint: {
       '@type': 'ContactPoint',
@@ -153,6 +154,7 @@ export function getLocalBusinessSchema() {
     ],
     sameAs: [
       'https://www.instagram.com/abtelcloud/',
+      'https://www.facebook.com/abtelcloud/',
     ],
   };
 }

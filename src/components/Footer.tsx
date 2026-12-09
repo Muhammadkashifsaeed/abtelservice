@@ -58,24 +58,51 @@ export default function Footer() {
           {phone && <a href={telLink(phone)}>{phone}</a>}
           <p>{t('settings.address')}</p>
           <p className="muted">{t('footer.availability')}</p>
-          <p className="footer-contact-social">
+          <div className="footer-contact-social">
             {contactSocials.filter(([key]) => t(key)).map(([key, name]) => (
-              <a key={key} href={t(key)} target="_blank" rel="noreferrer" aria-label={name}>
+              <a
+                key={key}
+                href={t(key)}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={name}
+                data-brand={name.toLowerCase()}
+              >
                 {name === 'Facebook' && (
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <defs>
+                      <clipPath id="footer-fb-clip">
+                        <circle cx="12" cy="12" r="11" />
+                      </clipPath>
+                    </defs>
+                    <circle cx="12" cy="12" r="11" fill="#1877F2" />
+                    <path
+                      clipPath="url(#footer-fb-clip)"
+                      fill="#ffffff"
+                      d="M16.2 15.2l.48-3.12h-3v-2.02c0-.85.42-1.69 1.76-1.69h1.36V5.7s-1.24-.21-2.42-.21c-2.46 0-4.07 1.49-4.07 4.2v2.4H7.5v3.11h2.81V23.5h3.37v-8.3h2.52z"
+                    />
                   </svg>
                 )}
                 {name === 'Instagram' && (
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="18" cy="6" r="1.5" />
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="footer-ig-grad" cx="30%" cy="107%" r="150%">
+                        <stop offset="0%" stopColor="#fdf497" />
+                        <stop offset="5%" stopColor="#fdf497" />
+                        <stop offset="45%" stopColor="#fd5949" />
+                        <stop offset="60%" stopColor="#d6249f" />
+                        <stop offset="90%" stopColor="#285AEB" />
+                      </radialGradient>
+                    </defs>
+                    <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#footer-ig-grad)" />
+                    <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#ffffff" strokeWidth="1.7" />
+                    <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ffffff" strokeWidth="1.7" />
+                    <circle cx="15.85" cy="8.15" r="1.05" fill="#ffffff" />
                   </svg>
                 )}
               </a>
             ))}
-          </p>
+          </div>
         </div>
         <nav className="footer-main" aria-label="Footer">
           {navLinks.map(([to, key]) => <Link key={to} href={to}>{t(key)}</Link>)}

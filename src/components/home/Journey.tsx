@@ -27,7 +27,7 @@ function ServiceText({ service, number, active }) {
     <li className={active ? 'is-active' : ''}>
       <h2>{(service.short_title || service.title).replaceAll('-', '‑')}</h2>
       <div>
-        <h3>{t('home.journey.prefix')} {number}.0</h3>
+        <h3>{t('home.journey.prefix')} {number}</h3>
         <p>{service.summary}</p>
         <ArrowLink to={`/services/${service.slug}`}>{t('home.journey.link')}</ArrowLink>
       </div>
@@ -74,7 +74,7 @@ export default function Journey() {
         </ol>
         <div className="journey-nav">
           {services.map((s, i) => (
-            <button key={s.id} type="button" aria-label={s.title} aria-current={i === active ? 'step' : undefined} onClick={() => goTo(i)}>{i + 1}.0</button>
+            <button key={s.id} type="button" aria-label={s.title} aria-current={i === active ? 'step' : undefined} onClick={() => goTo(i)}>{i + 1}</button>
           ))}
         </div>
       </div>
