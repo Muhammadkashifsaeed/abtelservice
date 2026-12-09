@@ -213,7 +213,7 @@ html { scrollbar-color: var(--accent) var(--paper); scrollbar-width: thin; }
 .process-text { position: absolute; left: var(--gutter); bottom: 34px; max-width: 370px; padding: 18px 22px 20px; margin-left: -22px; background: rgb(240 240 238 / 0.86); }
 .process-text h2 { font-size: clamp(24px, 2vw, 36px); margin-bottom: 12px; }
 .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 48px var(--gap); padding: clamp(56px, 6vw, 110px) var(--gutter) var(--space); }
-.phases h3 { margin: 4px 0 18px; font-size: clamp(28px, 2.8vw, 50px); }
+.phases h3 { margin: 16px 0 18px; font-size: clamp(28px, 2.8vw, 50px); }
 .phases .num { display: block; margin-top: 14px; }
 .phases p { max-width: 38ch; color: #525456; }
 
@@ -418,9 +418,17 @@ main > .band:last-child, main > .card-grid:last-child { padding-bottom: var(--sp
 .cta-links { display: grid; gap: 30px; justify-items: start; margin-top: 34px; }
 .footer-grid { display: grid; grid-template-columns: 4.6fr 4.2fr 3.200fr; gap: 48px var(--gap); padding: 72px var(--gutter); }
 .footer-grid a { display: block; width: fit-content; }
-.footer-contact { display: grid; gap: 6px; align-content: start; }
-.footer-contact > a:first-child { font-size: clamp(19px, 1.6vw, 26px); letter-spacing: -0.025em; font-weight: 550; margin-bottom: 8px; }
-.footer-contact .muted { max-width: 30ch; margin-top: 20px; }
+.footer-contact { display: grid; gap: 10px; align-content: start; }
+.footer-contact-item { display: inline-flex; align-items: center; gap: 12px; width: fit-content; }
+.footer-contact-email { font-size: clamp(19px, 1.6vw, 26px); letter-spacing: -0.025em; font-weight: 550; margin-bottom: 4px; overflow-wrap: anywhere; }
+.footer-contact-icon {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; border-radius: 8px;
+  background: rgb(255 255 255 / 0.05); border: 1px solid rgb(255 255 255 / 0.12);
+  color: var(--accent); transition: background 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+.footer-contact-item:hover .footer-contact-icon { background: rgb(255 255 255 / 0.1); border-color: var(--accent); transform: translateY(-1px); }
+.footer-contact .muted { max-width: 30ch; margin-top: 12px; }
 .footer-contact-social { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
 .footer-contact-social a {
   display: inline-flex; align-items: center; justify-content: center;
