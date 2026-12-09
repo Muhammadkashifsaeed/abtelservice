@@ -7,8 +7,8 @@ import { useSite, useText } from '@/lib/site';
 import { telLink, whatsappLink } from '@/lib/utils';
 
 export const navLinks = [
-  ['/', 'nav.home'], ['/services', 'nav.services'], ['/work', 'nav.work'], ['/insight', 'nav.insight'],
-  ['/news', 'nav.news'], ['/blog', 'nav.blog'], ['/about', 'nav.about'], ['/contact', 'nav.contact'],
+  ['/', 'nav.home'], ['/services', 'nav.services'], ['/work', 'nav.work'],
+  ['/blog', 'nav.blog'], ['/about', 'nav.about'], ['/contact', 'nav.contact'],
 ];
 
 const pageTitles: Record<string, string> = {
@@ -16,8 +16,6 @@ const pageTitles: Record<string, string> = {
   '/about': 'nav.about',
   '/services': 'nav.services',
   '/work': 'nav.work',
-  '/insight': 'nav.insight',
-  '/news': 'nav.news',
   '/blog': 'nav.blog',
   '/contact': 'nav.contact',
   '/consultation': 'nav.consultation',
@@ -26,9 +24,6 @@ const pageTitles: Record<string, string> = {
 function getPageTitle(pathname: string): string {
   if (pathname.startsWith('/services/') && pathname !== '/services') {
     return 'nav.services';
-  }
-  if (pathname.startsWith('/insight/') && pathname !== '/insight') {
-    return 'nav.insight';
   }
   if (pathname.startsWith('/blog/') && pathname !== '/blog') {
     return 'nav.blog';

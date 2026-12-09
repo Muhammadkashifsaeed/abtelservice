@@ -50,7 +50,7 @@ export function PostCover({ post }) {
 
 export function PostCard({ post, as: Heading = 'h3' }) {
   return (
-    <Link className="card" href={`/insight/${post.slug}`}>
+    <Link className="card" href={`/blog/${post.slug}`}>
       <PostCover post={post} />
       <span className="card-row">
         <Heading>{post.title}</Heading>

@@ -90,12 +90,6 @@ export default function BlogClient() {
           <h2>Explore More</h2>
         </div>
         <div className="link-list">
-          <a className="arrow-link" href="/insight">
-            <span className="arrow-link-row">Insight Articles<svg className="arrow arrow-right" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" /></svg></span>
-          </a>
-          <a className="arrow-link" href="/news">
-            <span className="arrow-link-row">Industry News<svg className="arrow arrow-right" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" /></svg></span>
-          </a>
           <a className="arrow-link" href="/services">
             <span className="arrow-link-row">Our Services<svg className="arrow arrow-right" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" /></svg></span>
           </a>
