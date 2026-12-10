@@ -222,6 +222,8 @@ html { scrollbar-color: var(--accent) var(--paper); scrollbar-width: thin; }
 
 /* ---- Shared page layout ---- */
 .page-hero { display: grid; grid-template-columns: 7fr 4fr; gap: clamp(36px, 4vw, 72px) 8%; align-content: end; min-height: min(78svh, 820px); padding: 190px var(--gutter) 64px; }
+.blog-post-hero { background: #000; }
+.blog-post-hero .badge { background: #000; color: #fff; border: 1px solid #37393c; }
 .page-hero .divider { grid-column: 1 / -1; order: 1; }
 .page-hero h1 { font-size: clamp(42px, 6vw, 112px); line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: break-word; }
 .page-hero-side { display: flex; flex-direction: column; justify-content: flex-end; gap: 36px; }

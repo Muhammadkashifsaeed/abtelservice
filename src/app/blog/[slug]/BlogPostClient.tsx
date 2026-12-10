@@ -8,7 +8,7 @@ export default function BlogPostClient({ post }) {
 
   return (
     <main>
-      <section className="page-hero dark" data-theme="dark">
+      <section className="page-hero dark blog-post-hero" data-theme="dark">
         <div className="divider" style={{ '--at': '72%' }} aria-hidden="true">
           <i></i>
           <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
