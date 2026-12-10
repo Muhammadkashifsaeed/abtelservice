@@ -198,7 +198,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   const pageUrl = getCanonicalUrl(`/blog/${slug}`);
 
   const description = post.seoDescription || post.text;
-  const image = `/og/blog/${slug}.jpg`;
+  const image = '/uploads/acs-app-icon-512.png';
 
   return {
     title: post.title,
@@ -212,13 +212,13 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       locale: 'en_US',
       authors: [post.author],
       publishedTime: new Date(post.date).toISOString(),
-      images: [{ url: image, width: 1200, height: 630, alt: `${post.title} | ${brand}` }],
+      images: [{ url: image, width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} | ${brand}`,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: `${post.title} | ${brand}` }],
+      images: [{ url: image, width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
     },
     alternates: {
       canonical: pageUrl,

@@ -19,13 +19,13 @@ export const metadata: Metadata = {
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-    images: [{ url: '/og/about.jpg', width: 1200, height: 630, alt: 'About Abtel Cloud Services' }],
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About ACS | San Antonio Digital Studio',
     description: 'Meet Abtel Cloud Services - a digital engineering studio delivering custom web platforms, mobile apps, Shopify stores, and measurable ROI since 2018.',
-    images: [{ url: '/og/about.jpg', width: 1200, height: 630, alt: 'About Abtel Cloud Services' }],
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
   alternates: {
     canonical: canonicalUrl,

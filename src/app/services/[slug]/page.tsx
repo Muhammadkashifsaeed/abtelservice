@@ -19,7 +19,7 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   const pageUrl = getCanonicalUrl(`/services/${slug}`);
   const ogTitle = s.meta_title || `${s.title} | ${brand}`;
   const description = s.meta_description || s.summary;
-  const image = `/og/services/${slug}.jpg`;
+  const image = '/uploads/acs-app-icon-512.png';
 
   return {
     title: s.meta_title ? { absolute: s.meta_title } : s.title,
@@ -31,13 +31,13 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       siteName: brand,
       type: 'website',
       locale: 'en_US',
-      images: [{ url: image, width: 1200, height: 630, alt: `${s.title} | ${brand}` }],
+      images: [{ url: image, width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: ogTitle,
       description,
-      images: [{ url: image, width: 1200, height: 630, alt: `${s.title} | ${brand}` }],
+      images: [{ url: image, width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
     },
     alternates: {
       canonical: pageUrl,

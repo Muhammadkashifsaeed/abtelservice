@@ -51,13 +51,13 @@ export const metadata = {
     siteName: brand,
     title: 'IT Services & Website Development Company | ACS',
     description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
-    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services — technology built to move your business forward' }],
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'IT Services & Website Development Company | ACS',
     description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
-    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services — technology built to move your business forward' }],
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
   icons: {
     icon: [

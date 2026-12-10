@@ -21,13 +21,13 @@ export const metadata: Metadata = {
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services' }],
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Page Not Found | ACS',
     description: 'The page you are looking for does not exist. Return to the homepage or explore our services, portfolio, blog, or contact us.',
-    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services' }],
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
 };
 
