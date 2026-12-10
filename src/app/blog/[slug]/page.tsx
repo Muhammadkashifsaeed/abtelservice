@@ -48,7 +48,6 @@ const posts = [
           </table>
           <p>That “cheap” DIY site? It can cost you thousands in lost leads, missed opportunities, and low conversions over time.</p>
         </div>
-        <img src="/uploads/Ways-A-Professional-Website-Pays-For-Itself.png" class="text-image-img" alt="Ways a professional website pays for itself" loading="lazy" />
       </div>
 
       <div class="text-image-pair">
@@ -60,7 +59,6 @@ const posts = [
             <li><strong>Scalability = Long-Term Savings</strong><br/>With our modular approach, your website grows with your business. You won’t need to rebuild from scratch every time you expand.</li>
           </ol>
         </div>
-        <img src="/uploads/Websites-That-Work-While-You-Sleep.png" class="text-image-img" alt="Websites that work while you sleep" loading="lazy" />
       </div>
 
       <h2>Abtel Cloud Services: Websites That Work While You Sleep</h2>
@@ -80,7 +78,6 @@ const posts = [
           <p>At Abtel Cloud Services, we help small businesses build websites that don’t just look great but actually work hard—capturing leads, engaging customers, and fueling growth.</p>
           <p>Ready to upgrade your site? Schedule a call with us today and let’s build something that grows with your business.</p>
         </div>
-        <img src="/uploads/Ready-to-See-Your-ROI-Multiply.png" class="text-image-img" alt="Ready to see your ROI multiply" loading="lazy" />
       </div>
     `,
     author: 'Abner Hill',
