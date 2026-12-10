@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next';
-import { PRODUCTION_SITE_URL } from '@/lib/seo';
+import { getSiteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
@@ -10,6 +10,7 @@ const blogSlugs = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const siteUrl = getSiteUrl();
   const siteData = require('@/lib/site.json');
   const services = (siteData.services || []).filter((s) => s.is_active !== false);
 
@@ -22,21 +23,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/consultation',
   ].map((route) => ({
-    url: `${PRODUCTION_SITE_URL}${route}`,
-    lastModified: new Date(),
+    url: `${siteUrl}${route}`,
     changeFrequency: 'weekly' as const,
     priority: route === '' ? 1 : 0.8,
   }));
 
   const serviceRoutes = services.map((service) => ({
-    url: `${PRODUCTION_SITE_URL}/services/${service.slug}`,
-    lastModified: new Date(),
+    url: `${siteUrl}/services/${service.slug}`,
     changeFrequency: 'monthly' as const,
     priority: 0.7,
   }));
 
   const blogRoutes = blogSlugs.map((post) => ({
-    url: `${PRODUCTION_SITE_URL}/blog/${post.slug}`,
+    url: `${siteUrl}/blog/${post.slug}`,
     lastModified: new Date(post.lastModified),
     changeFrequency: 'monthly' as const,
     priority: 0.6,

@@ -11,15 +11,15 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }): Promise<Metadata> {
+  const { slug } = await params;
   const { services } = await import('@/lib/site.json');
-  const s = services.find(x => x.slug === params.slug);
+  const s = services.find(x => x.slug === slug);
   if (!s) return { title: 'Service Not Found' };
   
-  const siteUrl = getSiteUrl();
-  const pageUrl = getCanonicalUrl(`/services/${params.slug}`);
+  const pageUrl = getCanonicalUrl(`/services/${slug}`);
   const ogTitle = s.meta_title || `${s.title} | ${brand}`;
   const description = s.meta_description || s.summary;
-  const ogImage = s.image || '/uploads/contact.webp';
+  const image = `/og/services/${slug}.jpg`;
 
   return {
     title: s.meta_title ? { absolute: s.meta_title } : s.title,
@@ -31,20 +31,13 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       siteName: brand,
       type: 'website',
       locale: 'en_US',
-      images: [
-        {
-          url: ogImage,
-          width: 1200,
-          height: 630,
-          alt: `${s.title} - ${brand}`,
-        },
-      ],
+      images: [{ url: image, width: 1200, height: 630, alt: `${s.title} | ${brand}` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: ogTitle,
       description,
-      images: [ogImage],
+      images: [{ url: image, width: 1200, height: 630, alt: `${s.title} | ${brand}` }],
     },
     alternates: {
       canonical: pageUrl,
@@ -52,9 +45,10 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   };
 }
 
-export default function ServiceDetail({ params }) {
+export default async function ServiceDetail({ params }) {
+  const { slug } = await params;
   const { services } = require('@/lib/site.json');
-  const s = services.find(x => x.slug === params.slug);
+  const s = services.find(x => x.slug === slug);
   
   if (!s) {
     notFound();
@@ -62,11 +56,11 @@ export default function ServiceDetail({ params }) {
 
   const others = services.filter(x => x.id !== s.id);
   const siteUrl = getSiteUrl();
-  const pageUrl = getCanonicalUrl(`/services/${params.slug}`);
+  const pageUrl = getCanonicalUrl(`/services/${slug}`);
 
   return (
     <>
-      <JsonLd data={getServiceSchema({ title: s.title, description: s.summary, url: pageUrl, image: s.image, provider: brand })} />
+      <JsonLd data={getServiceSchema({ title: s.title, description: s.summary, url: pageUrl, image: s.image })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Services', url: getCanonicalUrl('/services') }, { name: s.title, url: pageUrl }])} />
       <ServiceDetailClient service={s} others={others} />
     </>

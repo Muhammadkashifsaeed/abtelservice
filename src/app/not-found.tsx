@@ -9,30 +9,25 @@ export const metadata: Metadata = {
   title: 'Page Not Found',
   description: 'The page you are looking for does not exist. Return to the homepage or explore our services, portfolio, blog, or contact us.',
   robots: {
-    index: false,
-    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
   },
   openGraph: {
-    title: 'Page Not Found | Abtel Cloud Services',
+    title: 'Page Not Found | ACS',
     description: 'The page you are looking for does not exist. Return to the homepage or explore our services, portfolio, blog, or contact us.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-    images: [
-      {
-        url: '/uploads/contact.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Abtel Cloud Services - Page Not Found',
-      },
-    ],
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Page Not Found | Abtel Cloud Services',
+    title: 'Page Not Found | ACS',
     description: 'The page you are looking for does not exist. Return to the homepage or explore our services, portfolio, blog, or contact us.',
-    images: ['/uploads/contact.webp'],
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services' }],
   },
 };
 

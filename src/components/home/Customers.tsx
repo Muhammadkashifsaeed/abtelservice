@@ -13,6 +13,7 @@ const customerLogos = [
   { src: '/uploads/8.png', alt: 'Solarflux Energy' },
   { src: '/uploads/9.png', alt: 'Green-Harvest Farms' },
   { src: '/uploads/10.png', alt: 'Pinnacle Wealth Partners' },
+  { src: '/uploads/alowing.jpg', alt: 'Anhalt Halle Germania Farmer Verein' },
 ];
 
 export default function Customers() {
@@ -21,7 +22,7 @@ export default function Customers() {
       <div className="home-customers-head">
         <Divider at="50%" />
         <h2 id="home-customers-heading" className="home-customers-title">
-          Join our <span>30,000</span> happy customers
+          Join our happy customers
         </h2>
         <p className="home-customers-sub">
           Trusted by ambitious startups, agencies, and enterprises worldwide.

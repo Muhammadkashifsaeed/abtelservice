@@ -17,20 +17,13 @@ export const metadata: Metadata = {
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-  images: [
-      {
-        url: '/uploads/contact.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Free Consultation - Abtel Cloud Services',
-      },
-    ],
+    images: [{ url: '/og/consultation.jpg', width: 1200, height: 630, alt: 'Book a consultation with Abtel Cloud Services' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Free Consultation | Web, App, SEO & Digital Strategy',
     description: 'Book a free 30-minute consultation with Abtel Cloud Services for your web, mobile app, Shopify, SEO, or AI project and get a clear roadmap.',
-    images: ['/uploads/contact.webp'],
+    images: [{ url: '/og/consultation.jpg', width: 1200, height: 630, alt: 'Book a consultation with Abtel Cloud Services' }],
   },
   alternates: {
     canonical: canonicalUrl,
@@ -40,7 +33,7 @@ export const metadata: Metadata = {
 export default function Consultation() {
   return (
     <>
-      <JsonLd data={getServiceSchema({ title: 'Free Consultation | Web, App, SEO & Digital Strategy', description: 'Book a free 30-minute consultation with Abtel Cloud Services for your web, mobile app, Shopify, SEO, or AI project and get a clear roadmap.', url: canonicalUrl, provider: brand })} />
+      <JsonLd data={getServiceSchema({ title: 'Free Consultation | Web, App, SEO & Digital Strategy', description: 'Book a free 30-minute consultation with Abtel Cloud Services for your web, mobile app, Shopify, SEO, or AI project and get a clear roadmap.', url: canonicalUrl })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Free Consultation', url: canonicalUrl }])} />
       <ConsultationClient />
     </>

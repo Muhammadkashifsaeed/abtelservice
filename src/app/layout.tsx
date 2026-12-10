@@ -3,7 +3,7 @@ import '@fontsource-variable/libre-franklin';
 import '@fontsource/almarai';
 import RootLayoutClient from './RootLayoutClient';
 import JsonLd from '@/components/JsonLd';
-import { getOrganizationSchema, getWebsiteSchema, brand, getLocalBusinessSchema } from '@/lib/structured-data';
+import { getOrganizationSchema, getWebsiteSchema, brand } from '@/lib/structured-data';
 import { getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
@@ -11,8 +11,8 @@ const siteUrl = getSiteUrl();
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'IT Services & Website Development Company | Abtel Cloud Services',
-    template: '%s | Abtel Cloud Services',
+    default: 'IT Services & Website Development Company | ACS',
+    template: '%s | ACS',
   },
   description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
   keywords: [
@@ -28,7 +28,7 @@ export const metadata = {
     'AI integration',
     'SEO services',
     'San Antonio web agency',
-    'Abtel Cloud Services',
+    'ACS',
   ],
   authors: [{ name: 'Abtel Cloud Services', url: siteUrl }],
   creator: 'Abtel Cloud Services',
@@ -49,31 +49,25 @@ export const metadata = {
     locale: 'en_US',
     url: siteUrl,
     siteName: brand,
-    title: 'IT Services & Website Development Company | Abtel Cloud Services',
+    title: 'IT Services & Website Development Company | ACS',
     description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
-    images: [
-      {
-        url: '/uploads/contact.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Abtel Cloud Services - IT Services & Website Development',
-      },
-    ],
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services — technology built to move your business forward' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'IT Services & Website Development Company | Abtel Cloud Services',
+    title: 'IT Services & Website Development Company | ACS',
     description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
-    images: ['/uploads/contact.webp'],
-    creator: '@abtelcloud',
-  },
-  alternates: {
-    canonical: siteUrl,
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services — technology built to move your business forward' }],
   },
   icons: {
-    icon: '/uploads/acs_cloud_monogram_favicon.png',
-    shortcut: '/uploads/acs_cloud_monogram_favicon.png',
-    apple: '/uploads/acs_cloud_monogram_favicon.png',
+    icon: [
+      { url: '/uploads/acs-favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/uploads/acs-app-icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/uploads/acs-app-icon-512.png', sizes: '512x512', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: '/uploads/acs-favicon-32.png',
+    apple: [{ url: '/uploads/acs-apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/site.webmanifest',
 };
@@ -82,14 +76,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
-        <link rel="icon" href="/uploads/acs_cloud_monogram_favicon.png" />
-        <link rel="apple-touch-icon" href="/uploads/acs_cloud_monogram_favicon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
         <meta name="theme-color" content="#3E9ACF" />
-        <meta name="robots" content="index, follow" />
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebsiteSchema()} />
-        <JsonLd data={getLocalBusinessSchema()} />
       </head>
       <body suppressHydrationWarning>
         <RootLayoutClient>{children}</RootLayoutClient>

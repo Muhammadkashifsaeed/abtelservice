@@ -17,20 +17,13 @@ export const metadata: Metadata = {
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-  images: [
-      {
-        url: '/uploads/contact.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Contact Abtel Cloud Services - Free Consultation',
-      },
-    ],
+    images: [{ url: '/og/contact.jpg', width: 1200, height: 630, alt: 'Contact Abtel Cloud Services' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Us | Free Consultation, San Antonio, TX',
     description: 'Contact Abtel Cloud Services in San Antonio, TX. Email sales@abtelcloudservices.com, call +1 800 484 4204, or message us on WhatsApp.',
-    images: ['/uploads/contact.webp'],
+    images: [{ url: '/og/contact.jpg', width: 1200, height: 630, alt: 'Contact Abtel Cloud Services' }],
   },
   alternates: {
     canonical: canonicalUrl,

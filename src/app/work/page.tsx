@@ -17,20 +17,13 @@ export const metadata: Metadata = {
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-  images: [
-      {
-        url: '/uploads/contact.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Abtel Cloud Services Portfolio - Case Studies',
-      },
-    ],
+    images: [{ url: '/og/work.jpg', width: 1200, height: 630, alt: 'Selected work by Abtel Cloud Services' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Our Work | Web, Mobile, Shopify & AI Case Studies',
     description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify storefronts, mobile apps, desktop software, AI tools, and SEO campaigns.',
-    images: ['/uploads/contact.webp'],
+    images: [{ url: '/og/work.jpg', width: 1200, height: 630, alt: 'Selected work by Abtel Cloud Services' }],
   },
   alternates: {
     canonical: canonicalUrl,

@@ -14,7 +14,7 @@ const canonicalUrl = getCanonicalUrl('');
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'IT Services & Website Development Company | Abtel Cloud Services',
+    absolute: 'IT Services & Website Development Company | ACS',
   },
   description: 'IT services and website development that turn visitors into clients. Custom websites, Shopify stores, mobile apps, AI, and SEO. Free consultation.',
   keywords: [
@@ -32,26 +32,19 @@ export const metadata: Metadata = {
     'San Antonio web agency',
   ],
   openGraph: {
-    title: 'IT Services & Website Development Company | Abtel Cloud Services',
+    title: 'IT Services & Website Development Company | ACS',
     description: 'IT services and website development that turn visitors into clients. Custom websites, Shopify stores, mobile apps, AI, and SEO. Free consultation.',
     url: siteUrl,
     siteName: brand,
     type: 'website',
     locale: 'en_US',
-  images: [
-      {
-        url: '/uploads/contact.webp',
-        width: 1200,
-        height: 630,
-        alt: 'Abtel Cloud Services - IT Services & Website Development',
-      },
-    ],
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services — technology built to move your business forward' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'IT Services & Website Development Company | Abtel Cloud Services',
+    title: 'IT Services & Website Development Company | ACS',
     description: 'IT services and website development that turn visitors into clients. Custom websites, Shopify stores, mobile apps, AI, and SEO. Free consultation.',
-    images: ['/uploads/contact.webp'],
+    images: [{ url: '/og/home.jpg', width: 1200, height: 630, alt: 'Abtel Cloud Services — technology built to move your business forward' }],
   },
   alternates: {
     canonical: canonicalUrl,

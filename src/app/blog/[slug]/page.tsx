@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import BlogPostClient from './BlogPostClient';
-import { brand } from '@/lib/structured-data';
+import JsonLd from '@/components/JsonLd';
+import { brand, getArticleSchema, getBreadcrumbSchema } from '@/lib/structured-data';
 import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
 
 const posts = [
@@ -130,7 +131,7 @@ const posts = [
     image: '/uploads/app-main.webp',
     title: '5 Things Every Small Business Website Needs in 2025',
     text: 'The digital landscape is evolving faster than ever, and for small businesses, keeping up can feel overwhelming.',
-    seoDescription: 'Five essentials every small business website needs in 2025: fast mobile speed, SSL security, clear lead funnels, automation, and quality content.',
+    seoDescription: 'Five essentials for a small business website: fast mobile performance, secure browsing, clear lead paths, automation, and useful content.',
     body: `
       <h2>5 Things Every Small Business Website Needs in 2025</h2>
       <p>The digital landscape is evolving faster than ever, and for small businesses, your website is no longer just a digital business card—it’s your storefront, salesperson, and customer support hub all rolled into one. In 2025, the bar is higher, and customers expect more than just a clean design. They want speed, trust, and a seamless experience. If your site isn’t delivering, you’re leaving opportunities (and revenue) on the table.</p>
@@ -190,13 +191,14 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }): Promise<Metadata> {
-  const post = posts.find((p) => p.slug === params.slug);
+  const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
   if (!post) return { title: 'Blog Post Not Found' };
 
-  const siteUrl = getSiteUrl();
-  const pageUrl = getCanonicalUrl(`/blog/${params.slug}`);
+  const pageUrl = getCanonicalUrl(`/blog/${slug}`);
 
   const description = post.seoDescription || post.text;
+  const image = `/og/blog/${slug}.jpg`;
 
   return {
     title: post.title,
@@ -209,20 +211,14 @@ export async function generateMetadata({ params }): Promise<Metadata> {
       type: 'article',
       locale: 'en_US',
       authors: [post.author],
-      images: [
-        {
-          url: post.image,
-          width: 1200,
-          height: 630,
-          alt: `${post.title} - ${brand}`,
-        },
-      ],
+      publishedTime: new Date(post.date).toISOString(),
+      images: [{ url: image, width: 1200, height: 630, alt: `${post.title} | ${brand}` }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${post.title} | ${brand}`,
       description,
-      images: [post.image],
+      images: [{ url: image, width: 1200, height: 630, alt: `${post.title} | ${brand}` }],
     },
     alternates: {
       canonical: pageUrl,
@@ -230,8 +226,30 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   };
 }
 
-export default function BlogPost({ params }) {
-  const post = posts.find((p) => p.slug === params.slug);
+export default async function BlogPost({ params }) {
+  const { slug } = await params;
+  const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
-  return <BlogPostClient post={post} />;
+  const pageUrl = getCanonicalUrl(`/blog/${slug}`);
+  const datePublished = new Date(post.date).toISOString();
+
+  return (
+    <>
+      <JsonLd data={getArticleSchema({
+        title: post.title,
+        description: post.seoDescription || post.text,
+        url: pageUrl,
+        image: post.image,
+        authorName: post.author,
+        datePublished,
+        publisher: 'Abtel Cloud Services',
+      })} />
+      <JsonLd data={getBreadcrumbSchema([
+        { name: 'Home', url: getSiteUrl() },
+        { name: 'Blog', url: getCanonicalUrl('/blog') },
+        { name: post.title, url: pageUrl },
+      ])} />
+      <BlogPostClient post={post} />
+    </>
+  );
 }

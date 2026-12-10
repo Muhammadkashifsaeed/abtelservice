@@ -1,4 +1,4 @@
-export const PRODUCTION_SITE_URL = 'https://abtelservice.vercel.app';
+export const PRODUCTION_SITE_URL = 'https://abtelcloudservices.com';
 export const DEVELOPMENT_SITE_URL = 'http://localhost:3000';
 
 export function getSiteUrl(): string {
@@ -6,14 +6,15 @@ export function getSiteUrl(): string {
     return DEVELOPMENT_SITE_URL;
   }
   if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL;
+    return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, '');
   }
   return PRODUCTION_SITE_URL;
 }
 
 export function getCanonicalUrl(path: string = ''): string {
-  const base = getSiteUrl();
-  return `${base}${path.startsWith('/') ? path : `/${path}`}`;
+  const base = getSiteUrl().replace(/\/+$/, '');
+  const normalizedPath = path ? `/${path.replace(/^\/+/, '')}` : '';
+  return `${base}${normalizedPath}`;
 }
 
-export const brand = 'Abtel Cloud Services';
+export const brand = 'ACS';

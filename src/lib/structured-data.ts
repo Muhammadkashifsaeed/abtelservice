@@ -1,25 +1,39 @@
 import { getSiteUrl } from './seo';
+import siteData from './site.json';
 
 export const siteUrl = getSiteUrl();
-export const brand = 'Abtel Cloud Services';
+export const brand = 'ACS';
+const fullBrand = 'Abtel Cloud Services';
+const siteContent = siteData.content;
+const socialProfiles = [siteContent['settings.facebook'], siteContent['settings.instagram']]
+  .filter(Boolean)
+  .map((profile) => {
+    const url = new URL(profile);
+    if (url.hostname.endsWith('instagram.com')) url.search = '';
+    if (url.hostname.endsWith('facebook.com')) url.searchParams.delete('mibextid');
+    return url.toString();
+  });
+
+function absoluteUrl(path: string): string {
+  return new URL(path, `${siteUrl}/`).toString();
+}
 
 export function getOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: brand,
+    '@id': `${siteUrl}/#organization`,
+    name: fullBrand,
     url: siteUrl,
-    logo: `${siteUrl}/uploads/black_acs_cloud_services_logo.png`,
-    sameAs: [
-      'https://www.instagram.com/abtelcloud/',
-      'https://www.facebook.com/abtelcloud/',
-    ],
+    logo: absoluteUrl('/uploads/black_acs_cloud_services_logo.png'),
+    sameAs: socialProfiles,
     contactPoint: {
       '@type': 'ContactPoint',
-      telephone: '+1-800-484-4204',
+      telephone: siteContent['settings.phone'],
+      email: siteContent['settings.email'],
       contactType: 'customer service',
       availableLanguage: 'English',
-      areaServed: 'US',
+      areaServed: 'United States',
     },
     address: {
       '@type': 'PostalAddress',
@@ -34,16 +48,10 @@ export function getWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: brand,
+    '@id': `${siteUrl}/#website`,
+    name: fullBrand,
     url: siteUrl,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${siteUrl}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    publisher: { '@id': `${siteUrl}/#organization` },
   };
 }
 
@@ -54,42 +62,43 @@ export function getWebPageSchema({ title, description, url, image }: { title: st
     name: title,
     description,
     url,
-    image: image ? `${siteUrl}${image}` : undefined,
-    isPartOf: { '@id': `${siteUrl}#website` },
+    image: image ? absoluteUrl(image) : undefined,
+    isPartOf: { '@id': `${siteUrl}/#website` },
   };
 }
 
-export function getServiceSchema({ title, description, url, image, provider = brand }: { title: string; description: string; url: string; image?: string; provider?: string }) {
+export function getServiceSchema({ title, description, url, image, provider = fullBrand }: { title: string; description: string; url: string; image?: string; provider?: string }) {
   return {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: title,
     description,
     url,
-    image: image ? `${siteUrl}${image}` : undefined,
+    image: image ? absoluteUrl(image) : undefined,
     provider: {
       '@type': 'Organization',
       name: provider,
       url: siteUrl,
+      '@id': `${siteUrl}/#organization`,
     },
     areaServed: 'US',
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: `${siteUrl}/consultation`,
-      servicePhone: '+1-800-484-4204',
+      servicePhone: siteContent['settings.phone'],
       availableLanguage: 'English',
     },
   };
 }
 
-export function getArticleSchema({ title, description, url, image, authorName, datePublished, dateModified, publisher = brand }: { title: string; description: string; url: string; image?: string; authorName: string; datePublished: string; dateModified?: string; publisher?: string }) {
+export function getArticleSchema({ title, description, url, image, authorName, datePublished, dateModified, publisher = fullBrand }: { title: string; description: string; url: string; image?: string; authorName: string; datePublished: string; dateModified?: string; publisher?: string }) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': 'BlogPosting',
     headline: title,
     description,
     url,
-    image: image ? `${siteUrl}${image}` : undefined,
+    image: image ? absoluteUrl(image) : undefined,
     author: {
       '@type': 'Person',
       name: authorName,
@@ -97,9 +106,10 @@ export function getArticleSchema({ title, description, url, image, authorName, d
     publisher: {
       '@type': 'Organization',
       name: publisher,
+      '@id': `${siteUrl}/#organization`,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteUrl}/uploads/black_acs_cloud_services_logo.png`,
+        url: absoluteUrl('/uploads/black_acs_cloud_services_logo.png'),
       },
     },
     datePublished,
@@ -127,35 +137,20 @@ export function getBreadcrumbSchema(items: { name: string; url: string }[]) {
 export function getLocalBusinessSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: brand,
+    '@type': 'ProfessionalService',
+    '@id': `${siteUrl}/#localbusiness`,
+    name: fullBrand,
     url: siteUrl,
-    telephone: '+1-800-484-4204',
-    email: 'sales@abtelcloudservices.com',
+    parentOrganization: { '@id': `${siteUrl}/#organization` },
+    telephone: siteContent['settings.phone'],
+    email: siteContent['settings.email'],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'San Antonio',
       addressRegion: 'TX',
       addressCountry: 'US',
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 29.4241,
-      longitude: -98.4936,
-    },
-    priceRange: '$$',
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00',
-      },
-    ],
-    sameAs: [
-      'https://www.instagram.com/abtelcloud/',
-      'https://www.facebook.com/abtelcloud/',
-    ],
+    sameAs: socialProfiles,
   };
 }
 

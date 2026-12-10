@@ -1,17 +1,23 @@
 {
-  "name": "Abtel Cloud Services",
-  "short_name": "Abtel",
+  "name": "ACS",
+  "short_name": "ACS",
   "description": "Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#fe422f",
+  "theme_color": "#3E9ACF",
   "icons": [
     {
-      "src": "/uploads/acs_cloud_monogram_favicon.png",
+      "src": "/uploads/acs-app-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/uploads/acs-app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

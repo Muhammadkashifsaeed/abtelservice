@@ -98,7 +98,7 @@ export default function AboutClient() {
       </section>
 
       <section className="customers" data-theme="light">
-        <h3 className="customers-subhead">Join our 30,000 happy customers</h3>
+        <h3 className="customers-subhead">Join our happy customers</h3>
         <div className="logo-carousel">
           <div className="logo-track">
             {[1, 2, 3, 4, 5, 6].map((n) => (
