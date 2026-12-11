@@ -6,13 +6,14 @@ import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
 const canonicalUrl = getCanonicalUrl('/contact');
+const contactBusinessSchema = (({ telephone, ...business }) => business)(getLocalBusinessSchema());
 
 export const metadata: Metadata = {
   title: 'Contact Us | Free Consultation, San Antonio, TX',
-  description: 'Contact Abtel Cloud Services in San Antonio, TX. Email sales@abtelcloudservices.com, call +1 800 484 4204, or message us on WhatsApp.',
+  description: 'Contact ACS in San Antonio, TX by email or WhatsApp to discuss your website, app, e-commerce, or software project.',
   openGraph: {
     title: 'Contact Us | Free Consultation, San Antonio, TX',
-    description: 'Contact Abtel Cloud Services in San Antonio, TX. Email sales@abtelcloudservices.com, call +1 800 484 4204, or message us on WhatsApp.',
+    description: 'Contact ACS in San Antonio, TX by email or WhatsApp to discuss your website, app, e-commerce, or software project.',
     url: canonicalUrl,
     siteName: brand,
     type: 'website',
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Contact Us | Free Consultation, San Antonio, TX',
-    description: 'Contact Abtel Cloud Services in San Antonio, TX. Email sales@abtelcloudservices.com, call +1 800 484 4204, or message us on WhatsApp.',
+    description: 'Contact ACS in San Antonio, TX by email or WhatsApp to discuss your website, app, e-commerce, or software project.',
     images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
   alternates: {
@@ -33,7 +34,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
-      <JsonLd data={getLocalBusinessSchema()} />
+      <JsonLd data={contactBusinessSchema} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Contact', url: canonicalUrl }])} />
       <ContactClient />
     </>

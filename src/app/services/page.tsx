@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 import ServicesClient from './ServicesClient';
 import JsonLd from '@/components/JsonLd';
-import { getServiceSchema, getBreadcrumbSchema, brand } from '@/lib/structured-data';
+import { getServiceSchema, getBreadcrumbSchema } from '@/lib/structured-data';
 import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
@@ -9,21 +9,21 @@ const canonicalUrl = getCanonicalUrl('/services');
 
 export const metadata: Metadata = {
   title: 'Digital Services | Web Dev, Mobile Apps, SEO & Shopify',
-  description: 'Explore Abtel Cloud Services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.',
+  description: 'Explore ACS services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.',
   openGraph: {
     title: 'Digital Services | Web Dev, Mobile Apps, SEO & Shopify',
-    description: 'Explore Abtel Cloud Services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.',
+    description: 'Explore ACS services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.',
     url: canonicalUrl,
-    siteName: brand,
+    siteName: 'ACS',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'ACS logo' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Digital Services | Web Dev, Mobile Apps, SEO & Shopify',
-    description: 'Explore Abtel Cloud Services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.',
-    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
+    description: 'Explore ACS services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.',
+    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'ACS logo' }],
   },
   alternates: {
     canonical: canonicalUrl,
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 export default function Services() {
   return (
     <>
-      <JsonLd data={getServiceSchema({ title: 'Digital Services | Web Dev, Mobile Apps, SEO & Shopify', description: 'Explore Abtel Cloud Services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.', url: canonicalUrl })} />
+      <JsonLd data={getServiceSchema({ title: 'Digital Services | Web Dev, Mobile Apps, SEO & Shopify', description: 'Explore ACS services: custom web development, mobile apps, Shopify e-commerce, digital marketing, UI/UX design, and API integrations.', url: canonicalUrl })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Services', url: canonicalUrl }])} />
       <ServicesClient />
     </>

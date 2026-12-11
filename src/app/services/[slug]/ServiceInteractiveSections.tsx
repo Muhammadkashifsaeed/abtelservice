@@ -1,0 +1,95 @@
+'use client';
+
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import type { ServicePillar, ServiceStage } from './service-experience';
+
+const smooth = [0.22, 1, 0.36, 1] as const;
+
+function moveTabFocus(event: KeyboardEvent<HTMLButtonElement>, index: number, count: number, orientation: 'horizontal' | 'vertical', select: (next: number) => void) {
+  const previous = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp';
+  const next = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown';
+  let target = index;
+  if (event.key === previous) target = (index - 1 + count) % count;
+  else if (event.key === next) target = (index + 1) % count;
+  else if (event.key === 'Home') target = 0;
+  else if (event.key === 'End') target = count - 1;
+  else return;
+  event.preventDefault();
+  select(target);
+  event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[target]?.focus();
+}
+
+export function ScopeSwitcher({ serviceTitle, pillars }: { serviceTitle: string; pillars: ServicePillar[] }) {
+  const [active, setActive] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const selected = pillars[active];
+  if (!selected) return null;
+
+  return <div className="service-scope">
+    <div className="service-scope-tabs" role="tablist" aria-label={`${serviceTitle} service scope`}>
+      {pillars.map((pillar, index) => <button key={pillar.label} className={active === index ? 'is-active' : ''} type="button" role="tab" id={`scope-tab-${index}`} aria-selected={active === index} aria-controls="scope-panel" tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)} onKeyDown={(event) => moveTabFocus(event, index, pillars.length, 'horizontal', setActive)}>
+        <span>{String(index + 1).padStart(2, '0')}</span>{pillar.label}
+      </button>)}
+    </div>
+    <div className="service-scope-panel-wrap">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={selected.label} className="service-scope-panel" id="scope-panel" role="tabpanel" aria-labelledby={`scope-tab-${active}`} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0 : 0.34, ease: smooth }}>
+          <span className="service-scope-kicker">{serviceTitle} / {selected.label}</span>
+          <h3>{selected.title}</h3>
+          <p>{selected.description}</p>
+          <ul>{selected.outputs.map((output) => <li key={output}>{output}</li>)}</ul>
+          <a href="#start">Discuss this scope <span aria-hidden="true">↗</span></a>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  </div>;
+}
+
+export function DeliveryStepper({ serviceTitle, stages }: { serviceTitle: string; stages: ServiceStage[] }) {
+  const [active, setActive] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const selected = stages[active];
+  if (!selected) return null;
+
+  return <div className="service-delivery">
+    <div className="service-delivery-nav" role="tablist" aria-label={`${serviceTitle} delivery stages`} aria-orientation="vertical">
+      {stages.map((stage, index) => <button key={stage.title} type="button" role="tab" id={`delivery-tab-${index}`} aria-selected={active === index} aria-controls="delivery-panel" tabIndex={active === index ? 0 : -1} className={active === index ? 'is-active' : ''} onClick={() => setActive(index)} onKeyDown={(event) => moveTabFocus(event, index, stages.length, 'vertical', setActive)}>
+        <span className="service-delivery-number">{String(index + 1).padStart(2, '0')}</span><span className="service-delivery-title">{stage.title}</span><span className="service-delivery-arrow" aria-hidden="true">↗</span>
+      </button>)}
+    </div>
+    <div className="service-delivery-content-wrap">
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div key={selected.title} className="service-delivery-content" id="delivery-panel" role="tabpanel" aria-labelledby={`delivery-tab-${active}`} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0 : 0.34, ease: smooth }}>
+          <span className="service-eyebrow">Stage {String(active + 1).padStart(2, '0')} / {String(stages.length).padStart(2, '0')}</span>
+          <h3>{selected.title}</h3>
+          <p>{selected.description}</p>
+          <span className="service-delivery-output-label">What this stage produces</span>
+          <ul>{selected.outputs.map((output) => <li key={output}>{output}</li>)}</ul>
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  </div>;
+}
+
+export function FaqAccordion({ faqs }: { faqs: string[][] }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const reduceMotion = useReducedMotion();
+  return <div className="service-faq-list">
+    {faqs.map(([question, answer], index) => {
+      const isOpen = open === index;
+      const panelId = `service-faq-answer-${index}`;
+      return <article className={`service-faq-item${isOpen ? ' is-open' : ''}`} key={question}>
+        <motion.button className="service-faq-question" type="button" aria-expanded={isOpen} aria-controls={panelId} onClick={() => setOpen(isOpen ? null : index)} whileTap={reduceMotion ? undefined : { scale: 0.995 }}>
+          <span>{question}</span><i aria-hidden="true">{isOpen ? '−' : '+'}</i>
+        </motion.button>
+        <AnimatePresence initial={false}>
+          {isOpen && <motion.div className="service-faq-answer" id={panelId} role="region" aria-label={question} initial={reduceMotion ? false : { height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.28, ease: smooth }}>
+            <p>{answer}</p>
+          </motion.div>}
+        </AnimatePresence>
+      </article>;
+    })}
+  </div>;
+}

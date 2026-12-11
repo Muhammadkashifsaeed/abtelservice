@@ -96,9 +96,9 @@
     "services.label.form_text": "Share your goals. We respond with a clear next step — and you can continue on WhatsApp anytime.",
     "services.label.more": "More services",
     "services.seo.title": "IT Services & Website Development | ACS",
-    "services.seo.description": "Web development, mobile apps, digital marketing, e-commerce, UI/UX design, and API integrations from Abtel Cloud Services. Free consultation.",
-    "work.hero.title": "Work that feels agency-grade",
-    "work.hero.text": "Selected outcomes across our services — crafted to look premium and drive measurable business results.",
+    "services.seo.description": "Web development, mobile apps, digital marketing, e-commerce, UI/UX design, and API integrations from ACS. Free consultation.",
+    "work.hero.title": "Digital work for real use",
+    "work.hero.text": "Web platforms, storefronts, mobile products, and connected tools—built around the work people need to do.",
     "work.visit": "Visit project",
     "work.seo.title": "Our Work | ACS",
     "work.seo.description": "Selected projects across web development, mobile apps, digital marketing, e-commerce, UI/UX design, and API integrations by Abtel Cloud Services.",
@@ -125,32 +125,32 @@
     "news.seo.title": "Industry News — IT, Web & Digital Trends | ACS",
     "news.seo.description": "Updated briefs on AI search, performance, SEO, and digital growth — each with a link to the official source.",
     "about.hero.title": "A studio built to help brands look premium",
-    "about.hero.text": "Abtel Cloud Services combines creative taste with technical discipline — so your digital presence does more than exist. It wins trust and converts.",
+    "about.hero.text": "ACS combines creative direction and technical discipline to make digital experiences useful, clear, and ready to grow.",
     "about.approach.title": "Premium work with practical outcomes",
-    "about.approach.text": "Abtel Cloud Services builds websites, apps, digital marketing, e-commerce, design, and integrations that look premium and convert.\n\nWe partner with founders and businesses that want original work — not template mediocrity. Discovery, delivery, and iteration keep every project clear and accountable.",
+    "about.approach.text": "ACS pairs strategy, design, and engineering to create websites, apps, e-commerce experiences, and integrations aligned with business priorities.\n\nWe work closely with founders and teams from discovery through launch, with clear scope, visible progress, and a practical handoff.",
     "about.approach.image": "/uploads/about.webp",
     "about.principles.title": "Principles that guide every build",
     "about.principles.items": [
       {
         "title": "Craft first",
-        "text": "Design and engineering that feel intentional — never template-default."
+        "text": "Thoughtful design and solid engineering, shaped around your product and audience."
       },
       {
         "title": "Clear delivery",
-        "text": "Discovery, milestones, and accountable handoffs on every project."
+        "text": "Defined scope, visible milestones, and a useful handoff for your team."
       },
       {
         "title": "Growth mindset",
-        "text": "SEO, content, and conversion baked into how we build."
+        "text": "Search, content, and conversion considered as part of the build."
       }
     ],
     "about.founder.title": "Founder",
     "about.founder.role": "Founder",
-    "about.founder.text": "Abtel Cloud Services is led with a focus on premium digital craft — websites, apps, marketing, e-commerce, design, and integrations that help brands look sharp and win clients.\n\nFrom strategy through launch, the studio is built around clear communication, modern delivery, and results you can measure.",
+    "about.founder.text": "ACS takes a hands-on, founder-led approach to digital work, bringing thoughtful design and reliable engineering together around practical business priorities.\n\nFrom discovery through launch, we keep communication direct, progress visible, and delivery accountable.",
     "about.founder.image": "/uploads/img1.png",
     "about.process.title": "How we deliver",
     "about.seo.title": "About | ACS",
-    "about.seo.description": "Meet Abtel Cloud Services, the studio in San Antonio building websites, apps, marketing, e-commerce, design, and integrations for brands that want to look premium and win clients.",
+    "about.seo.description": "Learn about ACS, a digital studio combining design and engineering to build web platforms, mobile apps, e-commerce experiences, and connected software.",
     "contact.hero.title": "Let's build your next winning project",
     "contact.hero.text": "Share the brief. We read every message — and you can continue instantly on WhatsApp.",
     "contact.label.email": "Email",
@@ -216,329 +216,485 @@
       "title": "Web Development",
       "short_title": "Web Development",
       "slug": "web-development",
-      "summary": "Modern websites and web platforms — built to convert visitors into paying clients.",
-      "intro": "Your website is often the first sales conversation. Abtel Cloud Services builds modern, SEO-ready sites and web apps that reflect brand authority and convert traffic into leads. From polished marketing pages to full-stack platforms, we combine strategy, design, and engineering so your digital presence works as hard as your team.",
-      "why": "We craft high-performing websites and web platforms that look premium, load fast, and guide every visitor toward action — inquiry, booking, or purchase.",
+      "summary": "Web platforms engineered around your customers, business workflows, and measurable product goals.",
+      "intro": "ACS plans, designs, and builds responsive websites and web applications for teams that need a dependable digital product. From a marketing site to a data-backed customer portal, we align the architecture, interface, and integrations with your operating needs and make the codebase ready for ongoing development.",
+      "why": "A maintainable web platform brings customer experience, business processes, and technical operations into one coherent product.",
       "benefits": [
-        "Conversion-focused UI/UX that builds trust",
-        "Mobile-first responsive builds",
-        "Technical SEO & Core Web Vitals ready",
-        "Secure, scalable MERN / modern architecture",
-        "CMS or admin options when you need control",
-        "Launch support + post-go-live checklist"
+        "Product discovery and requirements mapping before implementation",
+        "Responsive design systems aligned to your brand and user journeys",
+        "Accessible, search-ready page structure and semantic content",
+        "Secure APIs, role-aware experiences, and maintainable application architecture",
+        "Performance budgets, analytics hooks, and deployment documentation"
       ],
       "outcomes": [
-        "A website that feels premium on every device",
-        "Faster load times that keep bounce rates low",
-        "SEO structure ready for Google indexing",
-        "Clear CTAs that turn attention into inquiries"
+        "A production-ready website or application shaped around approved requirements",
+        "A responsive interface tested across current mobile and desktop sizes",
+        "A documented codebase and handoff your team can extend",
+        "A clear launch checklist covering performance, SEO, and operations"
       ],
       "deliverables": [
-        "Discovery workshop & conversion roadmap",
-        "UI/UX design system & responsive layouts",
-        "Frontend + backend development",
-        "Performance, security & SEO handoff"
+        "Discovery brief, user flows, and technical architecture",
+        "Interface prototypes and reusable component system",
+        "Next.js or React frontend with Node.js services where appropriate",
+        "Integration, accessibility, performance, and browser QA",
+        "Deployment notes, source handoff, and post-launch support options"
       ],
       "technologies": [
-        "React",
         "Next.js",
-        "Node.js",
-        "Express",
-        "MongoDB",
-        "Vue.js",
-        "Laravel",
-        "WordPress",
+        "React",
         "TypeScript",
-        "Tailwind",
-        "Vite",
-        "PostgreSQL"
+        "Node.js",
+        "PostgreSQL",
+        "MongoDB",
+        "REST APIs",
+        "Cloud Architecture",
+        "Tailwind CSS"
       ],
       "cta_label": "Transform Your Website",
-      "image": "/uploads/web-main.webp",
+      "image": "/images/services/web-development.svg",
       "gallery": [
-        "/uploads/web-g1.webp",
-        "/uploads/web-g2.webp"
+        {
+          "src": "/uploads/web-g1.webp",
+          "title": "A clear, responsive customer journey",
+          "description": "Bring key services, product information, and contact paths into a fast experience that works smoothly across phones, tablets, and desktop screens."
+        },
+        {
+          "src": "/uploads/web-g2.webp",
+          "title": "A platform ready to grow with you",
+          "description": "Build on maintainable components and dependable integrations so your team can add pages, features, and workflows without starting over."
+        }
       ],
       "scene": "browser",
       "meta_title": "",
-      "meta_description": "Custom websites and full-stack web platforms built for speed, technical SEO, and lead conversion. Engineered by Abtel Cloud Services.",
+      "meta_description": "Custom websites and full-stack web platforms built for speed, technical SEO, and lead conversion. Engineered by ACS.",
       "is_active": true,
-      "sort_order": 10,
+      "sort_order": 1,
       "created_at": "2026-12-02 19:46:10",
-      "updated_at": "2026-12-02 19:46:10"
+      "updated_at": "2026-12-02 19:46:10",
+      "process": [
+        "Align on business goals, users, requirements, and success measures",
+        "Design the experience, data model, and architecture for review",
+        "Build in visible iterations with integration and quality checks",
+        "Launch with documentation, analytics, and a practical support plan"
+      ],
+      "faqs": [
+        [
+          "Can you work with our existing website or codebase?",
+          "Yes. We begin with a review of the current stack, code quality, and business constraints, then recommend a phased improvement or rebuild."
+        ],
+        [
+          "Will the website be manageable by our team?",
+          "We can connect a suitable CMS or provide documented admin workflows when content needs to be updated internally."
+        ],
+        [
+          "How do you handle ongoing changes after launch?",
+          "We agree a support model around your release cadence, monitoring needs, and prioritized backlog."
+        ]
+      ],
+      "hero_scene": "web",
+      "listing_image": "/uploads/web-g1.webp"
     },
     {
       "id": 2,
       "title": "Mobile App Development",
       "short_title": "Mobile Apps",
       "slug": "mobile-app-development",
-      "summary": "Modern app interfaces — polished, native-feel experiences that retain users.",
-      "intro": "A great app does more than look good — it removes friction. We design and develop Flutter and native-ready applications that help customers book, buy, learn, or engage in a few taps. You get clear scopes, sprint visibility, and an app that is ready for store submission and real-world usage.",
-      "why": "From MVP to production, we ship mobile experiences with elegant UX, solid architecture, and reliable performance across Android and iOS ecosystems.",
+      "summary": "Mobile products designed for real workflows, reliable integrations, and long-term maintainability.",
+      "intro": "ACS helps product teams move from app concept to store-ready software. We clarify the user journeys and backend requirements first, then build mobile experiences that work with your existing identity, data, and business systems.",
+      "why": "Good mobile delivery connects a clear user experience to stable services, device testing, and a supportable release process.",
       "benefits": [
-        "Flutter, Dart, Kotlin & Java expertise",
-        "MVP to production delivery roadmaps",
-        "Clean UX flows that reduce drop-offs",
-        "API, payments & notification integrations",
-        "Admin panels for business operations",
-        "Store listing & launch support"
+        "Product scoping and native versus cross-platform guidance",
+        "Mobile-first flows, reusable UI patterns, and accessible controls",
+        "Secure authentication and API integration planning",
+        "Device, OS, and network-condition testing",
+        "App Store and Google Play submission preparation"
       ],
       "outcomes": [
-        "App experiences users actually enjoy opening",
-        "Faster MVPs without sacrificing quality",
-        "Stable performance under real device use",
-        "A path from prototype to public launch"
+        "An app aligned to prioritized customer or staff workflows",
+        "A tested release candidate with integration notes",
+        "Documented build and release steps for future updates",
+        "A practical roadmap for post-launch improvements"
       ],
       "deliverables": [
-        "Product scope & feature prioritization",
-        "Wireframes and high-fidelity app UI",
-        "Flutter / Kotlin / Java implementation",
-        "QA testing + Play Store / App Store readiness"
+        "Product requirements and release scope",
+        "Wireframes, interactive prototype, and UI specifications",
+        "Flutter, React Native, or native implementation as agreed",
+        "API integration, QA matrix, and store submission assets",
+        "Source handoff and release documentation"
       ],
       "technologies": [
         "Flutter",
         "Dart",
+        "React Native",
         "Kotlin",
-        "Java",
         "Swift",
-        "React Native"
+        "Node.js",
+        "REST APIs",
+        "Firebase"
       ],
       "cta_label": "Launch Your App",
-      "image": "/uploads/app-main.webp",
+      "image": "/images/services/mobile-app-development.svg",
       "gallery": [
-        "/uploads/app-g1.webp",
-        "/uploads/app-g2.webp"
+        {
+          "src": "/uploads/app-g1.webp",
+          "title": "Mobile journeys shaped around real tasks",
+          "description": "Make important actions easy to find, from account access and service requests to updates customers need while on the go."
+        },
+        {
+          "src": "/uploads/app-g2.webp",
+          "title": "Connected app experiences",
+          "description": "Connect the mobile interface to your APIs and business systems with clear states for loading, errors, and successful updates."
+        }
       ],
       "scene": "phone",
       "meta_title": "",
       "meta_description": "Flutter and native-ready mobile app development for iOS and Android. Intuitive UX, scalable backends, and smooth app store launch support.",
       "is_active": true,
-      "sort_order": 20,
+      "sort_order": 2,
       "created_at": "2026-12-02 19:46:10",
-      "updated_at": "2026-12-02 19:46:10"
+      "updated_at": "2026-12-02 19:46:10",
+      "process": [
+        "Prioritize user needs, platform targets, and release scope",
+        "Prototype core journeys and confirm technical integration points",
+        "Deliver tested increments with stakeholder reviews",
+        "Prepare store assets, release builds, and maintenance handoff"
+      ],
+      "faqs": [
+        [
+          "Do you support both iOS and Android?",
+          "Yes. We recommend a cross-platform or native approach after reviewing device requirements, integrations, and product constraints."
+        ],
+        [
+          "Can the app connect to our existing systems?",
+          "We map the required APIs and authentication flows during discovery and validate integration assumptions before implementation."
+        ],
+        [
+          "Do you help with app store release?",
+          "We prepare release builds and submission materials and can support your team through the review and launch process."
+        ]
+      ],
+      "hero_scene": "mobile",
+      "listing_image": "/uploads/app-g1.webp"
     },
     {
       "id": 3,
+      "slug": "digital-marketing",
       "title": "Digital Marketing",
       "short_title": "Digital Marketing",
-      "slug": "digital-marketing",
-      "summary": "Data-driven marketing strategies that grow traffic, leads, and revenue across search, social, and paid channels.",
-      "intro": "Marketing without measurement is guessing. Abtel Cloud Services builds integrated digital marketing programs — SEO, paid ads, social media, content, and email — tied to clear KPIs and ROI. We align every channel to your funnel so marketing spend becomes predictable revenue.",
-      "why": "We combine technical SEO, performance creative, and conversion-focused funnels so your brand gets found, clicked, and converted — not just seen.",
+      "summary": "A measurable digital marketing program connected to your audience, offer, and commercial objectives.",
+      "intro": "ACS supports growth teams with coordinated search, paid media, content, and analytics work. We begin with your audience, commercial goals, and current measurement setup, then prioritize channel activity that can be reviewed against agreed indicators.",
+      "why": "Marketing becomes more useful when channel activity, conversion paths, and reporting use consistent definitions.",
       "benefits": [
-        "Technical SEO + content clusters that compound",
-        "Google Ads & Meta campaigns built for ROAS",
-        "Social content systems with sales follow-up",
-        "Email & automation sequences that nurture",
-        "Analytics dashboards tied to revenue",
-        "Monthly strategy reviews with action items"
+        "Technical SEO reviews and prioritized content opportunities",
+        "Campaign structure mapped to audience and landing pages",
+        "Analytics and conversion event configuration review",
+        "Editorial planning for search and social channels",
+        "Regular reporting with decisions and next actions"
       ],
       "outcomes": [
-        "Higher organic rankings for commercial keywords",
-        "Lower cost-per-acquisition on paid channels",
-        "Consistent pipeline from content & social",
-        "Measurable marketing ROI every month"
+        "A documented channel and measurement plan",
+        "Campaign and landing-page improvements tied to agreed KPIs",
+        "Clearer attribution and reporting workflows",
+        "A prioritized optimization backlog for ongoing work"
       ],
       "deliverables": [
-        "Full SEO audit & keyword roadmap",
-        "Paid campaign structure & creative direction",
-        "Social content calendar & production",
-        "Email flows & marketing automation setup",
-        "GA4 / Looker Studio reporting dashboard"
+        "Baseline audit and channel roadmap",
+        "SEO recommendations and content briefs",
+        "Paid search or social campaign setup as scoped",
+        "Analytics event and dashboard configuration",
+        "Performance review and next-step recommendations"
       ],
       "technologies": [
         "Google Ads",
         "Meta Ads",
         "Google Analytics 4",
         "Search Console",
-        "Semrush",
-        "Ahrefs",
-        "HubSpot",
-        "Klaviyo",
         "Looker Studio",
-        "Hotjar"
+        "HubSpot",
+        "Semrush"
       ],
-      "cta_label": "Grow Your Traffic",
-      "image": "/uploads/digital-marketing-main.webp",
+      "process": [
+        "Review audience, offer, analytics, and existing channel performance",
+        "Agree goals, measurement definitions, and channel priorities",
+        "Launch approved campaigns and content experiments",
+        "Review results with context and refine the next work cycle"
+      ],
+      "faqs": [
+        [
+          "Do you guarantee rankings or a specific return?",
+          "No. Search rankings and campaign outcomes depend on competition, budget, offer, and other factors; we set transparent measures and report what the data supports."
+        ],
+        [
+          "Can you work with our existing marketing team?",
+          "Yes. We can own defined workstreams or collaborate with your team using shared plans and reporting."
+        ],
+        [
+          "Which channels should we start with?",
+          "We recommend channels after reviewing your audience, current assets, goals, and measurement readiness."
+        ]
+      ],
+      "meta_title": "Digital Marketing Services | ACS",
+      "meta_description": "Data-driven digital marketing combining SEO, paid campaigns, content, and conversion analytics with transparent performance reporting.",
+      "image": "/images/services/digital-marketing.svg",
       "gallery": [
-        "/uploads/marketing-g1.jpg",
-        "/uploads/marketing-g2.jpg"
+        {
+          "src": "/uploads/marketing-g1.jpg",
+          "title": "Campaigns with a measurable purpose",
+          "description": "Align search, paid campaigns, and landing pages around a defined audience and a conversion goal your team can track."
+        },
+        {
+          "src": "/uploads/marketing-g2.jpg",
+          "title": "Reporting that guides the next move",
+          "description": "Bring channel performance and lead activity into a consistent view, then use the findings to improve the next campaign cycle."
+        }
       ],
       "scene": "chart",
-      "meta_title": "",
-      "meta_description": "Data-driven digital marketing combining technical SEO, Google & Meta Ads, content systems, and conversion analytics for measurable ROI.",
-      "is_active": true,
-      "sort_order": 30,
-      "created_at": "2026-12-02 19:46:10",
-      "updated_at": "2026-12-02 19:46:10"
+      "hero_scene": "marketing",
+      "cta_label": "Grow Your Traffic",
+      "sort_order": 3,
+      "listing_image": "/uploads/marketing-g1.jpg"
     },
     {
       "id": 4,
-      "title": "E-Commerce Solutions",
-      "short_title": "E-Commerce",
+      "title": "E-commerce",
+      "short_title": "E-commerce",
       "slug": "e-commerce-solutions",
-      "summary": "Modern Shopify storefronts & e-commerce platforms built with custom Liquid themes, mobile UX, and conversion checkout paths.",
-      "intro": "Your online store is the foundation of your e-commerce business. Abtel Cloud Services crafts bespoke Shopify storefronts and e-commerce platforms with custom Liquid code, high-converting product pages, fast mobile UX, seamless checkout, and custom app integrations. From theme customization and store migrations to payment gateways (Stripe, PayPal, Klarna), Klaviyo email setup, and inventory sync — we deliver storefronts that build trust and scale revenue.",
-      "why": "We design, engineer, and scale modern Shopify stores & e-commerce platforms — custom theme development, bespoke Liquid sections, payment gateway setup, app integrations, and conversion-driven checkout flows.",
+      "summary": "E-commerce experiences built for catalog management, secure checkout, and connected operations.",
+      "intro": "ACS delivers e-commerce storefronts and integrations that fit how your team sells and fulfills orders. We handle theme and experience design, platform configuration, payment and shipping connections, and launch preparation with clear ownership of dependencies.",
+      "why": "Storefront quality depends on the full purchase journey, from product discovery through payment, fulfillment, and customer communication.",
       "benefits": [
-        "Bespoke Shopify theme design & customization",
-        "Custom homepage, product & collection templates",
-        "Mobile-first UX with premium visual hierarchy",
-        "Conversion-focused checkout, trust badges & upsells",
-        "E-commerce migration from WooCommerce / WordPress",
-        "Third-party app integrations (Klaviyo, Yotpo, ERPs)",
-        "Speed optimization & Core Web Vitals targets",
-        "Post-launch store maintenance & CRO support"
+        "Shopify storefront strategy, UX, and custom theme development",
+        "Product, collection, and content templates built for mobile use",
+        "Payment, shipping, tax, and third-party app integration planning",
+        "Catalog migration and data validation support",
+        "Performance, accessibility, analytics, and launch checks"
       ],
       "outcomes": [
-        "A high-converting Shopify storefront tailored to your brand",
-        "Custom Liquid templates & mobile-first product layouts",
-        "Seamless payment gateway, currency & shipping integrations",
-        "Fast page load times optimized for Core Web Vitals"
+        "A storefront configured around your catalog and operating model",
+        "A reviewed customer journey from landing page to checkout",
+        "Documented integrations and platform settings",
+        "A launch plan covering content, redirects, and operational readiness"
       ],
       "deliverables": [
-        "E-commerce UX wireframes & conversion roadmap",
-        "Custom Shopify theme design & Liquid development",
-        "Payment gateway, checkout & app integration setup",
-        "Speed optimization, technical SEO & launch handoff"
+        "Store requirements and platform configuration plan",
+        "Theme design and Liquid development",
+        "Product and content migration support as scoped",
+        "Payment, shipping, analytics, and app integration setup",
+        "QA checklist, launch support, and team handoff"
       ],
       "technologies": [
         "Shopify",
         "Liquid",
         "JavaScript",
-        "HTML5",
-        "CSS3",
         "React",
         "Node.js",
         "Stripe",
-        "PayPal",
-        "Google Analytics",
         "Klaviyo",
-        "Figma"
+        "REST APIs"
       ],
       "cta_label": "Launch My Shopify Store",
-      "image": "/uploads/shopify-main.webp",
+      "image": "/images/services/digital-commerce.svg",
       "gallery": [
-        "/uploads/shopify-g1.webp",
-        "/uploads/shopify-g2.webp"
+        {
+          "src": "/uploads/shopify-g1.webp",
+          "title": "Product discovery that feels effortless",
+          "description": "Organize collections and product details so shoppers can compare options, understand the offer, and move confidently toward checkout."
+        },
+        {
+          "src": "/uploads/shopify-g2.webp",
+          "title": "A checkout connected to operations",
+          "description": "Coordinate payments, shipping, and order updates to create a smoother path from purchase to fulfillment for customers and staff."
+        }
       ],
       "scene": "store",
       "meta_title": "",
       "meta_description": "Custom Shopify storefronts and e-commerce solutions with bespoke Liquid themes, mobile-first product UX, and high-converting checkout flows.",
       "is_active": true,
-      "sort_order": 40,
+      "sort_order": 4,
       "created_at": "2026-12-02 19:46:10",
-      "updated_at": "2026-12-02 19:46:10"
+      "updated_at": "2026-12-02 19:46:10",
+      "process": [
+        "Map catalog, fulfillment, payment, and customer requirements",
+        "Design storefront structure and confirm platform configuration",
+        "Implement the theme, integrations, and content migration",
+        "Test purchase flows, prepare launch, and hand over operations"
+      ],
+      "faqs": [
+        [
+          "Can you migrate from another commerce platform?",
+          "We assess catalog structure, URLs, integrations, and data quality, then scope a migration plan with validation and redirect steps."
+        ],
+        [
+          "Can you connect our ERP or fulfillment provider?",
+          "We review available APIs or supported connectors and confirm sync behavior, ownership, and exception handling before implementation."
+        ],
+        [
+          "Can you improve an existing Shopify store?",
+          "Yes. We can scope targeted UX, theme, performance, or integration improvements without replacing the full storefront."
+        ]
+      ],
+      "hero_scene": "commerce",
+      "listing_image": "/uploads/shopify-main.webp"
     },
     {
       "id": 5,
       "title": "UI/UX Design",
       "short_title": "UI/UX Design",
       "slug": "ui-ux-design",
-      "summary": "Premium interface design and user experience research that turns complex flows into intuitive, conversion-ready products.",
-      "intro": "Design is not decoration — it is problem solving. Abtel Cloud Services delivers end-to-end UI/UX: research, wireframes, design systems, prototypes, and handoff. We build component libraries that scale across web and mobile, so your product stays consistent as it grows.",
-      "why": "We bridge brand strategy and engineering — delivering pixel-perfect, accessible designs that developers can implement cleanly and users love to interact with.",
+      "summary": "Product design that makes complex tasks easier to understand, complete, and maintain.",
+      "intro": "ACS works with product and engineering teams to turn requirements into usable digital experiences. Research, user flows, prototypes, and a reusable design system create a shared reference before development begins.",
+      "why": "A clear design process helps stakeholders validate priorities early and gives engineering a precise, reusable implementation reference.",
       "benefits": [
-        "User research & journey mapping",
-        "Design systems with reusable components",
-        "High-fidelity prototypes for stakeholder buy-in",
-        "Accessibility (WCAG 2.1 AA) built in",
-        "Design tokens for cross-platform consistency",
-        "Developer handoff with specs & assets"
+        "Stakeholder and user needs translated into journey maps",
+        "Information architecture and task-focused wireframes",
+        "Responsive prototypes for early review and validation",
+        "Accessible component patterns and design tokens",
+        "Developer handoff with states, specs, and interaction notes"
       ],
       "outcomes": [
-        "A cohesive design language across all touchpoints",
-        "Faster feature delivery via component reuse",
-        "Higher task completion rates in usability tests",
-        "Smooth design-to-code workflow"
+        "A validated design direction for prioritized journeys",
+        "Reusable components and interface rules",
+        "Clearer alignment between business, design, and engineering",
+        "Implementation-ready files and annotated handoff"
       ],
       "deliverables": [
-        "Research report & user personas",
-        "Wireframes & user flow diagrams",
-        "Design system (colors, type, components, tokens)",
-        "High-fidelity screens & interactive prototype",
-        "Handoff package (Figma, specs, assets)"
+        "Research synthesis and user journey artifacts",
+        "Information architecture and wireframes",
+        "High-fidelity responsive screens and interactive prototype",
+        "Component library, tokens, and accessibility notes",
+        "Design QA and developer handoff"
       ],
       "technologies": [
         "Figma",
         "FigJam",
         "Storybook",
-        "Tailwind",
-        "Radix UI",
-        "Framer Motion",
-        "Lottie",
-        "Spline"
+        "React",
+        "Tailwind CSS",
+        "WCAG guidance"
       ],
       "cta_label": "Design My Product",
-      "image": "/uploads/ui-ux-design-main.webp",
+      "image": "/images/services/ui-ux-design.svg",
       "gallery": [
-        "/uploads/ui-ux-g1.jpg",
-        "/uploads/ui-ux-g2.jpg"
+        {
+          "src": "/uploads/ui-ux-g1.jpg",
+          "title": "A design system teams can use",
+          "description": "Create tokens, typography, and reusable interface components that keep product screens consistent and make engineering handoff clearer."
+        },
+        {
+          "src": "/uploads/ui-ux-g2.jpg",
+          "title": "User flows mapped across screens",
+          "description": "Bring dashboard, account, and checkout journeys into one coherent experience, with clear hierarchy and actions across device sizes."
+        }
       ],
       "scene": "browser",
       "meta_title": "",
       "meta_description": "User research, scalable Figma design systems, and interactive prototypes built for accessibility and seamless developer handoff.",
       "is_active": true,
-      "sort_order": 50,
+      "sort_order": 5,
       "created_at": "2026-12-02 19:46:10",
-      "updated_at": "2026-12-02 19:46:10"
+      "updated_at": "2026-12-02 19:46:10",
+      "process": [
+        "Understand users, business constraints, and product context",
+        "Map key tasks and prototype the highest-priority journeys",
+        "Review designs with stakeholders and refine interaction details",
+        "Deliver components, specifications, and engineering handoff"
+      ],
+      "faqs": [
+        [
+          "Do you validate designs with users?",
+          "We can plan moderated or unmoderated usability sessions when participant access and research scope are available."
+        ],
+        [
+          "Can you work within our existing design system?",
+          "Yes. We audit current patterns and extend them where they support consistency and accessibility."
+        ],
+        [
+          "What does engineering receive?",
+          "A structured component library, responsive layouts, states, assets, and interaction notes suited to the implementation plan."
+        ]
+      ],
+      "hero_scene": "ux",
+      "listing_image": "/uploads/ui-ux-g2.jpg"
     },
     {
       "id": 6,
+      "slug": "api-integrations",
       "title": "API Integrations",
       "short_title": "API Integrations",
-      "slug": "api-integrations",
-      "summary": "Seamless connectivity between your systems — payment gateways, CRMs, ERPs, shipping, and custom third-party APIs.",
-      "intro": "Disconnected tools slow you down. Abtel Cloud Services builds reliable API integrations that sync data in real time — whether it's Stripe for payments, Salesforce for CRM, NetSuite for ERP, ShipStation for logistics, or custom internal APIs. We handle auth, rate limits, error handling, and monitoring so integrations just work.",
-      "why": "We engineer robust middleware layers with retry logic, webhook handling, and observability — so your stack stays in sync without manual work.",
+      "summary": "Reliable integrations that help business systems exchange data predictably and securely.",
+      "intro": "ACS connects APIs, SaaS tools, and internal systems with careful attention to data ownership and operational failure modes. We define event and data contracts, implement secure connections, and document how teams can observe and support the integration.",
+      "why": "Integration quality is measured by data accuracy, recoverability, and visibility when connected systems behave unexpectedly.",
       "benefits": [
-        "REST, GraphQL, SOAP & webhook integrations",
-        "OAuth, API keys, JWT & custom auth flows",
-        "Real-time sync with conflict resolution",
-        "Rate-limit handling & exponential backoff",
-        "Logging, alerting & observability built in",
-        "Sandbox & production environment management"
+        "REST, GraphQL, webhook, or file-based integration assessment",
+        "Data mapping, validation, and idempotent processing design",
+        "Credential handling and access scope review",
+        "Retries, rate limits, dead-letter paths, and error reporting",
+        "Environment, monitoring, and support documentation"
       ],
       "outcomes": [
-        "Automated data flow between all your tools",
-        "Eliminated manual CSV imports/exports",
-        "Faster order-to-cash and lead-to-close cycles",
-        "Reliable uptime with monitoring dashboards"
+        "An agreed data flow and ownership model",
+        "A tested integration with defined failure behavior",
+        "Less repetitive manual transfer where automation is suitable",
+        "Operational notes for troubleshooting and support"
       ],
       "deliverables": [
-        "Integration architecture & data mapping",
-        "Middleware layer (Node.js / Python / Edge)",
-        "Auth, retry, rate-limit & error handling",
-        "Webhook endpoints & event processing",
-        "Monitoring dashboard & runbook"
+        "System inventory, API review, and integration design",
+        "Data mapping and validation rules",
+        "Middleware, webhook handlers, or connector configuration",
+        "Integration tests and failure-path checks",
+        "Monitoring guidance, runbook, and handoff"
       ],
       "technologies": [
         "Node.js",
-        "Express",
-        "Fastify",
+        "TypeScript",
         "Python",
         "FastAPI",
         "PostgreSQL",
         "Redis",
-        "RabbitMQ",
         "Kafka",
         "Docker",
-        "AWS Lambda",
-        "Vercel Edge"
+        "AWS Lambda"
       ],
-      "cta_label": "Connect My Stack",
-      "image": "/uploads/api-integrations-main.webp",
+      "process": [
+        "Map systems, data owners, and security constraints",
+        "Agree contracts, sync direction, and error handling behavior",
+        "Implement and test normal, retry, and failure paths",
+        "Deploy with monitoring, runbook, and support handoff"
+      ],
+      "faqs": [
+        [
+          "Can you integrate a system with limited API documentation?",
+          "We first validate available interfaces and access with a technical discovery, then define a safe scope based on what can be confirmed."
+        ],
+        [
+          "How do you prevent duplicate or lost events?",
+          "We design around idempotency, retry rules, event identifiers, and reconciliation appropriate to the systems involved."
+        ],
+        [
+          "Can you support an integration after launch?",
+          "Yes. We can document and monitor the integration and agree a maintenance approach based on its operational importance."
+        ]
+      ],
+      "meta_title": "API Integrations | ACS",
+      "meta_description": "Connect REST APIs, webhooks, CRMs, payment platforms, and business systems with reliable data flows and monitoring.",
+      "image": "/images/services/api-integrations.svg",
       "gallery": [
-        "/uploads/api-g1.jpg",
-        "/uploads/api-g2.jpg"
+        {
+          "src": "/uploads/api-g1.jpg",
+          "title": "Reliable data exchange between systems",
+          "description": "Define how records and events move between your tools, with attention to ownership, validation, and secure access."
+        },
+        {
+          "src": "/uploads/api-g2.jpg",
+          "title": "Integrations your team can operate",
+          "description": "Add clear error handling, logging, and recovery paths so teams can understand failures and restore workflows with confidence."
+        }
       ],
       "scene": "chip",
-      "meta_title": "",
-      "meta_description": "Reliable REST, GraphQL, and webhook integrations connecting Stripe, CRMs, ERPs, and shipping tools with real-time monitoring.",
-      "is_active": true,
-      "sort_order": 60,
-      "created_at": "2026-12-02 19:46:10",
-      "updated_at": "2026-12-02 19:46:10"
+      "hero_scene": "integrations",
+      "cta_label": "Connect My Stack",
+      "sort_order": 6,
+      "listing_image": "/uploads/api-g1.jpg"
     }
   ],
   "projects": [

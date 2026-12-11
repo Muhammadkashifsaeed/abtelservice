@@ -4,20 +4,22 @@ import { useLayoutEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSite, useText } from '@/lib/site';
-import { telLink, whatsappLink } from '@/lib/utils';
+import { whatsappLink } from '@/lib/utils';
 import { navLinks } from './Header';
 import { ArrowLink, Divider } from './ui';
 
 const socials = [['settings.instagram', 'Instagram'], ['settings.facebook', 'Facebook'], ['settings.linkedin', 'LinkedIn']];
 const contactSocials = [['settings.facebook', 'Facebook'], ['settings.instagram', 'Instagram']];
 
-function Wordmark({ text }) {
-  const ref = useRef(null);
+function Wordmark({ text }: { text: string }) {
+  const ref = useRef<HTMLSpanElement | null>(null);
   useLayoutEffect(() => {
     const el = ref.current;
+    const parent = el?.parentElement;
+    if (!el || !parent) return;
     const fit = () => {
       el.style.fontSize = '100px';
-      const size = (100 * el.parentElement.clientWidth) / el.offsetWidth;
+      const size = (100 * parent.clientWidth) / el.offsetWidth;
       el.style.fontSize = `${Math.min(size, innerHeight * 0.8)}px`;
     };
     fit();
@@ -33,7 +35,6 @@ export default function Footer() {
   const { content, services } = useSite();
   const pathname = usePathname();
   const whatsapp = whatsappLink(content);
-  const phone = t('settings.phone');
   const hasForm = ['/contact', '/consultation'].includes(pathname) || pathname.startsWith('/services/');
 
   return (
@@ -63,16 +64,6 @@ export default function Footer() {
             </span>
             <span>{t('settings.email')}</span>
           </a>
-          {phone && (
-            <a className="footer-contact-item" href={telLink(phone)}>
-              <span className="footer-contact-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </span>
-              <span>{phone}</span>
-            </a>
-          )}
           <p className="footer-contact-item">
             <span className="footer-contact-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -139,6 +130,10 @@ export default function Footer() {
 
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} {t('footer.copyright')}</p>
+        <nav className="footer-legal-links" aria-label="Legal">
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms-and-conditions">Terms and Conditions</Link>
+        </nav>
       </div>
       <Wordmark text={t('settings.brand_short')} />
 

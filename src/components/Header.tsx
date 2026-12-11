@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSite, useText } from '@/lib/site';
-import { telLink, whatsappLink } from '@/lib/utils';
+import { whatsappLink } from '@/lib/utils';
 
 export const navLinks = [
   ['/', 'nav.home'], ['/services', 'nav.services'], ['/work', 'nav.work'],
@@ -73,7 +73,6 @@ export default function Header() {
   useEffect(close, [pathname]);
 
   const brand = t('settings.brand');
-  const phone = t('settings.phone');
   const whatsapp = whatsappLink(content);
   const currentPageKey = getPageTitle(pathname);
   const currentPageTitle = t(currentPageKey);
@@ -110,7 +109,6 @@ export default function Header() {
           </nav>
           <div className="menu-contact">
             <a href={`mailto:${t('settings.email')}`}>{t('settings.email')}</a>
-            {phone && <a href={telLink(phone)}>{phone}</a>}
             {whatsapp && <a href={whatsapp} target="_blank" rel="noreferrer">{t('contact.label.whatsapp')}</a>}
           </div>
           <Link className="button" href="/consultation" onClick={close}>{t('nav.consultation')}</Link>
