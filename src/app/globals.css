@@ -565,15 +565,17 @@ main > .band:last-child, main > .card-grid:last-child { padding-bottom: var(--sp
 .footer-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 32px; margin: 0 var(--gutter); padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--grey); font-size: 14px; }
 .footer-legal-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 24px; min-width: 0; }
 .footer-legal-link {
-  display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
+  position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 44px;
   color: #e0e4e6; font-size: 13px; font-weight: 520; white-space: nowrap; text-decoration: none; transition: color .22s, transform .22s var(--ease);
 }
+.footer-legal-link::after { position: absolute; right: 0; bottom: 5px; left: 0; height: 1px; content: ''; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .24s var(--ease); }
 .footer-legal-link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .22s var(--ease); }
 .footer-legal-link:hover, .footer-legal-link:focus-visible { color: var(--accent); }
+.footer-legal-link:hover::after, .footer-legal-link:focus-visible::after { transform: scaleX(1); }
 .footer-legal-link:hover svg, .footer-legal-link:focus-visible svg { transform: translateX(3px); }
 .footer-legal-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
 @media (prefers-reduced-motion: reduce) {
-  .footer-legal-link, .footer-legal-link svg { transition-duration: .01ms; }
+  .footer-legal-link, .footer-legal-link::after, .footer-legal-link svg { transition-duration: .01ms; }
 }
 .legal-page { min-height: 70vh; background: #f6f5f2; color: #151719; }
 .legal-hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 80% 42%, rgb(62 154 207 / .2), transparent 40%), linear-gradient(125deg, #0c1013 0%, #11171b 60%, #0b1014 100%); color: #fff; }
