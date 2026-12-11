@@ -131,8 +131,14 @@ export default function Footer() {
       <div className="footer-bottom">
         <p>© {new Date().getFullYear()} {t('footer.copyright')}</p>
         <nav className="footer-legal-links" aria-label="Legal">
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms-and-conditions">Terms and Conditions</Link>
+          <a className="footer-legal-link" href="/privacy-policy.html">
+            <span>Privacy Policy</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 8h9.5M8.5 3.75 12.75 8 8.5 12.25" /></svg>
+          </a>
+          <a className="footer-legal-link" href="/terms-and-conditions.html">
+            <span>Terms and Conditions</span>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.25 8h9.5M8.5 3.75 12.75 8 8.5 12.25" /></svg>
+          </a>
         </nav>
       </div>
       <Wordmark text={t('settings.brand_short')} />
