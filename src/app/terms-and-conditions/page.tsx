@@ -7,7 +7,15 @@ export const metadata: Metadata = {
 };
 
 export default function TermsAndConditions() {
-  return <LegalDocument title="Terms and Conditions" summary="The terms that apply when you visit the ACS website or contact us about our services.">
+  return <LegalDocument
+    title="Terms and Conditions"
+    summary="The terms that apply when you visit the ACS website or contact us about our services."
+    eyebrow="WEBSITE TERMS"
+    overviewTitle="The essentials before you continue."
+    topics={["Using the ACS website", "Written scope for client projects", "Opt-in inquiry and project SMS"]}
+    relatedHref="/privacy-policy"
+    relatedLabel="Read Privacy Policy"
+  >
     <section>
       <h2>Using this website</h2>
       <p>By using this website, you agree to use it lawfully and not to interfere with its operation, attempt unauthorized access, or misuse its content or services. If you do not agree with these terms, please stop using the website.</p>

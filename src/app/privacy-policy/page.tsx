@@ -7,7 +7,15 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicy() {
-  return <LegalDocument title="Privacy Policy" summary="How Abtel Cloud Services handles information when you visit our website or contact us about a project.">
+  return <LegalDocument
+    title="Privacy Policy"
+    summary="How Abtel Cloud Services handles information when you visit our website or contact us about a project."
+    eyebrow="PRIVACY"
+    overviewTitle="Your information, clearly explained."
+    topics={["Website forms and project inquiries", "Email, phone, WhatsApp, and text", "Inquiry replies and project update SMS"]}
+    relatedHref="/terms-and-conditions"
+    relatedLabel="Read Terms and Conditions"
+  >
     <section>
       <h2>Who this policy covers</h2>
       <p>This policy applies to the website operated by Abtel Cloud Services (ACS) at <a href="https://www.abtelcloudservices.com">abtelcloudservices.com</a> and to information you provide when you contact us through this website. It does not describe the privacy practices of third-party websites, email providers, or messaging services linked from our pages.</p>
