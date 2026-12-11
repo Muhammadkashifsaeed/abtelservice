@@ -585,8 +585,6 @@ main > .band:last-child, main > .card-grid:last-child { padding-bottom: var(--sp
 .legal-hero-copy { min-width: 0; }
 .legal-hero-copy h1 { max-width: 12ch; margin: 22px 0 18px; font-size: clamp(48px, 7.6vw, 96px); line-height: .94; letter-spacing: -.065em; }
 .legal-hero-copy > p { max-width: 58ch; color: #c8cfd3; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.7; }
-.legal-updated { display: flex; align-items: center; gap: 10px; margin-top: 26px; color: #aab6bc; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
-.legal-updated > span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px rgb(62 154 207 / .7); }
 .legal-hero-panel { padding: clamp(22px, 3vw, 34px); border: 1px solid rgb(210 235 246 / .16); border-radius: 18px; background: linear-gradient(145deg, rgb(255 255 255 / .09), rgb(255 255 255 / .035)); box-shadow: 0 24px 70px rgb(0 0 0 / .25), inset 0 1px rgb(255 255 255 / .12); backdrop-filter: blur(16px); }
 .legal-hero-panel-heading { display: flex; align-items: center; gap: 10px; color: #a9d8ee; font-size: 9px; font-weight: 650; letter-spacing: .18em; }
 .legal-hero-panel-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgb(62 154 207 / .38); border-radius: 10px; background: rgb(62 154 207 / .12); color: #75c3e8; }

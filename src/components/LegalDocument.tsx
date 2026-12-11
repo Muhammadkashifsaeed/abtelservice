@@ -11,13 +11,12 @@ type LegalDocumentProps = {
 
 export default function LegalDocument({ title, summary, eyebrow, overviewTitle, topics, children }: LegalDocumentProps) {
   return <main className="legal-page" data-theme="light">
-    <header className="legal-hero">
+    <header className="legal-hero" data-theme="dark">
       <div className="legal-hero-inner">
         <div className="legal-hero-copy">
           <span className="service-eyebrow">ACS / {eyebrow}</span>
           <h1>{title}</h1>
           <p>{summary}</p>
-          <span className="legal-updated"><span aria-hidden="true" />Last updated December 11, 2026</span>
         </div>
         <aside className="legal-hero-panel" aria-label={`${title} overview`}>
           <div className="legal-hero-panel-heading">
