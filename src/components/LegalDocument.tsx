@@ -6,12 +6,10 @@ type LegalDocumentProps = {
   eyebrow: string;
   overviewTitle: string;
   topics: string[];
-  relatedHref: string;
-  relatedLabel: string;
   children: ReactNode;
 };
 
-export default function LegalDocument({ title, summary, eyebrow, overviewTitle, topics, relatedHref, relatedLabel, children }: LegalDocumentProps) {
+export default function LegalDocument({ title, summary, eyebrow, overviewTitle, topics, children }: LegalDocumentProps) {
   return <main className="legal-page" data-theme="light">
     <header className="legal-hero">
       <div className="legal-hero-inner">
@@ -32,7 +30,6 @@ export default function LegalDocument({ title, summary, eyebrow, overviewTitle, 
           <ul>
             {topics.map((topic, index) => <li key={topic}><span>{String(index + 1).padStart(2, '0')}</span>{topic}</li>)}
           </ul>
-          <a className="legal-related-link" href={relatedHref}>{relatedLabel}<span aria-hidden="true">↗</span></a>
         </aside>
       </div>
     </header>

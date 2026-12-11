@@ -13,12 +13,10 @@ export default function PrivacyPolicy() {
     eyebrow="PRIVACY"
     overviewTitle="Your information, clearly explained."
     topics={["Website forms and project inquiries", "Email, phone, WhatsApp, and text", "Inquiry replies and project update SMS"]}
-    relatedHref="/terms-and-conditions"
-    relatedLabel="Read Terms and Conditions"
   >
     <section>
       <h2>Who this policy covers</h2>
-      <p>This policy applies to the website operated by Abtel Cloud Services (ACS) at <a href="https://www.abtelcloudservices.com">abtelcloudservices.com</a> and to information you provide when you contact us through this website. It does not describe the privacy practices of third-party websites, email providers, or messaging services linked from our pages.</p>
+      <p>This policy applies to the website operated by Abtel Cloud Services (ACS) at abtelcloudservices.com and to information you provide when you contact us through this website. It does not describe the privacy practices of third-party websites, email providers, or messaging services mentioned on our pages.</p>
     </section>
     <section>
       <h2>Information you choose to provide</h2>
@@ -38,7 +36,7 @@ export default function PrivacyPolicy() {
     <section>
       <h2>When information may be shared</h2>
       <p>We do not share personal information for third parties’ or affiliates’ own marketing, and mobile opt-in or consent information is not shared for promotional purposes. Information may be handled by service providers that help operate our website, email, or communications, and may be disclosed when required by law or needed to protect rights, safety, or the service. Those providers process information for the service they provide.</p>
-      <p>When you follow a WhatsApp, social media, or other third-party link, that provider’s privacy terms apply to your activity there.</p>
+      <p>When you use WhatsApp, social media, or another third-party service, that provider’s privacy terms apply to your activity there.</p>
     </section>
     <section>
       <h2>Cookies and technical information</h2>
@@ -46,7 +44,7 @@ export default function PrivacyPolicy() {
     </section>
     <section>
       <h2>Text messages</h2>
-      <p>If you opt in to receive ACS text messages, we use your phone number and consent only to send inquiry replies and project updates. Message frequency varies with your inquiry or project. Message and data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for assistance. Mobile opt-in and consent information is not shared for third-party marketing. See our <a href="/terms-and-conditions">Terms and Conditions</a> for the messaging terms.</p>
+      <p>If you opt in to receive ACS text messages, we use your phone number and consent only to send inquiry replies and project updates. Message frequency varies with your inquiry or project. Message and data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for assistance. Mobile opt-in and consent information is not shared for third-party marketing. The Terms and Conditions describe the messaging terms.</p>
     </section>
     <section>
       <h2>Retention and security</h2>
@@ -54,7 +52,7 @@ export default function PrivacyPolicy() {
     </section>
     <section>
       <h2>Your choices and privacy requests</h2>
-      <p>You can ask us to correct or delete information you have sent us, or ask a question about how it is used. Depending on your location and applicable law, you may have additional privacy rights. Contact <a href="mailto:sales@abtelcloudservices.com">sales@abtelcloudservices.com</a> with your request. We may need to verify your identity before acting and may retain information where the law or a legitimate business record requires it.</p>
+      <p>You can ask us to correct or delete information you have sent us, or ask a question about how it is used. Depending on your location and applicable law, you may have additional privacy rights. Contact sales@abtelcloudservices.com with your request. We may need to verify your identity before acting and may retain information where the law or a legitimate business record requires it.</p>
     </section>
     <section>
       <h2>Children’s information</h2>
@@ -62,7 +60,7 @@ export default function PrivacyPolicy() {
     </section>
     <section>
       <h2>Changes and contact</h2>
-      <p>We may update this policy when our website or practices change. The revised version will be posted on this page with an updated date. Questions about this policy can be sent to <a href="mailto:sales@abtelcloudservices.com">sales@abtelcloudservices.com</a> or <a href="tel:+18004844204">+1 (800) 484-4204</a>. ACS is based in San Antonio, Texas.</p>
+      <p>We may update this policy when our website or practices change. The revised version will be posted on this page with an updated date. Questions about this policy can be sent to sales@abtelcloudservices.com or +1 (800) 484-4204. ACS is based in San Antonio, Texas.</p>
     </section>
   </LegalDocument>;
 }

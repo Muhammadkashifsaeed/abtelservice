@@ -13,8 +13,6 @@ export default function TermsAndConditions() {
     eyebrow="WEBSITE TERMS"
     overviewTitle="The essentials before you continue."
     topics={["Using the ACS website", "Written scope for client projects", "Opt-in inquiry and project SMS"]}
-    relatedHref="/privacy-policy"
-    relatedLabel="Read Privacy Policy"
   >
     <section>
       <h2>Using this website</h2>
@@ -38,13 +36,13 @@ export default function TermsAndConditions() {
     </section>
     <section>
       <h2>SMS messaging terms</h2>
-      <p>The ACS messaging program sends inquiry replies and project updates to people who have opted in to receive them. Messages are sent from or to <a href="tel:+18004844204">+1 (800) 484-4204</a>. Message frequency varies based on your inquiry and project activity; there is no fixed schedule. Message and data rates may apply.</p>
-      <p><strong>To stop messages, reply STOP.</strong> You will receive a confirmation and ACS will stop sending texts under that opt-in. <strong>For help, reply HELP</strong> or contact <a href="mailto:sales@abtelcloudservices.com">sales@abtelcloudservices.com</a>. Consent to receive texts is not a condition of purchasing a service. Carriers are not responsible for delayed or undelivered messages.</p>
-      <p>Mobile opt-in and consent information is not shared with third parties or affiliates for their marketing or promotional purposes. See the <a href="/privacy-policy">Privacy Policy</a> for details about how contact information is handled.</p>
+      <p>The ACS messaging program sends inquiry replies and project updates to people who have opted in to receive them. Messages are sent from or to +1 (800) 484-4204. Message frequency varies based on your inquiry and project activity; there is no fixed schedule. Message and data rates may apply.</p>
+      <p><strong>To stop messages, reply STOP.</strong> You will receive a confirmation and ACS will stop sending texts under that opt-in. <strong>For help, reply HELP</strong> or contact sales@abtelcloudservices.com. Consent to receive texts is not a condition of purchasing a service. Carriers are not responsible for delayed or undelivered messages.</p>
+      <p>Mobile opt-in and consent information is not shared with third parties or affiliates for their marketing or promotional purposes. The Privacy Policy explains how contact information is handled.</p>
     </section>
     <section>
       <h2>Updates and contact</h2>
-      <p>We may revise these terms by posting an updated version on this page. Continued use of the website after a change means you accept the revised website terms. Questions can be sent to <a href="mailto:sales@abtelcloudservices.com">sales@abtelcloudservices.com</a> or <a href="tel:+18004844204">+1 (800) 484-4204</a>.</p>
+      <p>We may revise these terms by posting an updated version on this page. Continued use of the website after a change means you accept the revised website terms. Questions can be sent to sales@abtelcloudservices.com or +1 (800) 484-4204.</p>
     </section>
   </LegalDocument>;
 }
