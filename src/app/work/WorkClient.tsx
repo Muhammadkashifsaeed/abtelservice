@@ -18,7 +18,6 @@ export default function WorkClient() {
     <>
       <section className="work-page-hero dark" data-theme="dark" aria-labelledby="work-page-title">
         <div className="work-page-copy">
-          <motion.span className="service-eyebrow" initial={reduceMotion ? false : { opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>ACS / SELECTED WORK</motion.span>
           <motion.h1 id="work-page-title" initial={reduceMotion ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.065, delayChildren: reduceMotion ? 0 : 0.08 } } }}>
             {title.split(' ').map((word, index) => <motion.span key={`${word}-${index}`} variants={reduceMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : { hidden: { opacity: 0, y: 24, filter: 'blur(7px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.62, ease: [0.2, 0.7, 0.1, 1] } } }}>{word}</motion.span>)}
           </motion.h1>

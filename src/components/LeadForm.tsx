@@ -17,6 +17,7 @@ export default function LeadForm({ service }) {
   const t = useText();
   const { services } = useSite();
   const [opened, setOpened] = useState(false);
+  const [hasChosenService, setHasChosenService] = useState(false);
   const options = [t('nav.consultation'), ...services.map((s) => s.title), t('form.service_general')];
   const email = t('settings.email');
 
@@ -35,7 +36,7 @@ export default function LeadForm({ service }) {
       <Field label={t('form.name')} name="name" autoComplete="name" maxLength={255} required />
       <Field label={t('form.email')} name="email" type="email" autoComplete="email" maxLength={255} required />
       <Field label={t('form.phone')} name="phone" type="tel" autoComplete="tel" maxLength={60} />
-      <Field label={t('form.service')} name="service" as="select" defaultValue={service}>
+      <Field label={t('form.service')} name="service" as="select" defaultValue={service} className={hasChosenService ? 'service-select--chosen' : ''} onChange={() => setHasChosenService(true)}>
         {options.map((o) => <option key={o}>{o}</option>)}
       </Field>
       <Field label={t('form.message')} name="message" as="textarea" rows={5} maxLength={1200} placeholder={t('form.message_hint')} required />

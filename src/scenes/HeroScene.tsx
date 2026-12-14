@@ -118,8 +118,9 @@ export default function HeroScene({ accent }) {
         for (const p of panels) p.group.position.y = p.lift + Math.sin(time * 0.7 + p.phase) * 0.22;
         glowA.position.set(drift + 6 + Math.sin(time * 0.3) * 4, 3.4, -5);
         glowB.position.set(drift - 7 + Math.cos(time * 0.22) * 3, 3, 4);
-        traces.material.uniforms.time.value = time + 10;
-        traces.material.uniforms.center.value.set(drift, 0, 0);
+        const traceUniforms = traces.material.uniforms;
+        if (traceUniforms?.time) traceUniforms.time.value = time + 10;
+        if (traceUniforms?.center?.value?.set) traceUniforms.center.value.set(drift, 0, 0);
       },
       dispose: () => removeEventListener('pointermove', onMove),
     };

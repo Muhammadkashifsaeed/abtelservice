@@ -13,7 +13,7 @@ const customerLogos = [
   { src: '/uploads/8.png', alt: 'Solarflux Energy' },
   { src: '/uploads/9.png', alt: 'Green-Harvest Farms' },
   { src: '/uploads/10.png', alt: 'Pinnacle Wealth Partners' },
-  { src: '/uploads/alowing.jpg', alt: 'Anhalt Halle Germania Farmer Verein' },
+  { src: '/uploads/health center.png', alt: 'Health Center', zoom: true },
 ];
 
 export default function Customers() {
@@ -33,14 +33,14 @@ export default function Customers() {
         <div className="home-customers-track">
           <ul className="home-customers-group">
             {customerLogos.map((logo, i) => (
-              <li key={i} className="home-customers-item">
+              <li key={i} className={`home-customers-item${logo.zoom ? ' home-customers-item--zoom' : ''}`}>
                 <img src={logo.src} alt={logo.alt} loading="lazy" />
               </li>
             ))}
           </ul>
           <ul className="home-customers-group" aria-hidden="true">
             {customerLogos.map((logo, i) => (
-              <li key={`dup-${i}`} className="home-customers-item">
+              <li key={`dup-${i}`} className={`home-customers-item${logo.zoom ? ' home-customers-item--zoom' : ''}`}>
                 <img src={logo.src} alt="" loading="lazy" />
               </li>
             ))}

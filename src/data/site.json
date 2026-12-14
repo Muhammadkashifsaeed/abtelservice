@@ -85,7 +85,7 @@
     "home.seo.title": "IT Services & Website Development Company | ACS",
     "home.seo.description": "Professional IT services and website development that turn visitors into clients. Websites, Shopify, apps, AI, SEO and desktop software. Free consultation.",
     "services.hero.title": "Services built to impress",
-    "services.hero.text": "Original, premium delivery across web, mobile, e-commerce, design, and integrations — designed to catch serious clients and convert interest into projects.",
+    "services.hero.text": "Web, mobile, commerce, design, growth, and integrations—planned around your workflows and delivered with clear ownership.",
     "services.details": "View full details",
     "services.label.why": "Why clients choose this service",
     "services.label.outcomes": "Business outcomes",
@@ -125,8 +125,8 @@
     "news.seo.description": "Updated briefs on AI search, performance, SEO, and digital growth — each with a link to the official source.",
     "about.hero.title": "A studio built to help brands look premium",
     "about.hero.text": "ACS combines creative direction and technical discipline to make digital experiences useful, clear, and ready to grow.",
-    "about.approach.title": "Premium work with practical outcomes",
-    "about.approach.text": "ACS pairs strategy, design, and engineering to create websites, apps, e-commerce experiences, and integrations aligned with business priorities.\n\nWe work closely with founders and teams from discovery through launch, with clear scope, visible progress, and a practical handoff.",
+    "about.approach.title": "A clear path from brief to handoff",
+    "about.approach.text": "We start by understanding users, systems, and business constraints. Then we agree on scope, review work at clear milestones, and provide a documented handoff so your team can operate and extend what ships.",
     "about.approach.image": "/uploads/about.webp",
     "about.principles.title": "Principles that guide every build",
     "about.principles.items": [
@@ -143,10 +143,6 @@
         "text": "Search, content, and conversion considered as part of the build."
       }
     ],
-    "about.founder.title": "Founder",
-    "about.founder.role": "Founder",
-    "about.founder.text": "ACS takes a hands-on, founder-led approach to digital work, bringing thoughtful design and reliable engineering together around practical business priorities.\n\nFrom discovery through launch, we keep communication direct, progress visible, and delivery accountable.",
-    "about.founder.image": "/uploads/img1.png",
     "about.process.title": "How we deliver",
     "about.seo.title": "About | ACS",
     "about.seo.description": "Learn about ACS, a digital studio combining design and engineering to build web platforms, mobile apps, e-commerce experiences, and connected software.",
@@ -215,7 +211,7 @@
       "short_title": "Web Development",
       "slug": "web-development",
       "summary": "Web platforms engineered around your customers, business workflows, and measurable product goals.",
-      "intro": "ACS plans, designs, and builds responsive websites and web applications for teams that need a dependable digital product. From a marketing site to a data-backed customer portal, we align the architecture, interface, and integrations with your operating needs and make the codebase ready for ongoing development.",
+      "intro": "Websites and applications designed around your customers and team, with accessible interfaces, dependable architecture, and integrations that support the way your business works.",
       "why": "A maintainable web platform brings customer experience, business processes, and technical operations into one coherent product.",
       "benefits": [
         "Product discovery and requirements mapping before implementation",
@@ -298,7 +294,7 @@
       "short_title": "Mobile Apps",
       "slug": "mobile-app-development",
       "summary": "Mobile products designed for real workflows, reliable integrations, and long-term maintainability.",
-      "intro": "ACS helps product teams move from app concept to store-ready software. We clarify the user journeys and backend requirements first, then build mobile experiences that work with your existing identity, data, and business systems.",
+      "intro": "Mobile apps designed for everyday workflows, securely connected to your systems and engineered for a dependable launch across iOS and Android.",
       "why": "Good mobile delivery connects a clear user experience to stable services, device testing, and a supportable release process.",
       "benefits": [
         "Product scoping and native versus cross-platform guidance",
@@ -380,7 +376,7 @@
       "title": "Digital Marketing",
       "short_title": "Digital Marketing",
       "summary": "A measurable digital marketing program connected to your audience, offer, and commercial objectives.",
-      "intro": "ACS supports growth teams with coordinated search, paid media, content, and analytics work. We begin with your audience, commercial goals, and current measurement setup, then prioritize channel activity that can be reviewed against agreed indicators.",
+      "intro": "A focused search, paid media, and content program tied to the audiences you need, the actions you value, and clear measurement.",
       "why": "Marketing becomes more useful when channel activity, conversion paths, and reporting use consistent definitions.",
       "benefits": [
         "Technical SEO reviews and prioritized content opportunities",
@@ -458,7 +454,7 @@
       "short_title": "E-commerce",
       "slug": "e-commerce-solutions",
       "summary": "E-commerce experiences built for catalog management, secure checkout, and connected operations.",
-      "intro": "ACS delivers e-commerce storefronts and integrations that fit how your team sells and fulfills orders. We handle theme and experience design, platform configuration, payment and shipping connections, and launch preparation with clear ownership of dependencies.",
+      "intro": "Commerce experiences that connect product discovery, checkout, payments, and fulfillment to the way your team runs orders.",
       "why": "Storefront quality depends on the full purchase journey, from product discovery through payment, fulfillment, and customer communication.",
       "benefits": [
         "Shopify storefront strategy, UX, and custom theme development",
@@ -540,7 +536,7 @@
       "short_title": "UI/UX Design",
       "slug": "ui-ux-design",
       "summary": "Product design that makes complex tasks easier to understand, complete, and maintain.",
-      "intro": "ACS works with product and engineering teams to turn requirements into usable digital experiences. Research, user flows, prototypes, and a reusable design system create a shared reference before development begins.",
+      "intro": "Research-led product design that turns real user needs into clear flows, accessible interfaces, and reusable patterns your team can build.",
       "why": "A clear design process helps stakeholders validate priorities early and gives engineering a precise, reusable implementation reference.",
       "benefits": [
         "Stakeholder and user needs translated into journey maps",
@@ -620,7 +616,7 @@
       "title": "API Integrations",
       "short_title": "API Integrations",
       "summary": "Reliable integrations that help business systems exchange data predictably and securely.",
-      "intro": "ACS connects APIs, SaaS tools, and internal systems with careful attention to data ownership and operational failure modes. We define event and data contracts, implement secure connections, and document how teams can observe and support the integration.",
+      "intro": "Connect business systems through secure, documented APIs—with clear data ownership, dependable error handling, and monitoring your team can support.",
       "why": "Integration quality is measured by data accuracy, recoverability, and visibility when connected systems behave unexpectedly.",
       "benefits": [
         "REST, GraphQL, webhook, or file-based integration assessment",

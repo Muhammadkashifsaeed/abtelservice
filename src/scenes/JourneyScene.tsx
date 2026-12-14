@@ -137,9 +137,11 @@ export default function JourneyScene({ services, accent, sectionRef, onActive })
         camera.lookAt(focus.x, 1.4, focus.z);
         sun.position.set(focus.x - 16, 30, focus.z + 8);
         sun.target.position.copy(focus);
-        traces.material.uniforms.time.value = time;
-        traces.material.uniforms.center.value.copy(focus);
-        dots.material.uniforms.center.value.copy(focus);
+        const traceUniforms = traces.material.uniforms;
+        const dotUniforms = dots.material.uniforms;
+        if (traceUniforms?.time) traceUniforms.time.value = time;
+        if (traceUniforms?.center?.value?.copy) traceUniforms.center.value.copy(focus);
+        if (dotUniforms?.center?.value?.copy) dotUniforms.center.value.copy(focus);
 
         const next = Math.round(position);
         if (next !== active) {

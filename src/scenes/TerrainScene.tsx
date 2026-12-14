@@ -77,11 +77,13 @@ export default function TerrainScene({ phases, accent, sectionRef }) {
       camera,
       resize(w, h) {
         spread = Math.min((w / h) * 14, 24) * (w < h ? 0.7 : 1);
-        material.uniforms.scale.value = h * Math.min(devicePixelRatio, 1.75);
+        const scaleUniform = material.uniforms?.scale;
+        if (scaleUniform) scaleUniform.value = h * Math.min(devicePixelRatio, 1.75);
       },
       update(time) {
         const progress = sectionProgress(sectionRef.current);
-        material.uniforms.time.value = time;
+        const timeUniform = material.uniforms?.time;
+        if (timeUniform) timeUniform.value = time;
         camera.position.set(0, 8.5 + progress * 3, 34 - progress * 5);
         camera.lookAt(0, 3.5 - progress, -8);
         camera.updateMatrixWorld();

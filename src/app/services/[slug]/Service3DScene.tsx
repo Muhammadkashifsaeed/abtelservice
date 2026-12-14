@@ -1,7 +1,7 @@
 'use client';
 
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, Grid, Line, RoundedBox, Sparkles, Torus } from '@react-three/drei';
+import { Float, Grid, Line, RoundedBox, Torus } from '@react-three/drei';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Group, Mesh } from 'three';
 import { MathUtils, Vector3 } from 'three';
@@ -16,12 +16,6 @@ type Point = [number, number, number];
 
 function SceneFloat({ children, animate, speed = 0.55, lift = 0.12, tilt = 0.08 }: { children: ReactNode; animate: boolean; speed?: number; lift?: number; tilt?: number }) {
   return <Float speed={animate ? speed : 0} floatIntensity={animate ? lift : 0} rotationIntensity={animate ? tilt : 0}>{children}</Float>;
-}
-
-function OrbitRig({ children, animate, speed = 0.08 }: { children: ReactNode; animate: boolean; speed?: number }) {
-  const ref = useRef<Group | null>(null);
-  useFrame((_, delta) => { if (animate && ref.current) ref.current.rotation.z += delta * speed; });
-  return <group ref={ref}>{children}</group>;
 }
 
 function BrowserFrame({ position, scale = 1, tilt = 0 }: { position: Point; scale?: number; tilt?: number }) {
@@ -99,53 +93,141 @@ function CodePanel({ position, scale, animate }: { position: Point; scale: numbe
 }
 
 function WebScene({ animate }: { animate: boolean }) {
+  const architectureFlows: [Point, Point][] = [
+    [[-1.56, -0.72, 0.16], [-0.78, -0.34, 0.18]],
+    [[0.92, 0.48, 0.3], [1.48, 0.22, 0.42]],
+    [[-0.62, 1.1, -0.2], [0.22, 0.86, 0.1]],
+  ];
   return <>
-    <Grid position={[0, -1.42, -1.35]} rotation={[0, 0, 0]} args={[7.4, 5.2]} cellSize={0.38} sectionSize={1.52} cellColor="#1B3B4E" sectionColor={BLUE} fadeDistance={6} fadeStrength={1.3} infiniteGrid={false} />
-    <SceneFloat animate={animate} speed={0.34} lift={0.075} tilt={0.035}>
-      <BrowserFrame position={[-0.24, 0.12, 0.08]} scale={0.98} tilt={-0.085} />
+    <Grid position={[0, -1.38, -1.35]} rotation={[0.015, 0, -0.025]} args={[7.6, 5.5]} cellSize={0.32} sectionSize={1.28} cellColor="#1B3B4E" sectionColor={BLUE} fadeDistance={6.5} fadeStrength={1.35} infiniteGrid={false} />
+    <SceneFloat animate={animate} speed={0.24} lift={0.04} tilt={0.02}>
+      <group position={[-0.22, 0.08, -0.52]} rotation={[0.08, -0.14, -0.08]}>
+        <RoundedBox args={[3.05, 2.18, 0.055]} position={[-0.12, 0.06, -0.16]} radius={0.12} smoothness={8}>
+          <meshPhysicalMaterial color={BLUE} transparent opacity={0.13} metalness={0.42} roughness={0.12} clearcoat={1} side={2} />
+        </RoundedBox>
+        <RoundedBox args={[2.88, 2.02, 0.055]} position={[0.12, -0.04, -0.035]} radius={0.1} smoothness={8}>
+          <meshPhysicalMaterial color={ICE} transparent opacity={0.17} metalness={0.28} roughness={0.1} clearcoat={1} side={2} />
+        </RoundedBox>
+      </group>
     </SceneFloat>
-    <CodePanel position={[1.42, -0.72, 0.48]} scale={0.83} animate={animate} />
-    <OrbitRig animate={animate} speed={0.035}>
-      <Torus args={[1.94, 0.008, 8, 120]} position={[-0.18, 0.08, -0.5]} rotation={[0.88, 0.16, -0.12]}>
-        <meshBasicMaterial color={ICE} transparent opacity={0.34} />
-      </Torus>
-      <mesh position={[-1.68, -0.95, 0.1]}><sphereGeometry args={[0.052, 20, 20]} /><meshStandardMaterial color={ICE} emissive={BLUE} emissiveIntensity={0.75} toneMapped={false} /></mesh>
-      <mesh position={[0.92, 1.25, -0.1]}><sphereGeometry args={[0.045, 20, 20]} /><meshStandardMaterial color={PALE} emissive={BLUE} emissiveIntensity={0.6} toneMapped={false} /></mesh>
-    </OrbitRig>
-    <Line points={[[-1.78, -1.02, 0], [-1.35, -1.34, 0], [0.38, -1.34, 0], [1.02, -1.03, 0]]} color={BLUE} lineWidth={1.1} transparent opacity={0.5} />
-    <Sparkles count={14} scale={[3.6, 2.7, 1.6]} size={0.9} speed={animate ? 0.12 : 0} color={ICE} opacity={0.45} />
+    <SceneFloat animate={animate} speed={0.3} lift={0.07} tilt={0.032}>
+      <BrowserFrame position={[-0.22, 0.1, 0.08]} scale={0.91} tilt={-0.09} />
+    </SceneFloat>
+    <CodePanel position={[1.45, -0.68, 0.55]} scale={0.76} animate={animate} />
+    <SceneFloat animate={animate} speed={0.42} lift={0.09} tilt={0.055}>
+      <group position={[-1.45, -0.56, 0.42]} scale={0.57} rotation={[0.045, 0.22, -0.12]}>
+        <RoundedBox args={[0.94, 1.88, 0.14]} radius={0.14} smoothness={8}><meshPhysicalMaterial color="#07141C" metalness={0.84} roughness={0.17} clearcoat={1} /></RoundedBox>
+        <RoundedBox args={[0.84, 1.76, 0.02]} position={[0, 0, 0.078]} radius={0.1}><meshStandardMaterial color="#F0F7F9" roughness={0.34} /></RoundedBox>
+        <RoundedBox args={[0.68, 0.42, 0.03]} position={[0, 0.4, 0.1]} radius={0.05}><meshStandardMaterial color="#ABD9E9" roughness={0.33} /></RoundedBox>
+        <RoundedBox args={[0.52, 0.06, 0.02]} position={[-0.03, 0.03, 0.1]} radius={0.02}><meshBasicMaterial color={BLUE} /></RoundedBox>
+        {[-0.28, -0.5, -0.72].map((y, index) => <RoundedBox key={y} args={[0.66, 0.15, 0.025]} position={[0, y, 0.1]} radius={0.03}><meshStandardMaterial color={index === 1 ? '#BFE4F0' : '#DFEFF4'} roughness={0.38} /></RoundedBox>)}
+      </group>
+    </SceneFloat>
+    <Torus args={[2.04, 0.008, 8, 128]} position={[-0.12, 0.04, -0.5]} rotation={[0.92, 0.16, -0.12]}>
+      <meshBasicMaterial color={ICE} transparent opacity={0.22} />
+    </Torus>
+    {architectureFlows.map(([from, to], index) => <group key={index}>
+      <Line points={[from, [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + (index === 1 ? 0.1 : -0.08), (from[2] + to[2]) / 2 + 0.06], to]} color={index === 1 ? BLUE : ICE} lineWidth={1.2} transparent opacity={0.48} />
+      {index !== 1 ? <DataPulse from={from} to={to} offset={index * 0.37} animate={animate} /> : null}
+    </group>)}
   </>;
 }
 
-function Phone({ position, scale, angle = 0, animate }: { position: Point; scale: number; angle?: number; animate: boolean }) {
-  return <SceneFloat animate={animate} speed={0.48} lift={0.13} tilt={0.055}>
+function Phone({ position, scale, angle = 0, animate, variant = 'product' }: { position: Point; scale: number; angle?: number; animate: boolean; variant?: 'product' | 'sync' }) {
+  const isSync = variant === 'sync';
+  return <SceneFloat animate={animate} speed={isSync ? 0.39 : 0.48} lift={isSync ? 0.1 : 0.13} tilt={0.055}>
     <group position={position} scale={scale} rotation={[0.04, angle, -0.09]}>
       <RoundedBox args={[0.94, 1.94, 0.14]} radius={0.15} smoothness={8}>
-        <meshPhysicalMaterial color="#07121A" metalness={0.86} roughness={0.18} clearcoat={1} clearcoatRoughness={0.14} />
+        <meshPhysicalMaterial color="#07121A" metalness={0.9} roughness={0.16} clearcoat={1} clearcoatRoughness={0.1} />
       </RoundedBox>
       <RoundedBox args={[0.85, 1.79, 0.018]} position={[0, 0, 0.078]} radius={0.115} smoothness={6}>
-        <meshStandardMaterial color="#EAF7FC" roughness={0.38} />
+        <meshStandardMaterial color="#F2F8FA" roughness={0.32} />
       </RoundedBox>
       <RoundedBox args={[0.27, 0.045, 0.018]} position={[0, 0.79, 0.093]} radius={0.02}><meshBasicMaterial color="#07121A" /></RoundedBox>
-      <RoundedBox args={[0.55, 0.28, 0.025]} position={[0, 0.39, 0.094]} radius={0.075}><meshStandardMaterial color="#CBEAF6" roughness={0.5} /></RoundedBox>
-      <RoundedBox args={[0.59, 0.075, 0.025]} position={[-0.03, 0.02, 0.094]} radius={0.03}><meshBasicMaterial color={BLUE} /></RoundedBox>
-      <RoundedBox args={[0.42, 0.055, 0.025]} position={[-0.11, -0.16, 0.094]} radius={0.025}><meshBasicMaterial color="#91A9B6" /></RoundedBox>
-      <RoundedBox args={[0.58, 0.22, 0.025]} position={[0, -0.49, 0.094]} radius={0.06}><meshStandardMaterial color="#D7EEF7" roughness={0.48} /></RoundedBox>
-      <RoundedBox args={[0.58, 0.16, 0.025]} position={[0, -0.71, 0.094]} radius={0.06}><meshStandardMaterial color="#A9D9ED" roughness={0.48} /></RoundedBox>
-      <mesh position={[0, -0.84, 0.094]}><circleGeometry args={[0.025, 20]} /><meshBasicMaterial color="#708794" /></mesh>
+      <RoundedBox args={[0.44, 0.035, 0.018]} position={[-0.17, 0.62, 0.094]} radius={0.015}><meshBasicMaterial color="#728A94" /></RoundedBox>
+      {isSync ? <>
+        <RoundedBox args={[0.62, 0.41, 0.025]} position={[0, 0.29, 0.094]} radius={0.065}><meshPhysicalMaterial color="#CFEAF4" roughness={0.3} clearcoat={0.65} /></RoundedBox>
+        <mesh position={[0, 0.3, 0.112]}><torusGeometry args={[0.105, 0.025, 10, 40]} /><meshBasicMaterial color={BLUE} /></mesh>
+        <mesh position={[0, 0.3, 0.114]}><circleGeometry args={[0.045, 32]} /><meshBasicMaterial color="#F5FBFD" /></mesh>
+        <RoundedBox args={[0.39, 0.035, 0.02]} position={[0, -0.03, 0.095]} radius={0.015}><meshBasicMaterial color="#234A5B" /></RoundedBox>
+        {[-0.22, 0, 0.22].map((x, index) => <group key={x} position={[x, -0.32, 0.1]}>
+          <RoundedBox args={[0.16, 0.23, 0.025]} position={[0, 0.015, 0]} radius={0.025}><meshStandardMaterial color={index === 1 ? '#A9D9ED' : '#DFEFF4'} /></RoundedBox>
+          <RoundedBox args={[0.1, 0.018, 0.012]} position={[0, -0.145, 0.01]} radius={0.008}><meshBasicMaterial color={index === 1 ? BLUE : '#8BA5AF'} /></RoundedBox>
+        </group>)}
+        <RoundedBox args={[0.57, 0.12, 0.025]} position={[0, -0.65, 0.095]} radius={0.035}><meshStandardMaterial color="#DCEEF4" /></RoundedBox>
+        <mesh position={[0.21, -0.65, 0.12]}><sphereGeometry args={[0.035, 16, 16]} /><meshBasicMaterial color="#45A786" emissive="#45A786" emissiveIntensity={0.22} /></mesh>
+      </> : <>
+        <RoundedBox args={[0.62, 0.4, 0.025]} position={[0, 0.32, 0.094]} radius={0.075}>
+          <meshPhysicalMaterial color="#BFE5F2" metalness={0.12} roughness={0.28} clearcoat={0.75} />
+        </RoundedBox>
+        <mesh position={[0.21, 0.42, 0.112]}><torusGeometry args={[0.12, 0.03, 10, 40]} /><meshBasicMaterial color={BLUE} /></mesh>
+        <mesh position={[0.21, 0.42, 0.114]}><circleGeometry args={[0.055, 32]} /><meshBasicMaterial color="#EAF8FC" /></mesh>
+        <RoundedBox args={[0.39, 0.045, 0.02]} position={[-0.08, 0.35, 0.112]} radius={0.018}><meshBasicMaterial color="#255367" /></RoundedBox>
+        <RoundedBox args={[0.27, 0.035, 0.018]} position={[-0.14, 0.23, 0.112]} radius={0.014}><meshBasicMaterial color="#6B8A96" /></RoundedBox>
+        <RoundedBox args={[0.34, 0.075, 0.025]} position={[-0.1, 0.02, 0.094]} radius={0.028}><meshBasicMaterial color={BLUE} /></RoundedBox>
+        <RoundedBox args={[0.62, 0.25, 0.025]} position={[0, -0.34, 0.094]} radius={0.055}><meshStandardMaterial color="#E0F0F5" roughness={0.4} /></RoundedBox>
+        <RoundedBox args={[0.18, 0.16, 0.03]} position={[-0.18, -0.34, 0.112]} radius={0.03}><meshStandardMaterial color="#9ACFE2" /></RoundedBox>
+        <RoundedBox args={[0.26, 0.035, 0.018]} position={[0.13, -0.29, 0.112]} radius={0.014}><meshBasicMaterial color="#395E6A" /></RoundedBox>
+        <RoundedBox args={[0.22, 0.025, 0.016]} position={[0.11, -0.38, 0.112]} radius={0.012}><meshBasicMaterial color="#89A2AB" /></RoundedBox>
+        <RoundedBox args={[0.62, 0.16, 0.025]} position={[0, -0.62, 0.094]} radius={0.045}><meshStandardMaterial color="#E8F3F6" roughness={0.45} /></RoundedBox>
+        <mesh position={[0.22, -0.62, 0.113]}><circleGeometry args={[0.035, 20]} /><meshBasicMaterial color="#45A786" /></mesh>
+        <RoundedBox args={[0.21, 0.025, 0.015]} position={[-0.15, -0.59, 0.113]} radius={0.012}><meshBasicMaterial color="#829AA3" /></RoundedBox>
+      </>}
+      <mesh position={[0, -0.83, 0.094]}><circleGeometry args={[0.022, 18]} /><meshBasicMaterial color="#718A94" /></mesh>
+      <RoundedBox args={[0.035, 0.23, 0.04]} position={[0.481, 0.36, 0]} radius={0.014}><meshPhysicalMaterial color="#3D5966" metalness={0.8} roughness={0.18} /></RoundedBox>
+      <RoundedBox args={[0.035, 0.15, 0.04]} position={[-0.481, 0.48, 0]} radius={0.014}><meshPhysicalMaterial color="#3D5966" metalness={0.8} roughness={0.18} /></RoundedBox>
     </group>
   </SceneFloat>;
 }
 
+function MobileSyncCore({ animate }: { animate: boolean }) {
+  const core = useRef<Group | null>(null);
+  useFrame((_, delta) => {
+    if (animate && core.current) {
+      core.current.rotation.z += delta * 0.34;
+      core.current.rotation.x = MathUtils.damp(core.current.rotation.x, 0.18, 2.2, delta);
+    }
+  });
+  return <group ref={core}>
+    <Torus args={[0.16, 0.025, 10, 48]}><meshPhysicalMaterial color={ICE} metalness={0.58} roughness={0.18} emissive={BLUE} emissiveIntensity={0.26} /></Torus>
+    <Torus args={[0.105, 0.012, 8, 40]} rotation={[Math.PI / 2, 0, 0]}><meshBasicMaterial color={PALE} transparent opacity={0.82} /></Torus>
+    <mesh><icosahedronGeometry args={[0.055, 1]} /><meshBasicMaterial color={PALE} toneMapped={false} /></mesh>
+  </group>;
+}
+
 function MobileScene({ animate }: { animate: boolean }) {
+  const appFlow: [Point, Point][] = [
+    [[-0.02, 0.16, 0.22], [0.48, 0.27, 0.16]],
+    [[0.03, -0.03, 0.2], [0.57, 0.02, 0.12]],
+    [[0.08, -0.21, 0.18], [0.62, -0.23, 0.1]],
+  ];
   return <>
-    <Phone position={[-0.58, 0.02, -0.15]} scale={1.03} angle={-0.14} animate={animate} />
-    <Phone position={[0.76, -0.04, -0.62]} scale={0.81} angle={0.2} animate={animate} />
-    <OrbitRig animate={animate} speed={0.045}>
-      <Torus args={[1.72, 0.012, 10, 120]} rotation={[1.08, 0.16, 0.14]}><meshStandardMaterial color={ICE} metalness={0.72} roughness={0.24} emissive={BLUE} emissiveIntensity={0.18} /></Torus>
-      <mesh position={[1.48, 0.82, 0.05]}><sphereGeometry args={[0.075, 20, 20]} /><meshStandardMaterial color={PALE} emissive={BLUE} emissiveIntensity={0.8} /></mesh>
-    </OrbitRig>
-    <pointLight position={[0.2, 1.45, 1.1]} intensity={3.5} distance={4} color={ICE} />
+    <Grid position={[0, -1.2, -1.14]} rotation={[0.02, 0, -0.035]} args={[7, 5]} cellSize={0.35} sectionSize={1.4} cellColor="#1D4355" sectionColor="#397B9B" fadeDistance={6} fadeStrength={1.35} infiniteGrid={false} />
+    <SceneFloat animate={animate} speed={0.2} lift={0.035} tilt={0.018}>
+      <group position={[0.22, 0.02, -0.96]} rotation={[0.15, -0.21, -0.08]}>
+        <RoundedBox args={[1.34, 1.76, 0.08]} radius={0.1} smoothness={8}><meshPhysicalMaterial color="#122C39" metalness={0.72} roughness={0.2} clearcoat={1} transparent opacity={0.7} /></RoundedBox>
+        <RoundedBox args={[1.19, 1.61, 0.025]} position={[0, 0, 0.052]} radius={0.065}><meshStandardMaterial color="#163644" roughness={0.34} /></RoundedBox>
+        {[-0.34, -0.08, 0.18, 0.44].map((y, index) => <group key={y} position={[0, y, 0.075]}>
+          <RoundedBox args={[0.92, 0.15, 0.025]} radius={0.035}><meshStandardMaterial color={index === 1 ? '#23556B' : '#1D4658'} roughness={0.32} /></RoundedBox>
+          <RoundedBox args={[0.13, 0.1, 0.025]} position={[-0.34, 0, 0.02]} radius={0.025}><meshBasicMaterial color={index === 1 ? BLUE : '#7BB8D0'} /></RoundedBox>
+          <RoundedBox args={[0.38, 0.025, 0.018]} position={[0.12, 0.025, 0.02]} radius={0.012}><meshBasicMaterial color="#D1EAF3" transparent opacity={0.8} /></RoundedBox>
+          <RoundedBox args={[0.24, 0.018, 0.018]} position={[0.05, -0.027, 0.02]} radius={0.01}><meshBasicMaterial color="#89AAB6" transparent opacity={0.68} /></RoundedBox>
+        </group>)}
+      </group>
+    </SceneFloat>
+    <Phone position={[-0.58, 0.01, 0.22]} scale={1.11} angle={-0.2} animate={animate} variant="product" />
+    <Phone position={[0.82, -0.06, -0.28]} scale={0.84} angle={0.22} animate={animate} variant="sync" />
+    {appFlow.map(([from, to], index) => <group key={index}>
+      <Line points={[from, [from[0] + 0.22, from[1] + (index - 1) * 0.035, from[2] - 0.04], to]} color={index === 0 ? BLUE : ICE} lineWidth={1.1} transparent opacity={0.5} />
+      {index === 0 ? <DataPulse from={from} to={to} offset={0.24} animate={animate} /> : null}
+    </group>)}
+    <SceneFloat animate={animate} speed={0.34} lift={0.07} tilt={0.04}>
+      <group position={[1.47, 0.82, 0.12]} rotation={[0.08, -0.18, 0.12]}>
+        <RoundedBox args={[0.52, 0.52, 0.12]} radius={0.11} smoothness={8}><meshPhysicalMaterial color="#102833" metalness={0.76} roughness={0.18} clearcoat={1} /></RoundedBox>
+        <MobileSyncCore animate={animate} />
+      </group>
+    </SceneFloat>
+    <pointLight position={[0.2, 1.45, 1.1]} intensity={4.2} distance={4.5} color={ICE} />
   </>;
 }
 
@@ -164,11 +246,6 @@ function MarketingScene({ animate }: { animate: boolean }) {
     </SceneFloat>)}
     <Line points={curve} color={ICE} lineWidth={2} transparent opacity={0.88} />
     <Line points={[[0.66, 0.42, 0.29], [1.48, 1.02, 0.36], [1.12, 1.0, 0.36]]} color={PALE} lineWidth={1.8} transparent opacity={0.92} />
-    <OrbitRig animate={animate} speed={0.09}>
-      <Torus args={[1.76, 0.013, 10, 120]} rotation={[0.9, 0.18, -0.24]}><meshStandardMaterial color={BLUE} metalness={0.68} roughness={0.2} emissive={BLUE} emissiveIntensity={0.3} /></Torus>
-      <mesh position={[-1.3, 0.95, 0.15]}><sphereGeometry args={[0.065, 20, 20]} /><meshStandardMaterial color={PALE} emissive={BLUE} emissiveIntensity={0.8} /></mesh>
-    </OrbitRig>
-    <Sparkles count={28} scale={[3.4, 2.8, 1.5]} size={1.2} speed={animate ? 0.18 : 0} color={ICE} opacity={0.55} />
   </>;
 }
 
@@ -206,56 +283,130 @@ function Parcel({ position, scale = 1, animate }: { position: Point; scale?: num
 }
 
 function CommerceScene({ animate }: { animate: boolean }) {
+  const flow: [Point, Point][] = [
+    [[-1.22, 0.38, 0.22], [-0.12, 0.1, 0.34]],
+    [[-0.12, 0.1, 0.34], [1.28, -0.43, 0.2]],
+    [[1.28, -0.43, 0.2], [1.14, 0.94, 0.08]],
+  ];
   return <>
-    <SceneFloat animate={animate} speed={0.35} lift={0.08} tilt={0.045}>
-      <group position={[-0.16, 0.02, -0.3]} rotation={[0.12, -0.34, 0]}>
-        <RoundedBox args={[1.62, 1.25, 1.1]} position={[0, -0.1, 0]} radius={0.08} smoothness={6}><meshPhysicalMaterial color="#153244" metalness={0.56} roughness={0.26} clearcoat={0.72} /></RoundedBox>
-        <RoundedBox args={[1.76, 0.2, 1.18]} position={[0, 0.62, 0]} radius={0.05} smoothness={5}><meshPhysicalMaterial color={ICE} metalness={0.52} roughness={0.2} clearcoat={0.8} /></RoundedBox>
-        <RoundedBox args={[0.4, 0.72, 0.07]} position={[-0.39, -0.25, 0.58]} radius={0.045}><meshStandardMaterial color="#DFF4FC" roughness={0.38} /></RoundedBox>
-        <RoundedBox args={[0.29, 0.48, 0.075]} position={[0.28, -0.37, 0.58]} radius={0.045}><meshStandardMaterial color={BLUE} metalness={0.28} roughness={0.3} /></RoundedBox>
-        <RoundedBox args={[1.38, 0.09, 0.04]} position={[0, 0.36, 0.59]} radius={0.035}><meshBasicMaterial color="#B9D5E1" /></RoundedBox>
+    <Grid position={[0, -1.15, -1.12]} rotation={[0.02, 0, -0.035]} args={[7, 5]} cellSize={0.34} sectionSize={1.36} cellColor="#204457" sectionColor="#397B9B" fadeDistance={6.2} fadeStrength={1.35} infiniteGrid={false} />
+    <SceneFloat animate={animate} speed={0.28} lift={0.055} tilt={0.025}>
+      <group position={[-0.12, -0.02, -0.28]} rotation={[0.1, -0.32, -0.025]}>
+        <RoundedBox args={[1.62, 1.42, 0.48]} position={[0, -0.02, 0]} radius={0.09} smoothness={8}>
+          <meshPhysicalMaterial color="#102531" metalness={0.7} roughness={0.2} clearcoat={1} clearcoatRoughness={0.12} />
+        </RoundedBox>
+        <RoundedBox args={[1.48, 0.16, 0.58]} position={[0, 0.76, 0.015]} radius={0.045} smoothness={7}>
+          <meshPhysicalMaterial color="#D9F1FA" metalness={0.35} roughness={0.19} clearcoat={0.9} />
+        </RoundedBox>
+        {[-0.48, 0, 0.48].map((x, index) => <RoundedBox key={x} args={[0.47, 0.13, 0.6]} position={[x, 0.61, 0.02]} radius={0.025}>
+          <meshStandardMaterial color={index === 1 ? '#84C8E3' : '#EAF8FC'} roughness={0.26} />
+        </RoundedBox>)}
+        <RoundedBox args={[1.38, 0.12, 0.035]} position={[0, 0.39, 0.26]} radius={0.035}><meshBasicMaterial color={BLUE} /></RoundedBox>
+        <RoundedBox args={[0.62, 0.56, 0.045]} position={[-0.39, -0.02, 0.257]} radius={0.035}>
+          <meshPhysicalMaterial color="#BEE7F4" metalness={0.12} roughness={0.28} clearcoat={0.72} />
+        </RoundedBox>
+        <RoundedBox args={[0.27, 0.35, 0.05]} position={[-0.48, -0.11, 0.3]} radius={0.035}>
+          <meshStandardMaterial color="#4789A5" metalness={0.2} roughness={0.32} />
+        </RoundedBox>
+        <RoundedBox args={[0.17, 0.25, 0.05]} position={[-0.15, -0.16, 0.3]} radius={0.03}>
+          <meshStandardMaterial color="#EAF7FB" roughness={0.36} />
+        </RoundedBox>
+        <RoundedBox args={[0.57, 0.56, 0.045]} position={[0.39, -0.02, 0.257]} radius={0.035}>
+          <meshPhysicalMaterial color="#E6F3F7" metalness={0.12} roughness={0.28} clearcoat={0.72} />
+        </RoundedBox>
+        <RoundedBox args={[0.35, 0.32, 0.055]} position={[0.39, -0.05, 0.3]} radius={0.035}>
+          <meshStandardMaterial color="#86C4DC" roughness={0.3} />
+        </RoundedBox>
+        <RoundedBox args={[0.48, 0.06, 0.03]} position={[0, -0.43, 0.26]} radius={0.02}><meshBasicMaterial color="#A9C1CA" /></RoundedBox>
       </group>
     </SceneFloat>
-    <Parcel position={[1.35, -0.78, 0.2]} scale={0.75} animate={animate} />
-    <Parcel position={[-1.42, -0.7, -0.55]} scale={0.58} animate={animate} />
-    <OrbitRig animate={animate} speed={0.075}>
-      <Torus args={[1.84, 0.014, 10, 120]} rotation={[1.1, 0.12, 0.12]}><meshStandardMaterial color={ICE} metalness={0.74} roughness={0.2} emissive={BLUE} emissiveIntensity={0.18} /></Torus>
-      <mesh position={[1.48, 1.05, 0.2]}><sphereGeometry args={[0.1, 24, 24]} /><meshStandardMaterial color={PALE} emissive={BLUE} emissiveIntensity={0.7} /></mesh>
-    </OrbitRig>
-    <Sparkles count={18} scale={[3.5, 2.8, 1.7]} size={1} speed={animate ? 0.1 : 0} color={ICE} opacity={0.45} />
+    <SceneFloat animate={animate} speed={0.42} lift={0.09} tilt={0.06}>
+      <group position={[-1.43, 0.25, 0.42]} rotation={[0.12, 0.34, -0.14]}>
+        <RoundedBox args={[0.82, 0.55, 0.09]} radius={0.06} smoothness={7}>
+          <meshPhysicalMaterial color="#0A1A23" metalness={0.78} roughness={0.17} clearcoat={1} />
+        </RoundedBox>
+        <RoundedBox args={[0.66, 0.39, 0.02]} position={[0, 0, 0.055]} radius={0.04}><meshStandardMaterial color="#173846" roughness={0.32} /></RoundedBox>
+        <RoundedBox args={[0.18, 0.11, 0.025]} position={[-0.2, 0.04, 0.075]} radius={0.02}><meshBasicMaterial color="#A8D8E9" /></RoundedBox>
+        <RoundedBox args={[0.19, 0.035, 0.02]} position={[0.18, 0.09, 0.075]} radius={0.016}><meshBasicMaterial color="#92ABB5" /></RoundedBox>
+        <RoundedBox args={[0.3, 0.035, 0.02]} position={[0.12, -0.015, 0.075]} radius={0.016}><meshBasicMaterial color="#D8EDF5" /></RoundedBox>
+        <RoundedBox args={[0.25, 0.08, 0.02]} position={[0.14, -0.12, 0.075]} radius={0.025}><meshBasicMaterial color={BLUE} /></RoundedBox>
+      </group>
+    </SceneFloat>
+    <Parcel position={[1.2, 0.98, -0.1]} scale={0.58} animate={animate} />
+    <Parcel position={[-1.2, -0.92, -0.35]} scale={0.48} animate={animate} />
+    {flow.map(([from, to], index) => <group key={index}>
+      <Line points={[from, to]} color={index === 1 ? BLUE : ICE} lineWidth={1.1} transparent opacity={0.42} />
+      {index !== 1 ? <DataPulse from={from} to={to} offset={index * 0.37} animate={animate} /> : null}
+    </group>)}
   </>;
 }
 
 function DesignScene({ animate }: { animate: boolean }) {
   return <>
-    <Grid position={[0, -1.12, -0.95]} args={[6.8, 4.8]} cellSize={0.38} sectionSize={1.52} cellColor="#214A60" sectionColor="#397B9B" fadeDistance={6} fadeStrength={1.35} infiniteGrid={false} />
-    <SceneFloat animate={animate} speed={0.34} lift={0.08} tilt={0.035}>
-      <group position={[-0.18, 0.12, -0.42]} rotation={[0.18, -0.2, -0.12]}>
-        <RoundedBox args={[2.28, 1.72, 0.075]} position={[-0.18, 0.12, -0.16]} radius={0.11}><meshPhysicalMaterial color="#3E9ACF" transparent opacity={0.22} metalness={0.45} roughness={0.12} clearcoat={1} /></RoundedBox>
-        <RoundedBox args={[2.18, 1.62, 0.075]} position={[0.16, 0, 0.04]} radius={0.11}><meshPhysicalMaterial color="#C8EAF7" transparent opacity={0.34} metalness={0.18} roughness={0.12} clearcoat={0.8} /></RoundedBox>
-        <RoundedBox args={[2.04, 1.5, 0.08]} position={[0, 0.08, 0.23]} radius={0.1}><meshStandardMaterial color="#F1FAFE" roughness={0.34} /></RoundedBox>
-        <RoundedBox args={[0.78, 0.1, 0.03]} position={[-0.38, 0.56, 0.28]} radius={0.035}><meshBasicMaterial color={BLUE} /></RoundedBox>
-        <RoundedBox args={[1.28, 0.055, 0.03]} position={[-0.14, 0.3, 0.28]} radius={0.025}><meshBasicMaterial color="#8EAAB7" /></RoundedBox>
-        <RoundedBox args={[0.58, 0.44, 0.035]} position={[-0.62, -0.12, 0.28]} radius={0.06}><meshStandardMaterial color="#BDE5F4" roughness={0.42} /></RoundedBox>
-        <RoundedBox args={[0.58, 0.44, 0.035]} position={[0.08, -0.12, 0.28]} radius={0.06}><meshStandardMaterial color="#DDEFF6" roughness={0.42} /></RoundedBox>
-        <RoundedBox args={[0.58, 0.44, 0.035]} position={[0.72, -0.12, 0.28]} radius={0.06}><meshStandardMaterial color="#79BBD8" roughness={0.42} /></RoundedBox>
+    <Grid position={[0, -1.16, -1.05]} rotation={[0.02, 0, -0.035]} args={[7.2, 5.2]} cellSize={0.32} sectionSize={1.28} cellColor="#1D4558" sectionColor="#397B9B" fadeDistance={6.4} fadeStrength={1.4} infiniteGrid={false} />
+    <SceneFloat animate={animate} speed={0.22} lift={0.04} tilt={0.018}>
+      <group position={[0.02, 0.08, -0.4]} rotation={[0.15, -0.18, -0.09]}>
+        <RoundedBox args={[2.58, 1.96, 0.06]} position={[-0.13, 0.12, -0.17]} radius={0.12} smoothness={8}>
+          <meshPhysicalMaterial color={BLUE} transparent opacity={0.14} metalness={0.46} roughness={0.12} clearcoat={1} side={2} />
+        </RoundedBox>
+        <RoundedBox args={[2.42, 1.82, 0.06]} position={[0.12, -0.02, -0.04]} radius={0.11} smoothness={8}>
+          <meshPhysicalMaterial color="#B8E8FC" transparent opacity={0.18} metalness={0.28} roughness={0.1} clearcoat={1} side={2} />
+        </RoundedBox>
+        <RoundedBox args={[2.12, 1.58, 0.14]} position={[0, 0.02, 0.16]} radius={0.09} smoothness={8}>
+          <meshPhysicalMaterial color="#07141C" metalness={0.72} roughness={0.2} clearcoat={1} clearcoatRoughness={0.12} />
+        </RoundedBox>
+        <RoundedBox args={[1.99, 1.45, 0.025]} position={[0, 0.02, 0.244]} radius={0.055} smoothness={6}>
+          <meshStandardMaterial color="#F3F8FA" roughness={0.35} />
+        </RoundedBox>
+        <RoundedBox args={[1.99, 0.22, 0.025]} position={[0, 0.635, 0.26]} radius={0.045}>
+          <meshStandardMaterial color="#FFFFFF" roughness={0.3} />
+        </RoundedBox>
+        {[-0.82, -0.72, -0.62].map((x, index) => <mesh key={x} position={[x, 0.635, 0.28]}><circleGeometry args={[0.025, 16]} /><meshBasicMaterial color={index === 0 ? BLUE : '#B9C7CD'} /></mesh>)}
+        <RoundedBox args={[0.35, 0.035, 0.018]} position={[-0.13, 0.635, 0.28]} radius={0.015}><meshBasicMaterial color="#718995" /></RoundedBox>
+        <RoundedBox args={[0.42, 0.035, 0.018]} position={[0.69, 0.635, 0.28]} radius={0.015}><meshBasicMaterial color="#9AAEB6" /></RoundedBox>
+        <RoundedBox args={[0.43, 0.13, 0.025]} position={[0.75, 0.635, 0.29]} radius={0.035}><meshBasicMaterial color={BLUE} /></RoundedBox>
+        <RoundedBox args={[0.83, 0.64, 0.035]} position={[-0.51, 0.18, 0.28]} radius={0.055}>
+          <meshPhysicalMaterial color="#C6EAF7" metalness={0.16} roughness={0.25} clearcoat={0.85} />
+        </RoundedBox>
+        <RoundedBox args={[0.63, 0.07, 0.025]} position={[-0.58, 0.31, 0.31]} radius={0.025}><meshBasicMaterial color="#1D4A60" /></RoundedBox>
+        <RoundedBox args={[0.52, 0.04, 0.02]} position={[-0.63, 0.19, 0.31]} radius={0.018}><meshBasicMaterial color="#6B929F" /></RoundedBox>
+        <RoundedBox args={[0.3, 0.11, 0.025]} position={[-0.73, -0.01, 0.31]} radius={0.035}><meshBasicMaterial color={BLUE} /></RoundedBox>
+        <RoundedBox args={[0.76, 0.64, 0.035]} position={[0.45, 0.18, 0.28]} radius={0.055}>
+          <meshPhysicalMaterial color="#E2F2F7" metalness={0.1} roughness={0.32} clearcoat={0.6} />
+        </RoundedBox>
+        <mesh position={[0.45, 0.2, 0.31]}>
+          <torusGeometry args={[0.18, 0.048, 12, 64]} />
+          <meshPhysicalMaterial color={BLUE} metalness={0.22} roughness={0.24} clearcoat={1} />
+        </mesh>
+        <mesh position={[0.45, 0.2, 0.32]}><circleGeometry args={[0.105, 48]} /><meshBasicMaterial color="#B5E2F2" /></mesh>
+        <RoundedBox args={[0.4, 0.035, 0.018]} position={[-0.55, -0.3, 0.31]} radius={0.016}><meshBasicMaterial color="#7D969F" /></RoundedBox>
+        <RoundedBox args={[0.72, 0.035, 0.018]} position={[0.28, -0.3, 0.31]} radius={0.016}><meshBasicMaterial color="#B6C7CD" /></RoundedBox>
       </group>
     </SceneFloat>
-    <OrbitRig animate={animate} speed={0.04}>
-      <Torus args={[1.82, 0.012, 8, 120]} rotation={[0.92, 0.3, -0.16]}><meshStandardMaterial color={ICE} metalness={0.6} roughness={0.22} transparent opacity={0.78} /></Torus>
-    </OrbitRig>
-    <Line points={[[-1.65, 1.15, 0.12], [-0.95, 1.15, 0.12], [-0.95, 0.88, 0.12]]} color={ICE} lineWidth={1.1} transparent opacity={0.65} />
-    <Line points={[[1.63, -0.3, 0.12], [1.63, -1.08, 0.12], [0.92, -1.08, 0.12]]} color={BLUE} lineWidth={1.1} transparent opacity={0.72} />
-    <mesh position={[-1.65, 1.15, 0.12]}><sphereGeometry args={[0.05, 18, 18]} /><meshBasicMaterial color={PALE} /></mesh>
-    <mesh position={[1.63, -0.3, 0.12]}><sphereGeometry args={[0.05, 18, 18]} /><meshStandardMaterial color={ICE} emissive={BLUE} emissiveIntensity={0.5} /></mesh>
+    <SceneFloat animate={animate} speed={0.38} lift={0.09} tilt={0.045}>
+      <group position={[-1.43, -0.15, 0.38]} rotation={[0.08, 0.22, -0.14]}>
+        <RoundedBox args={[0.72, 0.98, 0.1]} radius={0.08} smoothness={7}><meshPhysicalMaterial color="#0C1C25" metalness={0.68} roughness={0.2} clearcoat={1} /></RoundedBox>
+        <RoundedBox args={[0.59, 0.84, 0.02]} position={[0, 0, 0.062]} radius={0.05}><meshStandardMaterial color="#F4F8F9" roughness={0.34} /></RoundedBox>
+        <RoundedBox args={[0.34, 0.055, 0.018]} position={[-0.06, 0.27, 0.08]} radius={0.02}><meshBasicMaterial color={BLUE} /></RoundedBox>
+        <RoundedBox args={[0.38, 0.3, 0.025]} position={[0, -0.02, 0.08]} radius={0.045}><meshStandardMaterial color="#C8EAF7" roughness={0.32} /></RoundedBox>
+        <RoundedBox args={[0.37, 0.035, 0.018]} position={[-0.01, -0.27, 0.08]} radius={0.015}><meshBasicMaterial color="#8199A2" /></RoundedBox>
+      </group>
+    </SceneFloat>
+    <SceneFloat animate={animate} speed={0.31} lift={0.075} tilt={0.035}>
+      <group position={[1.42, 0.62, 0.3]} rotation={[0.12, -0.2, 0.13]}>
+        <RoundedBox args={[0.72, 0.68, 0.08]} radius={0.08} smoothness={7}><meshPhysicalMaterial color="#102530" metalness={0.62} roughness={0.2} clearcoat={0.85} /></RoundedBox>
+        {[-0.19, 0, 0.19].map((x, index) => <mesh key={x} position={[x, 0.13, 0.055]}><circleGeometry args={[0.07, 20]} /><meshStandardMaterial color={index === 1 ? BLUE : '#A6D7EA'} emissive={BLUE} emissiveIntensity={0.18} /></mesh>)}
+        {[[-0.19, '#AED1DD'], [0, BLUE], [0.19, '#AED1DD']].map(([x, color]) => <RoundedBox key={String(x)} args={[0.12, 0.16, 0.025]} position={[Number(x), -0.16, 0.05]} radius={0.025}><meshBasicMaterial color={String(color)} /></RoundedBox>)}
+      </group>
+    </SceneFloat>
   </>;
 }
 
 const apiNodes: Point[] = [
-  [-1.52, 0.94, 0], [-1.72, 0, 0.02], [-1.52, -0.94, 0],
-  [1.52, 0.94, 0], [1.72, 0, 0.02], [1.52, -0.94, 0], [0, 0, 0.08],
+  [-1.5, 0.72, 0], [-1.5, -0.72, 0],
+  [1.5, 0.72, 0], [1.5, -0.72, 0], [0, 0, 0.08],
 ];
-const apiLinks: [number, number][] = [[0, 6], [1, 6], [2, 6], [6, 3], [6, 4], [6, 5]];
+const apiLinks: [number, number][] = [[0, 4], [1, 4], [4, 2], [4, 3]];
 
 function DataPulse({ from, to, offset, animate }: { from: Point; to: Point; offset: number; animate: boolean }) {
   const ref = useRef<Mesh | null>(null);
@@ -302,16 +453,13 @@ function ApiEndpoint({ position, index, animate }: { position: Point; index: num
 function ApiScene({ animate }: { animate: boolean }) {
   return <>
     {apiLinks.map(([a, b], index) => <group key={`${a}-${b}`}>
-      <Line points={[apiNodes[a], apiNodes[b]]} color={index % 2 === 0 ? BLUE : ICE} lineWidth={index % 2 === 0 ? 1.6 : 1.25} transparent opacity={0.52} />
-      <DataPulse from={apiNodes[a]} to={apiNodes[b]} offset={(index * 0.13) % 1} animate={animate} />
+      <Line points={[apiNodes[a], apiNodes[b]]} color={index % 2 === 0 ? BLUE : ICE} lineWidth={1.35} transparent opacity={0.42} />
+      {index === 0 || index === 2 ? <DataPulse from={apiNodes[a]} to={apiNodes[b]} offset={index === 0 ? 0.16 : 0.68} animate={animate} /> : null}
     </group>)}
-    {apiNodes.slice(0, 6).map((position, index) => <ApiEndpoint key={index} position={position} index={index} animate={animate} />)}
+    {apiNodes.slice(0, 4).map((position, index) => <ApiEndpoint key={index} position={position} index={index} animate={animate} />)}
     <SceneFloat animate={animate} speed={0.26} lift={0.055} tilt={0.03}>
       <group position={[0, 0, -0.34]}>
-        <OrbitRig animate={animate} speed={0.16}>
-          <Torus args={[0.62, 0.018, 12, 96]} rotation={[0.8, 0.2, 0.1]}><meshPhysicalMaterial color={ICE} metalness={0.7} roughness={0.18} emissive={BLUE} emissiveIntensity={0.18} /></Torus>
-          <Torus args={[0.48, 0.012, 10, 96]} rotation={[1.18, -0.32, 0.24]}><meshStandardMaterial color={BLUE} metalness={0.65} roughness={0.2} emissive={BLUE} emissiveIntensity={0.28} /></Torus>
-        </OrbitRig>
+        <Torus args={[0.58, 0.012, 10, 96]} rotation={[0.96, 0.18, 0.08]}><meshStandardMaterial color={BLUE} metalness={0.65} roughness={0.2} emissive={BLUE} emissiveIntensity={0.2} transparent opacity={0.72} /></Torus>
         <RoundedBox args={[0.62, 0.62, 0.46]} radius={0.14} smoothness={10}>
           <meshPhysicalMaterial color="#0B1C25" metalness={0.82} roughness={0.16} clearcoat={1} clearcoatRoughness={0.1} />
         </RoundedBox>
@@ -325,28 +473,19 @@ function ApiScene({ animate }: { animate: boolean }) {
         </mesh>
       </group>
     </SceneFloat>
-    <OrbitRig animate={animate} speed={-0.055}>
-      <Torus args={[2.22, 0.008, 8, 144]} rotation={[1.04, 0.12, -0.08]}><meshBasicMaterial color={ICE} transparent opacity={0.34} /></Torus>
-    </OrbitRig>
-    <Sparkles count={36} scale={[4.5, 3.1, 2]} size={1.35} speed={animate ? 0.18 : 0} color={ICE} opacity={0.62} />
   </>;
 }
 
 /** A quiet, shared studio rig gives every service scene the same visual finish. */
-function StudioHalo({ animate }: { animate: boolean }) {
+function StudioHalo() {
   return <group position={[0, 0, -1.38]}>
     <mesh>
       <circleGeometry args={[2.12, 96]} />
       <meshBasicMaterial color="#102A3A" transparent opacity={0.24} depthWrite={false} />
     </mesh>
-    <OrbitRig animate={animate} speed={0.018}>
-      <Torus args={[2.02, 0.008, 8, 144]} rotation={[0.92, 0.16, -0.12]}>
-        <meshBasicMaterial color={ICE} transparent opacity={0.34} />
-      </Torus>
-      <Torus args={[1.88, 0.006, 8, 144]} rotation={[1.08, -0.2, 0.18]}>
-        <meshBasicMaterial color={BLUE} transparent opacity={0.42} />
-      </Torus>
-    </OrbitRig>
+    <Torus args={[2.02, 0.008, 8, 144]} rotation={[0.92, 0.16, -0.12]}>
+      <meshBasicMaterial color={ICE} transparent opacity={0.22} />
+    </Torus>
     <mesh position={[0, -1.64, 0.08]} rotation={[-Math.PI / 2, 0, 0]}>
       <circleGeometry args={[1.75, 64]} />
       <meshBasicMaterial color={BLUE} transparent opacity={0.07} depthWrite={false} />
@@ -374,31 +513,7 @@ function InteractiveRig({ scene, animate }: { scene: string; animate: boolean })
     rig.current.rotation.x = MathUtils.damp(rig.current.rotation.x, -state.pointer.y * 0.13 + Math.cos(time * 0.16) * 0.008, 3.4, delta);
     rig.current.position.y = MathUtils.damp(rig.current.position.y, Math.sin(time * 0.32) * 0.025, 2.2, delta);
   });
-  return <group ref={rig}><StudioHalo animate={animate} /><SceneModel scene={scene} animate={animate} /></group>;
-}
-
-const sceneIdentity: Record<string, { index: string; name: string; detail: string }> = {
-  web: { index: '01', name: 'Digital platforms', detail: 'Responsive architecture' },
-  mobile: { index: '02', name: 'Mobile experiences', detail: 'Native interface system' },
-  marketing: { index: '03', name: 'Growth intelligence', detail: 'Performance signals' },
-  commerce: { index: '04', name: 'Commerce systems', detail: 'Connected checkout' },
-  ux: { index: '05', name: 'Experience design', detail: 'Interface in progress' },
-  integrations: { index: '06', name: 'Connected services', detail: 'Data moving securely' },
-};
-
-function SceneChrome({ scene }: { scene: string }) {
-  const identity = sceneIdentity[scene] || sceneIdentity.web;
-  return <div className="service-scene-ui" aria-hidden="true">
-    <div className="service-scene-ui-head">
-      <span className="service-scene-index">{identity.index}<i> / 06</i></span>
-    </div>
-    <div className="service-scene-ui-foot">
-      <span><b>{identity.name}</b><i>{identity.detail}</i></span>
-      <span className="service-scene-live"><i /> SYSTEM ACTIVE</span>
-    </div>
-    <i className="service-scene-corner service-scene-corner-a" />
-    <i className="service-scene-corner service-scene-corner-b" />
-  </div>;
+  return <group ref={rig}><StudioHalo /><SceneModel scene={scene} animate={animate} /></group>;
 }
 
 export default function Service3DScene({ scene = 'web' }: { scene?: string }) {
@@ -414,8 +529,7 @@ export default function Service3DScene({ scene = 'web' }: { scene?: string }) {
     return () => observer.disconnect();
   }, []);
   const shouldAnimate = animate && inView;
-  return <div ref={container} className="service-scene-canvas" aria-label={`Interactive ${scene} 3D illustration`} role="img">
-    <SceneChrome scene={scene} />
+  return <div ref={container} className="service-scene-canvas" data-scene={scene} aria-label={`Interactive ${scene} 3D illustration`} role="img">
     <Canvas dpr={[1, 2]} frameloop={shouldAnimate ? 'always' : 'demand'} camera={{ position: [0, 0, 5.4], fov: 38 }} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>
       <ambientLight intensity={0.72} color="#D5F1FF" />
       <hemisphereLight args={['#F4FBFF', '#0B1720', 1.25]} />

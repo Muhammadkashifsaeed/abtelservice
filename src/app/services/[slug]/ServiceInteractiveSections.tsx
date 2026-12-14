@@ -21,7 +21,7 @@ function moveTabFocus(event: KeyboardEvent<HTMLButtonElement>, index: number, co
   event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[target]?.focus();
 }
 
-export function ScopeSwitcher({ serviceTitle, pillars }: { serviceTitle: string; pillars: ServicePillar[] }) {
+export function ScopeSwitcher({ serviceTitle, pillars, showPanelKicker = true }: { serviceTitle: string; pillars: ServicePillar[]; showPanelKicker?: boolean }) {
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
   const selected = pillars[active];
@@ -36,7 +36,7 @@ export function ScopeSwitcher({ serviceTitle, pillars }: { serviceTitle: string;
     <div className="service-scope-panel-wrap">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={selected.label} className="service-scope-panel" id="scope-panel" role="tabpanel" aria-labelledby={`scope-tab-${active}`} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0 : 0.34, ease: smooth }}>
-          <span className="service-scope-kicker">{serviceTitle} / {selected.label}</span>
+          {showPanelKicker && <span className="service-scope-kicker">{serviceTitle} / {selected.label}</span>}
           <h3>{selected.title}</h3>
           <p>{selected.description}</p>
           <ul>{selected.outputs.map((output) => <li key={output}>{output}</li>)}</ul>
@@ -56,7 +56,7 @@ export function DeliveryStepper({ serviceTitle, stages }: { serviceTitle: string
   return <div className="service-delivery">
     <div className="service-delivery-nav" role="tablist" aria-label={`${serviceTitle} delivery stages`} aria-orientation="vertical">
       {stages.map((stage, index) => <button key={stage.title} type="button" role="tab" id={`delivery-tab-${index}`} aria-selected={active === index} aria-controls="delivery-panel" tabIndex={active === index ? 0 : -1} className={active === index ? 'is-active' : ''} onClick={() => setActive(index)} onKeyDown={(event) => moveTabFocus(event, index, stages.length, 'vertical', setActive)}>
-        <span className="service-delivery-number">{String(index + 1).padStart(2, '0')}</span><span className="service-delivery-title">{stage.title}</span><span className="service-delivery-arrow" aria-hidden="true">↗</span>
+        <span className="service-delivery-number">{String(index + 1).padStart(2, '0')}</span><span className="service-delivery-title">{stage.title}</span>
       </button>)}
     </div>
     <div className="service-delivery-content-wrap">
