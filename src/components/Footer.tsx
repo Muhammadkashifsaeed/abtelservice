@@ -101,19 +101,10 @@ export default function Footer() {
                 )}
                 {name === 'Instagram' && (
                   <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-                    <defs>
-                      <radialGradient id="footer-ig-grad" cx="30%" cy="107%" r="150%">
-                        <stop offset="0%" stopColor="#fdf497" />
-                        <stop offset="5%" stopColor="#fdf497" />
-                        <stop offset="45%" stopColor="#fd5949" />
-                        <stop offset="60%" stopColor="#d6249f" />
-                        <stop offset="90%" stopColor="#285AEB" />
-                      </radialGradient>
-                    </defs>
-                    <rect x="1" y="1" width="22" height="22" rx="6" fill="url(#footer-ig-grad)" />
-                    <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#ffffff" strokeWidth="1.7" />
-                    <circle cx="12" cy="12" r="3.2" fill="none" stroke="#ffffff" strokeWidth="1.7" />
-                    <circle cx="15.85" cy="8.15" r="1.05" fill="#ffffff" />
+                    <rect x="1" y="1" width="22" height="22" rx="6" fill="#e4ebef" />
+                    <rect x="5.5" y="5.5" width="13" height="13" rx="3.8" fill="none" stroke="#24343e" strokeWidth="1.7" />
+                    <circle cx="12" cy="12" r="3.2" fill="none" stroke="#24343e" strokeWidth="1.7" />
+                    <circle cx="15.85" cy="8.15" r="1.05" fill="#24343e" />
                   </svg>
                 )}
               </a>

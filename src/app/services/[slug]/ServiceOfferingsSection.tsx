@@ -2,67 +2,67 @@
 
 import { motion, useReducedMotion } from 'motion/react';
 
-type IconName = 'custom' | 'ios' | 'android' | 'cross-platform' | 'native' | 'hybrid' | 'pwa' | 'design' | 'prototype' | 'support' | 'aso' | 'wearable' | 'website' | 'web-app' | 'commerce' | 'cms' | 'responsive' | 'ux' | 'frontend' | 'backend' | 'fullstack' | 'api' | 'spa' | 'hosting' | 'seo' | 'performance' | 'api-build' | 'integration' | 'rest' | 'soap' | 'strategy' | 'security' | 'gateway' | 'monitoring' | 'microservices' | 'documentation' | 'realtime' | 'versioning' | 'payment' | 'social' | 'geolocation' | 'storefront' | 'platform' | 'cart' | 'shop-app' | 'products' | 'inventory' | 'orders' | 'crm' | 'analytics' | 'shop-seo' | 'automation' | 'marketplace' | 'vendors' | 'market-custom' | 'market-site' | 'vendor-management' | 'market-payment' | 'escrow' | 'reviews' | 'filter' | 'catalog' | 'transactions' | 'user-centered' | 'design-strategy' | 'visual-design' | 'adaptive-design' | 'accessibility' | 'usability-testing' | 'design-system' | 'collaboration' | 'optimization';
+export type IconName = 'custom' | 'ios' | 'android' | 'cross-platform' | 'native' | 'hybrid' | 'pwa' | 'design' | 'prototype' | 'support' | 'aso' | 'wearable' | 'website' | 'web-app' | 'commerce' | 'cms' | 'responsive' | 'ux' | 'frontend' | 'backend' | 'fullstack' | 'api' | 'spa' | 'hosting' | 'seo' | 'performance' | 'api-build' | 'integration' | 'rest' | 'soap' | 'strategy' | 'security' | 'gateway' | 'monitoring' | 'microservices' | 'documentation' | 'realtime' | 'versioning' | 'payment' | 'social' | 'geolocation' | 'storefront' | 'platform' | 'cart' | 'shop-app' | 'products' | 'inventory' | 'orders' | 'crm' | 'analytics' | 'shop-seo' | 'automation' | 'marketplace' | 'vendors' | 'market-custom' | 'market-site' | 'vendor-management' | 'market-payment' | 'escrow' | 'reviews' | 'filter' | 'catalog' | 'transactions' | 'user-centered' | 'design-strategy' | 'visual-design' | 'adaptive-design' | 'accessibility' | 'usability-testing' | 'design-system' | 'collaboration' | 'optimization';
 type ServiceOffering = { title: string; description: string; icon: IconName };
 
 const mobileServices: ServiceOffering[] = [
+  { title: 'App Prototyping & Concept Development', description: 'Clickable concepts to validate key journeys and product assumptions before full implementation.', icon: 'prototype' },
+  { title: 'Mobile App UI/UX Design', description: 'User flows, accessible components, interaction states, and interface prototypes tested against real tasks.', icon: 'design' },
   { title: 'Custom Mobile App Development', description: 'A mobile product scoped around your customers, teams, business rules, and existing systems.', icon: 'custom' },
+  { title: 'Native App Development', description: 'Swift or Kotlin implementation for platform-specific performance and deeper device capabilities.', icon: 'native' },
   { title: 'iOS App Development', description: 'iPhone and iPad apps shaped for Apple platform conventions, privacy expectations, and App Store release.', icon: 'ios' },
   { title: 'Android App Development', description: 'Android apps designed for a broad device range, adaptive screens, and Play Store requirements.', icon: 'android' },
   { title: 'Cross-Platform App Development', description: 'A shared codebase for iOS and Android when your product needs and delivery plan suit that approach.', icon: 'cross-platform' },
-  { title: 'Native App Development', description: 'Swift or Kotlin implementation for platform-specific performance and deeper device capabilities.', icon: 'native' },
   { title: 'Hybrid App Development', description: 'Web-powered mobile apps packaged for app stores, with native plugins for device-specific workflows.', icon: 'hybrid' },
   { title: 'Progressive Web App (PWA) Development', description: 'Installable browser apps with responsive navigation, caching, and offline behavior where it fits.', icon: 'pwa' },
-  { title: 'Mobile App UI/UX Design', description: 'User flows, accessible components, interaction states, and interface prototypes tested against real tasks.', icon: 'design' },
-  { title: 'App Prototyping & Concept Development', description: 'Clickable concepts to validate key journeys and product assumptions before full implementation.', icon: 'prototype' },
-  { title: 'App Maintenance & Support', description: 'OS compatibility updates, crash triage, dependency updates, and planned releases after launch.', icon: 'support' },
-  { title: 'App Store Optimization', description: 'Store listing structure, metadata, screenshots, and release testing tailored to your target audience.', icon: 'aso' },
   { title: 'Wearable App Development', description: 'Companion experiences for watch alerts, quick actions, and connected workflows.', icon: 'wearable' },
+  { title: 'App Store Optimization', description: 'Store listing structure, metadata, screenshots, and release testing tailored to your target audience.', icon: 'aso' },
+  { title: 'App Maintenance & Support', description: 'OS compatibility updates, crash triage, dependency updates, and planned releases after launch.', icon: 'support' },
 ];
 
 const webServices: ServiceOffering[] = [
+  { title: 'UI/UX Design', description: 'User flows, wireframes, interface systems, and prototypes grounded in real customer tasks.', icon: 'ux' },
+  { title: 'Responsive Web Design', description: 'Layouts and interactions that adapt across desktop, tablet, and touch-first screen sizes.', icon: 'responsive' },
   { title: 'Custom Website Development', description: 'A site architecture and component system shaped around your content, business rules, and customer journeys.', icon: 'website' },
   { title: 'Web Application Development', description: 'Secure web software for account-based workflows, dashboards, forms, and operational tools.', icon: 'web-app' },
-  { title: 'E-commerce Solutions', description: 'Product catalogs, storefronts, checkout flows, and order integrations built around your sales process.', icon: 'commerce' },
-  { title: 'CMS Development', description: 'Structured content models, editor roles, preview workflows, and publishing tools for your team.', icon: 'cms' },
-  { title: 'Responsive Web Design', description: 'Layouts and interactions that adapt across desktop, tablet, and touch-first screen sizes.', icon: 'responsive' },
-  { title: 'UI/UX Design', description: 'User flows, wireframes, interface systems, and prototypes grounded in real customer tasks.', icon: 'ux' },
+  { title: 'Single-Page Application (SPA) Development', description: 'Interactive browser applications with client-side navigation and state managed around user workflows.', icon: 'spa' },
+  { title: 'Progressive Web App (PWA) Development', description: 'Installable web experiences with caching and offline behavior where the use case calls for it.', icon: 'pwa' },
   { title: 'Front-End Development', description: 'Accessible, reusable interface components with clear loading, validation, and error states.', icon: 'frontend' },
   { title: 'Back-End Development', description: 'Application logic, data models, authentication, and server-side integrations for your product.', icon: 'backend' },
   { title: 'Full-Stack Development', description: 'End-to-end implementation across the browser experience, application services, and data layer.', icon: 'fullstack' },
   { title: 'API Development & Integration', description: 'Documented endpoints and dependable connections between your website and business systems.', icon: 'api' },
-  { title: 'Single-Page Application (SPA) Development', description: 'Interactive browser applications with client-side navigation and state managed around user workflows.', icon: 'spa' },
-  { title: 'Progressive Web App (PWA) Development', description: 'Installable web experiences with caching and offline behavior where the use case calls for it.', icon: 'pwa' },
+  { title: 'CMS Development', description: 'Structured content models, editor roles, preview workflows, and publishing tools for your team.', icon: 'cms' },
+  { title: 'E-commerce Solutions', description: 'Product catalogs, storefronts, checkout flows, and order integrations built around your sales process.', icon: 'commerce' },
   { title: 'Web Hosting & Maintenance', description: 'Deployment setup, environment configuration, routine updates, backups, and issue monitoring.', icon: 'hosting' },
-  { title: 'Search Engine Optimization', description: 'Technical foundations, metadata, structured content, and indexing checks for discoverability.', icon: 'seo' },
   { title: 'Website Performance Optimization', description: 'Image and script tuning, caching, rendering improvements, and Core Web Vitals review.', icon: 'performance' },
+  { title: 'Search Engine Optimization', description: 'Technical foundations, metadata, structured content, and indexing checks for discoverability.', icon: 'seo' },
 ];
 
 const apiServices: ServiceOffering[] = [
+  { title: 'API Consulting & Strategy', description: 'Set API boundaries, ownership, integration patterns, security needs, and a practical delivery roadmap.', icon: 'strategy' },
+  { title: 'Microservices Architecture Implementation', description: 'Define service boundaries and contracts, with synchronous or event-based communication where suitable.', icon: 'microservices' },
   { title: 'Custom API Development', description: 'Purpose-built endpoints with clear request contracts, validation, authentication, and error handling.', icon: 'api-build' },
-  { title: 'Third-Party API Integration', description: 'Connect CRM, ERP, commerce, analytics, and other vendor systems to your existing workflows.', icon: 'integration' },
   { title: 'RESTful API Development', description: 'Resource-oriented HTTP interfaces with consistent methods, pagination, and response formats.', icon: 'rest' },
   { title: 'SOAP API Development', description: 'Build or connect XML-based SOAP services with WSDL contracts and explicit fault handling.', icon: 'soap' },
-  { title: 'API Consulting & Strategy', description: 'Set API boundaries, ownership, integration patterns, security needs, and a practical delivery roadmap.', icon: 'strategy' },
   { title: 'API Security & Authentication', description: 'Apply OAuth flows, scoped access, token handling, key rotation, and request protections.', icon: 'security' },
   { title: 'API Gateway Implementation', description: 'Centralize routing, authentication policies, quotas, and upstream service configuration.', icon: 'gateway' },
-  { title: 'API Management & Monitoring', description: 'Track service health, latency, errors, and usage with actionable logs and alerting.', icon: 'monitoring' },
-  { title: 'Microservices Architecture Implementation', description: 'Define service boundaries and contracts, with synchronous or event-based communication where suitable.', icon: 'microservices' },
-  { title: 'API Documentation & Testing', description: 'Create OpenAPI references, contract checks, integration tests, and repeatable regression coverage.', icon: 'documentation' },
+  { title: 'Third-Party API Integration', description: 'Connect CRM, ERP, commerce, analytics, and other vendor systems to your existing workflows.', icon: 'integration' },
   { title: 'Real-Time API Integration', description: 'Use webhooks, WebSockets, or server-sent events for updates that need to arrive as they happen.', icon: 'realtime' },
-  { title: 'API Versioning & Lifecycle Management', description: 'Plan compatible changes, deprecation windows, migration guidance, and release ownership.', icon: 'versioning' },
   { title: 'Payment Gateway Integration', description: 'Connect payment providers with secure tokenization, verified callbacks, and order-state handling.', icon: 'payment' },
   { title: 'Social Media API Integration', description: 'Integrate approved social platform APIs for sign-in, publishing, or account insights.', icon: 'social' },
   { title: 'Geolocation & Mapping API Integration', description: 'Add maps, address lookup, geocoding, and route workflows with clear location-permission handling.', icon: 'geolocation' },
+  { title: 'API Documentation & Testing', description: 'Create OpenAPI references, contract checks, integration tests, and repeatable regression coverage.', icon: 'documentation' },
+  { title: 'API Management & Monitoring', description: 'Track service health, latency, errors, and usage with actionable logs and alerting.', icon: 'monitoring' },
+  { title: 'API Versioning & Lifecycle Management', description: 'Plan compatible changes, deprecation windows, migration guidance, and release ownership.', icon: 'versioning' },
 ];
 
 const ecommerceServices: ServiceOffering[] = [
-  { title: 'Custom E-commerce Website Development', description: 'Build a storefront around your catalog, buyer journeys, checkout rules, and business workflows.', icon: 'storefront' },
   { title: 'E-commerce Platform Integration', description: 'Connect Shopify, WooCommerce, or other commerce platforms with your existing business systems.', icon: 'platform' },
+  { title: 'Product Management Systems', description: 'Manage product details, variants, categories, media, and publishing across your catalog.', icon: 'products' },
+  { title: 'Custom E-commerce Website Development', description: 'Build a storefront around your catalog, buyer journeys, checkout rules, and business workflows.', icon: 'storefront' },
+  { title: 'E-commerce Mobile App Development', description: 'Give repeat customers a mobile storefront with account, product, cart, and order experiences.', icon: 'shop-app' },
   { title: 'Shopping Cart Development', description: 'Create cart and checkout flows with clear pricing, shipping, tax, and validation states.', icon: 'cart' },
   { title: 'Payment Gateway Integration', description: 'Configure payment providers, secure tokenized transactions, and verified payment callbacks.', icon: 'payment' },
-  { title: 'E-commerce Mobile App Development', description: 'Give repeat customers a mobile storefront with account, product, cart, and order experiences.', icon: 'shop-app' },
-  { title: 'Product Management Systems', description: 'Manage product details, variants, categories, media, and publishing across your catalog.', icon: 'products' },
   { title: 'Inventory Management Solutions', description: 'Keep stock levels and availability aligned across storefronts, locations, and sales channels.', icon: 'inventory' },
   { title: 'Order Management Systems', description: 'Coordinate order status, fulfillment steps, returns, and customer notifications from one workflow.', icon: 'orders' },
   { title: 'CRM Integration', description: 'Sync customer profiles, consent, purchase history, and support context with your CRM.', icon: 'crm' },
@@ -73,15 +73,15 @@ const ecommerceServices: ServiceOffering[] = [
 
 const marketplaceServices: ServiceOffering[] = [
   { title: 'Marketplace Platform Development', description: 'Plan buyer, seller, and operator workflows around your marketplace model and operating rules.', icon: 'marketplace' },
-  { title: 'Multi-Vendor Marketplace Solutions', description: 'Support multiple sellers with separate storefronts, listings, fulfillment, and payout workflows.', icon: 'vendors' },
   { title: 'Custom Digital Marketplace Development', description: 'Build marketplace features and service boundaries around your category, audience, and transaction model.', icon: 'market-custom' },
   { title: 'Marketplace Website Design & Development', description: 'Create accessible marketplace pages for discovery, product detail, seller profiles, and checkout.', icon: 'market-site' },
+  { title: 'Multi-Vendor Marketplace Solutions', description: 'Support multiple sellers with separate storefronts, listings, fulfillment, and payout workflows.', icon: 'vendors' },
   { title: 'Vendor Management Systems', description: 'Handle seller onboarding, verification, catalog approvals, permissions, and account support.', icon: 'vendor-management' },
+  { title: 'Product Catalog Management', description: 'Organize seller listings, product attributes, media, categories, and catalog review states.', icon: 'catalog' },
+  { title: 'Search & Filtering Capabilities', description: 'Help users narrow marketplace listings by category, attributes, availability, location, or price.', icon: 'filter' },
+  { title: 'Review & Rating Systems', description: 'Collect and display buyer feedback with moderation, reporting, and verified-purchase rules.', icon: 'reviews' },
   { title: 'Payment Gateway Integration', description: 'Connect payment providers and coordinate transaction states, refunds, and seller payouts.', icon: 'market-payment' },
   { title: 'Escrow Services Integration', description: 'Connect supported escrow workflows for holding and releasing funds against agreed transaction events.', icon: 'escrow' },
-  { title: 'Review & Rating Systems', description: 'Collect and display buyer feedback with moderation, reporting, and verified-purchase rules.', icon: 'reviews' },
-  { title: 'Search & Filtering Capabilities', description: 'Help users narrow marketplace listings by category, attributes, availability, location, or price.', icon: 'filter' },
-  { title: 'Product Catalog Management', description: 'Organize seller listings, product attributes, media, categories, and catalog review states.', icon: 'catalog' },
   { title: 'Order & Transaction Management', description: 'Track order lifecycles, fulfillment, disputes, refunds, and transaction records across sellers.', icon: 'transactions' },
   { title: 'Analytics & Reporting Tools', description: 'Review marketplace activity across listings, orders, seller performance, and buyer behavior.', icon: 'analytics' },
 ];
@@ -89,16 +89,16 @@ const marketplaceServices: ServiceOffering[] = [
 const designServices: ServiceOffering[] = [
   { title: 'User-Centric Approach', description: 'Ground decisions in user goals, research findings, real workflows, and the needs of your product.', icon: 'user-centered' },
   { title: 'Strategic Design Process', description: 'Connect discovery, journey mapping, information architecture, and prototypes to product priorities.', icon: 'design-strategy' },
-  { title: 'Visual Excellence', description: 'Use considered typography, color, hierarchy, and interaction detail to create a coherent interface.', icon: 'visual-design' },
+  { title: 'Collaborative Partnership', description: 'Work through shared reviews and clear handoffs with product owners, engineers, and stakeholders.', icon: 'collaboration' },
+  { title: 'Design System & Consistency', description: 'Create reusable patterns, design tokens, and usage guidance that keep product interfaces aligned.', icon: 'design-system' },
   { title: 'Responsive & Adaptive Design', description: 'Design layouts and controls that remain clear across screen sizes, input methods, and contexts.', icon: 'adaptive-design' },
+  { title: 'Visual Excellence', description: 'Use considered typography, color, hierarchy, and interaction detail to create a coherent interface.', icon: 'visual-design' },
   { title: 'Accessibility & Inclusivity', description: 'Account for keyboard use, screen readers, contrast, readable content, and diverse user needs.', icon: 'accessibility' },
   { title: 'Iterative Testing & Refinement', description: 'Test prototypes and interface changes with users, then refine flows based on observed friction.', icon: 'usability-testing' },
-  { title: 'Design System & Consistency', description: 'Create reusable patterns, design tokens, and usage guidance that keep product interfaces aligned.', icon: 'design-system' },
-  { title: 'Collaborative Partnership', description: 'Work through shared reviews and clear handoffs with product owners, engineers, and stakeholders.', icon: 'collaboration' },
   { title: 'Continuous Support & Optimization', description: 'Revisit journeys after launch and prioritize improvements from usability feedback and product evidence.', icon: 'optimization' },
 ];
 
-function ServiceOfferingIcon({ name }: { name: IconName }) {
+export function ServiceOfferingIcon({ name }: { name: IconName }) {
   const common = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.65, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const };
   return <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" {...common}>
     {name === 'custom' && <><rect x="11" y="5" width="18" height="30" rx="4" /><path d="M17 9h6M17 30h6" /><path d="m30 7 1.2 2.8L34 11l-2.8 1.2L30 15l-1.2-2.8L26 11l2.8-1.2L30 7Z" /></>}

@@ -551,9 +551,30 @@ main > .band:last-child, main > .card-grid:last-child { padding-bottom: var(--sp
 }
 .footer-contact-social a svg { width: 24px; height: 24px; display: block; transition: transform 0.28s var(--ease); }
 .footer-contact-social a:hover { transform: translateY(-3px); background: rgb(255 255 255 / 0.1); }
+.footer-contact-social a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; transform: translateY(-2px); }
 .footer-contact-social a:hover svg { transform: scale(1.06); }
-.footer-contact-social a[data-brand="facebook"]:hover { border-color: rgb(24 119 242 / 0.65); box-shadow: 0 8px 20px rgb(24 119 242 / 0.3); }
-.footer-contact-social a[data-brand="instagram"]:hover { border-color: rgb(214 36 159 / 0.65); box-shadow: 0 8px 20px rgb(214 36 159 / 0.3); }
+.footer-contact-social a[data-brand="facebook"] svg circle { fill: #e4ebef; transition: fill .24s; }
+.footer-contact-social a[data-brand="facebook"] svg path { fill: #24343e; transition: fill .24s; }
+.footer-contact-social a[data-brand="facebook"]:hover,
+.footer-contact-social a[data-brand="facebook"]:focus-visible { border-color: var(--accent); background: rgb(62 154 207 / .14); box-shadow: 0 8px 20px rgb(62 154 207 / .24); }
+.footer-contact-social a[data-brand="facebook"]:hover svg circle,
+.footer-contact-social a[data-brand="facebook"]:focus-visible svg circle { fill: var(--accent); }
+.footer-contact-social a[data-brand="facebook"]:hover svg path,
+.footer-contact-social a[data-brand="facebook"]:focus-visible svg path { fill: #fff; }
+.footer-contact-social a[data-brand="instagram"] svg > rect:first-of-type { fill: #e4ebef; transition: fill .24s; }
+.footer-contact-social a[data-brand="instagram"] svg > rect:nth-of-type(2),
+.footer-contact-social a[data-brand="instagram"] svg > circle:first-of-type { stroke: #24343e; transition: stroke .24s; }
+.footer-contact-social a[data-brand="instagram"] svg > circle:last-of-type { fill: #24343e; transition: fill .24s; }
+.footer-contact-social a[data-brand="instagram"]:hover,
+.footer-contact-social a[data-brand="instagram"]:focus-visible { border-color: var(--accent); background: rgb(62 154 207 / .14); box-shadow: 0 8px 20px rgb(62 154 207 / .24); }
+.footer-contact-social a[data-brand="instagram"]:hover svg > rect:first-of-type,
+.footer-contact-social a[data-brand="instagram"]:focus-visible svg > rect:first-of-type { fill: var(--accent); }
+.footer-contact-social a[data-brand="instagram"]:hover svg > rect:nth-of-type(2),
+.footer-contact-social a[data-brand="instagram"]:hover svg > circle:first-of-type,
+.footer-contact-social a[data-brand="instagram"]:focus-visible svg > rect:nth-of-type(2),
+.footer-contact-social a[data-brand="instagram"]:focus-visible svg > circle:first-of-type { stroke: #fff; }
+.footer-contact-social a[data-brand="instagram"]:hover svg > circle:last-of-type,
+.footer-contact-social a[data-brand="instagram"]:focus-visible svg > circle:last-of-type { fill: #fff; }
 .footer-main a { font-size: clamp(26px, 2.2vw, 38px); line-height: 1.28; letter-spacing: -0.035em; font-weight: 550; }
 .footer-services a { padding: 5px 0; }
 .footer-bottom { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 32px; margin: 0 var(--gutter); padding: 20px 0 30px; border-top: 1px solid var(--line); color: var(--grey); font-size: 14px; }
@@ -885,13 +906,6 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
 .service-process-marker { position: absolute; left: 0; display: grid; width: 31px; height: 31px; place-items: center; border: 1px solid var(--service-accent); border-radius: 50%; background: #f6f5f2; color: var(--service-accent); font-size: 9px; }
 .service-process-step h3 { max-width: 38ch; margin-top: 8px; font-size: clamp(17px, 1.65vw, 22px); line-height: 1.4; font-weight: 450; }
 .service-faq { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(38px, 9vw, 140px); padding: clamp(80px, 10vw, 144px) var(--gutter); background: #eeecea; }
-.service-faq-list details { border-top: 1px solid #d4cfd1; }
-.service-faq-list details:last-child { border-bottom: 1px solid #d4cfd1; }
-.service-faq-list summary { display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; font-size: 16px; font-weight: 530; list-style: none; }
-.service-faq-list summary::-webkit-details-marker { display: none; }
-.service-faq-list summary span { color: var(--service-accent); font-size: 21px; }
-.service-faq-list details[open] summary span { transform: rotate(45deg); }
-.service-faq-list details p { max-width: 66ch; padding: 0 36px 23px 0; color: #716d70; font-size: 14px; line-height: 1.7; }
 .service-contact { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: clamp(78px, 10vw, 142px) var(--gutter); background: #101012; }
 .service-contact-heading h2 { max-width: none; font-size: clamp(38px, 4vw, 52px); line-height: 1.06; }
 .service-contact-heading p { color: #aaa6a8; }
@@ -932,10 +946,14 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
 .service-scope-kicker { color: var(--service-accent); font-size: 9px; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
 .service-scope-panel h3 { max-width: 19ch; margin: 16px 0 11px; color: #173746; font-size: clamp(24px, 2.65vw, 34px); line-height: 1.08; letter-spacing: -.045em; }
 .service-scope-panel > p { max-width: 55ch; color: #666c70; font-size: 14px; line-height: 1.7; }
-.service-scope-panel ul, .service-delivery-content ul { display: grid; gap: 10px; margin: 21px 0 23px; padding: 0; list-style: none; }
-.service-scope-panel li, .service-delivery-content li { position: relative; padding-left: 19px; color: #414a4e; font-size: 12px; line-height: 1.55; }
-.service-scope-panel li::before, .service-delivery-content li::before { content: ''; position: absolute; top: .56em; left: 0; width: 7px; height: 7px; border: 1px solid var(--service-accent); transform: rotate(45deg); }
-.service-scope-panel li::before { border: 0; border-radius: 50%; background: #3e9acf; transform: none; }
+.service-output-list { display: grid; gap: 10px; margin: 21px 0 23px; padding: 0; list-style: none; }
+.service-output-list li { display: flex; align-items: flex-start; gap: 11px; min-width: 0; color: #414a4e; font-size: 12px; line-height: 1.55; }
+.service-output-icon { display: grid; flex: 0 0 26px; place-items: center; width: 26px; height: 26px; margin-top: -2px; border: 1px solid rgb(62 154 207 / .36); border-radius: 7px; background: linear-gradient(145deg, #fff 0%, #e8f6fc 100%); color: #287eae; box-shadow: inset 0 1px 0 #fff, 0 3px 9px rgb(27 102 140 / .11); }
+.service-output-icon svg { display: block; width: 19px; height: 19px; }
+.service-output-list li > span:last-child { padding-top: 1px; }
+.service-scope-panel .service-output-list li { gap: 10px; }
+.service-scope-panel .service-output-icon { flex-basis: 22px; width: 22px; height: 22px; margin-top: 0; border-color: #3e9acf; border-radius: 6px; background: #3e9acf; color: #fff; box-shadow: none; backdrop-filter: none; }
+.service-scope-panel .service-output-check { width: 13px; height: 13px; filter: none; }
 .service-scope-panel > a { display: inline-flex; align-items: center; gap: 25px; padding-bottom: 5px; border-bottom: 1px solid rgb(62 154 207 / .55); color: #1c2f39; font-size: 12px; font-weight: 600; }
 .service-scope-panel > a span { color: var(--service-accent); font-size: 16px; transition: transform .2s; }
 .service-scope-panel > a:hover span { transform: translate(3px, -3px); }
@@ -952,17 +970,22 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
 .service-delivery-content h3 { margin: 16px 0 11px; font-size: clamp(25px, 3vw, 38px); line-height: 1.05; letter-spacing: -.045em; }
 .service-delivery-content > p { max-width: 52ch; color: #68676a; font-size: 14px; line-height: 1.7; }
 .service-delivery-output-label { display: block; margin-top: 24px; color: #202225; font-size: 10px; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
-.service-delivery-content ul { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0; }
+.service-output-list--delivery { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 0; }
 .service-delivery-content .service-eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 7px 10px; border: 1px solid #d4eaf4; border-radius: 0; background: #f2f9fc; }
 .service-delivery-content h3 { color: #15394a; }
 .service-delivery-output-label { color: #287eae; }
-.service-delivery-content li { min-height: 52px; padding: 13px 12px 13px 32px; border: 1px solid #e0edf2; border-radius: 0; background: rgb(255 255 255 / .86); }
-.service-delivery-content li::before { top: 19px; left: 13px; width: 7px; height: 7px; border: 0; border-radius: 50%; background: #3e9acf; transform: none; box-shadow: none; }
+.service-output-list--delivery li { min-height: 52px; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid #e0edf2; border-radius: 0; background: linear-gradient(115deg, #fff, #fbfdfe); box-shadow: 0 2px 8px rgb(17 55 73 / .035); }
+.service-output-list--delivery .service-output-icon { flex-basis: 24px; width: 24px; height: 24px; margin: 0; }
 .service-faq-item { border-top: 1px solid #d4cfd1; }
 .service-faq-item:last-child { border-bottom: 1px solid #d4cfd1; }
 .service-faq-question { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; font-size: 16px; font-weight: 530; cursor: pointer; }
-.service-faq-question i { display: grid; flex: 0 0 28px; width: 28px; height: 28px; place-items: center; border: 1px solid rgb(62 154 207 / .35); border-radius: 50%; color: var(--service-accent); font-size: 18px; font-style: normal; font-weight: 350; transition: background .2s, color .2s, transform .2s; }
-.service-faq-item.is-open .service-faq-question i { transform: rotate(45deg); background: var(--service-accent); color: #fff; }
+.service-faq-question i { display: grid; flex: 0 0 36px; width: 36px; height: 36px; place-items: center; border: 1px solid rgb(62 154 207 / .3); border-radius: 50%; background: linear-gradient(145deg, #fff, #f3f9fc); color: #287eae; box-shadow: 0 3px 12px rgb(19 67 91 / .07), inset 0 1px 0 #fff; font-style: normal; transition: background .25s, color .25s, border-color .25s, box-shadow .25s; }
+.service-faq-question i svg { width: 15px; height: 15px; overflow: visible; }
+.service-faq-question i path { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; transition: transform .24s ease, opacity .2s ease; transform-origin: center; }
+.service-faq-toggle-vertical { opacity: 1; }
+.service-faq-item.is-open .service-faq-question i { border-color: var(--service-accent); background: linear-gradient(145deg, #3e9acf, #287eae); color: #fff; box-shadow: 0 5px 16px rgb(62 154 207 / .24); }
+.service-faq-item.is-open .service-faq-toggle-vertical { opacity: 0; transform: scaleY(.2); }
+.service-faq-question:hover i { border-color: var(--service-accent); box-shadow: 0 5px 16px rgb(62 154 207 / .17); }
 .service-faq-answer { overflow: hidden; }
 .service-faq-answer p { max-width: 66ch; padding: 0 45px 23px 0; color: #716d70; font-size: 14px; line-height: 1.7; }
 .service-page .divider { color: #4a4548; }
@@ -970,6 +993,9 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
 .service-page :focus-visible { outline-color: var(--service-accent); }
 .service-list-vip { --service-accent: var(--accent); }
 .service-list-vip .service-head { display: grid; gap: 12px; }
+.service-title-link { color: inherit; text-decoration: none; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .16em; transition: color .2s, text-decoration-color .2s; }
+.service-title-link:hover { color: #287eae; text-decoration-color: currentColor; }
+.service-title-link:focus-visible, .service-list-visual:focus-visible { outline: 2px solid #3e9acf; outline-offset: 5px; }
 .service-list-vip article { transition: background .3s; }
 .service-list-vip article:hover .cover img { scale: 1.035; }
 .service-list-vip .service-body p { max-width: 54ch; }
@@ -1072,7 +1098,7 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
   .service-scope-tabs { display: grid; grid-template-columns: 1fr; }
   .service-scope-tabs button { justify-content: flex-start; }
   .service-scope-panel-wrap { min-height: 0; }
-  .service-delivery-content ul { grid-template-columns: 1fr; }
+  .service-output-list--delivery { grid-template-columns: 1fr; }
 }
 
 /* Sitewide heading rhythm: keep display headings confident without forcing narrow wraps. */

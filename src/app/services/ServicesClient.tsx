@@ -4,6 +4,7 @@ import { useText } from '@/lib/site';
 import { Divider, ArrowLink } from '@/components/ui';
 import { motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
+import Link from 'next/link';
 import siteData from '@/lib/site.json';
 import ServicesHeroVisual from './ServicesHeroVisual';
 
@@ -35,9 +36,9 @@ export default function ServicesClient() {
           <motion.article key={s.id} initial={reduceMotion ? false : { opacity: 0, y: 28 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.55, delay: (i % 3) * 0.06 }}>
             <Divider at="38%" />
             <div className="service-head">
-              <h2>{s.title}</h2>
+              <h2><Link href={`/services/${s.slug}`} className="service-title-link">{s.title}</Link></h2>
             </div>
-            {(s.listing_image || s.image) && <span className="cover notch service-list-visual"><Image src={s.listing_image || s.image} alt={`${s.title} service showcase`} width={1600} height={900} sizes="(max-width: 820px) 100vw, 34vw" loading={i ? 'lazy' : 'eager'} /></span>}
+            {(s.listing_image || s.image) && <Link className="cover notch service-list-visual" href={`/services/${s.slug}`} aria-label={`View ${s.title} service details`}><Image src={s.listing_image || s.image} alt="" width={1600} height={900} sizes="(max-width: 820px) 100vw, 34vw" loading={i ? 'lazy' : 'eager'} /></Link>}
             <div className="service-body">
               <p>{s.intro || s.summary}</p>
               <ul className="ticks">{s.outcomes.slice(0, 3).map((o) => <li key={o}>{o}</li>)}</ul>
