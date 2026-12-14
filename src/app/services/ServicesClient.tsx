@@ -5,6 +5,7 @@ import { Divider, ArrowLink } from '@/components/ui';
 import { motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
 import siteData from '@/lib/site.json';
+import ServicesHeroVisual from './ServicesHeroVisual';
 
 export default function ServicesClient() {
   const t = useText();
@@ -25,11 +26,7 @@ export default function ServicesClient() {
           </motion.h1>
           <motion.p className="lead" initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.5, duration: 0.55 }}>{text}</motion.p>
         </div>
-        <motion.div className="service-index-orbit" aria-hidden="true" initial={reduceMotion ? false : { opacity: 0, scale: 0.82, rotate: -18 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: reduceMotion ? 0 : 0.18, ease: [0.2, 0.7, 0.1, 1] }}>
-          <motion.span animate={reduceMotion ? undefined : { rotate: 360 }} transition={{ duration: 38, repeat: Infinity, ease: 'linear' }} />
-          <motion.span animate={reduceMotion ? undefined : { rotate: -360 }} transition={{ duration: 54, repeat: Infinity, ease: 'linear' }} />
-          <b>ACS</b><i /><em />
-        </motion.div>
+        <ServicesHeroVisual />
         <div className="service-index-meta"><a href="#service-list">Explore services <span aria-hidden="true">&#8595;</span></a></div>
         <Divider at="72%" />
       </section>
