@@ -296,7 +296,6 @@
       "short_title": "Mobile Apps",
       "slug": "mobile-app-development",
       "summary": "Mobile products designed for real workflows, reliable integrations, and long-term maintainability.",
-      "intro": "Mobile apps designed for everyday workflows, securely connected to your systems and engineered for a dependable launch across iOS and Android.",
       "why": "Good mobile delivery connects a clear user experience to stable services, device testing, and a supportable release process.",
       "benefits": [
         "Product scoping and native versus cross-platform guidance",
