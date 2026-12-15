@@ -81,7 +81,7 @@ export default function ServiceDetailClient({ service, others }: { service: Serv
     </section>
 
     {s.gallery?.length > 0 && <section className="service-gallery-section" data-theme="light" aria-label={`${s.title} service examples`}>
-      <div className="service-gallery-header"><h2>{s.title}, shaped for real use.</h2></div>
+      <div className="service-gallery-header"><h2>{s.slug === 'web-development' ? <><span>{s.title},</span><span>shaped for real use.</span></> : `${s.title}, shaped for real use.`}</h2></div>
       <div className="service-gallery">
         {s.gallery.slice(0, 2).map((visual, index) => <motion.figure className="service-gallery-card" key={visual.src} initial={reduceMotion ? false : { opacity: 0, y: 26 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ delay: index * 0.12, duration: 0.6 }}>
           <div className="service-gallery-image"><Image src={visual.src} alt={`${s.title}: ${visual.title}`} width={1600} height={900} sizes="(max-width: 700px) 100vw, 50vw" loading="lazy" /></div>

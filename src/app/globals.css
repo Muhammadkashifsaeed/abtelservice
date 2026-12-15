@@ -1335,6 +1335,8 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
 .service-page .service-scope-panel h3,
 .service-page .service-delivery-content h3 { margin-top: 0; }
 .service-page .service-tech-stack > div { margin-top: 0; }
+.service-page[data-service="web-development"] .service-gallery-header h2 { max-width: 18ch; margin-inline: auto; text-wrap: balance; }
+.service-page[data-service="web-development"] .service-gallery-header h2 > span { display: block; }
 
 /* Use the same clear checkmark for scope and delivery points, without a blue tile. */
 .service-page .service-output-icon,
