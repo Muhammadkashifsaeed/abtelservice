@@ -136,7 +136,7 @@ const drawings = {
   mobileCode(g, c, t) {
     windowBar(g, c, 'BookingScreen.tsx');
     const lines = [
-      [['import ', c.accent], ['React', '#b6d8f1'], [', { useState } ', c.text], ['from ', c.accent], ["'react'", '#d7c59a'], [';', c.text]],
+      [['import ', c.accent], ['{ useState } ', c.text], ['from ', c.accent], ["'react'", '#d7c59a'], [';', c.text]],
       [['import ', c.accent], ['{ Screen, Button } ', c.text], ['from ', c.accent], ["'./ui'", '#d7c59a'], [';', c.text]],
       [],
       [['export ', c.accent], ['function ', c.accent], ['BookingScreen() {', c.text]],
@@ -147,7 +147,7 @@ const drawings = {
       [['      <Header ', c.text], ['title=', c.accent], ['"Book a visit"', '#d7c59a'], [' />', c.text]],
       [['      <ScheduleList ', c.text], ['value=', c.accent], ['{date}', c.text], [' />', c.text]],
       [['      <Button ', c.text], ['onPress=', c.accent], ['{confirmBooking}', c.text], ['>', c.text]],
-      [['        Confirm booking', c.text]],
+      [['        Book visit', c.text]],
       [['      </Button>', c.text]],
       [['    </Screen>', c.text]],
       [['  );', c.text]],
@@ -158,11 +158,11 @@ const drawings = {
     let cursorX = 66;
     let cursorY = 76;
     lines.forEach((line, i) => {
-      const y = 78 + i * 22;
+      const y = 76 + i * 21;
       if (i === 9 && t > 2.2) box(g, 48, y - 10, 570, 20, c.accent, 3, 0.1);
-      write(g, String(i + 1).padStart(2, '0'), 31, y, 12, c.muted, 500, 'center');
+      write(g, String(i + 1).padStart(2, '0'), 31, y, 13, c.muted, 500, 'center');
       let x = 62;
-      g.font = "500 14px Consolas, 'Courier New', monospace";
+      g.font = "500 18px Consolas, 'Courier New', monospace";
       g.textAlign = 'left';
       g.textBaseline = 'middle';
       for (const [text, color] of line) {
@@ -307,7 +307,7 @@ export function createScreen(name, theme, accent, offset = 0) {
   const colors = { ...palettes[theme], accent };
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.anisotropy = 8;
+    texture.anisotropy = name === 'mobileCode' ? 16 : 8;
   let last = -1;
   const update = (time) => {
     const now = Math.floor(time * 20);

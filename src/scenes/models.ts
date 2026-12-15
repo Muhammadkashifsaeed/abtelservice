@@ -105,7 +105,7 @@ export function createModels(accent) {
 
     // App UI on a phone, with its code running on a laptop beside it.
     phone: () => {
-      const code = display('mobileCode', 3.6, { theme: 'dark', offset: 2 });
+      const code = display('mobileCode', 3.9, { theme: 'dark', offset: 2 });
       const front = display('app', 2.3, { offset: 4 });
       const keys = [];
       for (let r = 0; r < 3; r++) {
