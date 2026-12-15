@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   
   const pageUrl = getCanonicalUrl(`/services/${slug}`);
   const ogTitle = s.meta_title || `${s.title} | ACS`;
-  const description = s.meta_description || s.summary;
+  const description = s.meta_description || s.summary || '';
   const image = '/uploads/acs-app-icon-512.png';
 
   return {
@@ -60,7 +60,7 @@ export default async function ServiceDetail({ params }: { params: Promise<{ slug
 
   return (
     <>
-      <JsonLd data={getServiceSchema({ title: s.title, description: s.summary, url: pageUrl, image: s.image })} />
+      <JsonLd data={getServiceSchema({ title: s.title, description: s.meta_description || s.summary || '', url: pageUrl, image: s.image })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Services', url: getCanonicalUrl('/services') }, { name: s.title, url: pageUrl }])} />
       <ServiceDetailClient service={s} others={others} />
     </>
