@@ -211,7 +211,6 @@
       "short_title": "Web Development",
       "slug": "web-development",
       "summary": "Web platforms engineered around your customers, business workflows, and measurable product goals.",
-      "intro": "Websites and applications designed around your customers and team, with accessible interfaces, dependable architecture, and integrations that support the way your business works.",
       "why": "A maintainable web platform brings customer experience, business processes, and technical operations into one coherent product.",
       "benefits": [
         "Product discovery and requirements mapping before implementation",
@@ -374,7 +373,6 @@
       "title": "Digital Marketing",
       "short_title": "Digital Marketing",
       "summary": "A measurable digital marketing program connected to your audience, offer, and commercial objectives.",
-      "intro": "A focused search, paid media, and content program tied to the audiences you need, the actions you value, and clear measurement.",
       "why": "Marketing becomes more useful when channel activity, conversion paths, and reporting use consistent definitions.",
       "benefits": [
         "Technical SEO reviews and prioritized content opportunities",
@@ -452,7 +450,6 @@
       "short_title": "E-commerce",
       "slug": "e-commerce-solutions",
       "summary": "E-commerce experiences built for catalog management, secure checkout, and connected operations.",
-      "intro": "Commerce experiences that connect product discovery, checkout, payments, and fulfillment to the way your team runs orders.",
       "why": "Storefront quality depends on the full purchase journey, from product discovery through payment, fulfillment, and customer communication.",
       "benefits": [
         "Shopify storefront strategy, UX, and custom theme development",
@@ -534,7 +531,6 @@
       "short_title": "UI/UX Design",
       "slug": "ui-ux-design",
       "summary": "Product design that makes complex tasks easier to understand, complete, and maintain.",
-      "intro": "Research-led product design that turns real user needs into clear flows, accessible interfaces, and reusable patterns your team can build.",
       "why": "A clear design process helps stakeholders validate priorities early and gives engineering a precise, reusable implementation reference.",
       "benefits": [
         "Stakeholder and user needs translated into journey maps",
@@ -614,7 +610,6 @@
       "title": "API Integrations",
       "short_title": "API Integrations",
       "summary": "Reliable integrations that help business systems exchange data predictably and securely.",
-      "intro": "Connect business systems through secure, documented APIs—with clear data ownership, dependable error handling, and monitoring your team can support.",
       "why": "Integration quality is measured by data accuracy, recoverability, and visibility when connected systems behave unexpectedly.",
       "benefits": [
         "REST, GraphQL, webhook, or file-based integration assessment",

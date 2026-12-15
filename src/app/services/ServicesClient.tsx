@@ -40,7 +40,7 @@ export default function ServicesClient() {
             </div>
             {(s.listing_image || s.image) && <Link className="cover notch service-list-visual" href={`/services/${s.slug}`} aria-label={`View ${s.title} service details`}><Image src={s.listing_image || s.image} alt="" width={1600} height={900} sizes="(max-width: 820px) 100vw, 34vw" loading={i ? 'lazy' : 'eager'} /></Link>}
             <div className="service-body">
-              {(s.intro || s.summary) && <p>{s.intro || s.summary}</p>}
+              {s.intro && <p>{s.intro}</p>}
               <ul className="ticks">{s.outcomes.slice(0, 3).map((o) => <li key={o}>{o}</li>)}</ul>
               <ArrowLink to={`/services/${s.slug}`} href="" label="" direction="right">{t('services.details')}</ArrowLink>
             </div>
