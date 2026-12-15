@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { useRef } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
+import { Check, ClipboardCheck, Target } from 'lucide-react';
 import { ArrowLink, Divider } from '@/components/ui';
 import LeadForm from '@/components/LeadForm';
 import { DeliveryStepper, FaqAccordion, ScopeSwitcher } from './ServiceInteractiveSections';
@@ -92,8 +93,8 @@ export default function ServiceDetailClient({ service, others }: { service: Serv
     <section className="service-deliverables dark" data-theme="dark">
       <div className="service-section-intro"><h2>Clear scope.<br/>Useful handoff.</h2><p>Work is scoped to your goals and reviewed with your team at each meaningful milestone.</p></div>
       <div className="service-deliverable-columns">
-        <div><Divider at="48%"/><h3>Business outcomes</h3><ul>{s.outcomes.map(item => <li key={item}>{item}</li>)}</ul></div>
-        <div><Divider at="48%"/><h3>Technical deliverables</h3><ul>{s.deliverables.map(item => <li key={item}>{item}</li>)}</ul></div>
+        <div><Divider at="48%"/><h3 className="service-deliverable-heading"><Target className="service-deliverable-heading-icon" aria-hidden="true"/><span>Business outcomes</span></h3><ul>{s.outcomes.map(item => <li key={item}><span className="service-deliverable-check" aria-hidden="true"><Check size={16} strokeWidth={2.2}/></span><span>{item}</span></li>)}</ul></div>
+        <div><Divider at="48%"/><h3 className="service-deliverable-heading"><ClipboardCheck className="service-deliverable-heading-icon" aria-hidden="true"/><span>Technical deliverables</span></h3><ul>{s.deliverables.map(item => <li key={item}><span className="service-deliverable-check" aria-hidden="true"><Check size={16} strokeWidth={2.2}/></span><span>{item}</span></li>)}</ul></div>
       </div>
       <div className="service-tech-stack"><div>{s.technologies.map(tech => <span key={tech}>{tech}</span>)}</div></div>
     </section>
