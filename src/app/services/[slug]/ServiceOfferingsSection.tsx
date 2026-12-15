@@ -84,6 +84,62 @@ const designServices: ServiceOffering[] = [
   { title: 'Continuous Support & Optimization', description: 'Revisit journeys after launch and prioritize improvements from usability feedback and product evidence.', icon: 'optimization' },
 ];
 
+const offeringTags: Record<string, string[]> = {
+  'App Prototyping & Concept Development': ['User flows', 'Clickable prototype'],
+  'Mobile App UI/UX Design': ['UI/UX', 'Accessible UI', 'Interaction states'],
+  'Custom Mobile App Development': ['React Native', 'Flutter', 'API integration'],
+  'Native & Cross-Platform App Development': ['Swift', 'Kotlin', 'Flutter'],
+  'iOS & Android App Development': ['iOS', 'Android', 'App Store', 'Play Store'],
+  'Hybrid App Development': ['Hybrid app', 'Native plugins'],
+  'Progressive Web App (PWA) Development': ['PWA', 'Offline support', 'Responsive'],
+  'Wearable App Development': ['Watch alerts', 'Quick actions', 'Connected flows'],
+  'App Store Optimization & Support': ['App Store', 'Release testing', 'Maintenance'],
+  'UI/UX & Responsive Web Design': ['Responsive UI', 'Wireframes', 'Accessible design'],
+  'Custom Website Development': ['Next.js', 'React', 'Tailwind CSS'],
+  'Web Application Development': ['React', 'TypeScript', 'Node.js'],
+  'SPA & Progressive Web App Development': ['Client routing', 'PWA', 'Offline support'],
+  'Front-End, Back-End & Full-Stack Development': ['React', 'Node.js', 'TypeScript'],
+  'API Development & Integration': ['REST APIs', 'Node.js', 'TypeScript'],
+  'CMS Development': ['Content models', 'Editor roles', 'Publishing'],
+  'E-commerce Solutions': ['Storefront', 'Checkout', 'Order integrations'],
+  'Hosting, Performance & Search Optimization': ['Core Web Vitals', 'Technical SEO', 'Monitoring'],
+  'API Consulting & Strategy': ['Architecture', 'Ownership', 'Delivery roadmap'],
+  'Microservices Architecture Implementation': ['Service boundaries', 'API contracts', 'Event-based'],
+  'Custom & RESTful API Development': ['REST APIs', 'TypeScript', 'Node.js'],
+  'SOAP API Development': ['SOAP', 'XML', 'WSDL'],
+  'API Security & Authentication': ['OAuth', 'Token handling', 'Key rotation'],
+  'API Gateway Implementation': ['Routing', 'Authentication', 'Quotas'],
+  'Third-Party, Real-Time & Payment Integrations': ['Webhooks', 'WebSockets', 'Payments', 'Maps'],
+  'API Documentation & Testing': ['OpenAPI', 'Contract checks', 'Regression tests'],
+  'API Monitoring & Lifecycle Management': ['Monitoring', 'Versioning', 'Alerting'],
+  'E-commerce Platform Integration': ['Shopify', 'WooCommerce', 'Integrations'],
+  'Product & Inventory Management': ['Product catalog', 'Inventory', 'Multi-channel'],
+  'Custom E-commerce Website Development': ['Shopify', 'Liquid', 'React'],
+  'E-commerce Mobile App Development': ['React Native', 'Flutter', 'iOS', 'Android'],
+  'Cart, Checkout & Payment Integration': ['Stripe', 'Checkout', 'Payment tokens'],
+  'Order Management Systems': ['Fulfillment', 'Returns', 'Notifications'],
+  'CRM Integration': ['CRM', 'Customer profiles', 'Consent'],
+  'Analytics, SEO & Marketing Automation': ['Analytics', 'Technical SEO', 'Lifecycle campaigns'],
+  'Marketplace Platform & Custom Development': ['Buyer journeys', 'Seller workflows', 'Platform rules'],
+  'Marketplace Website & Multi-Vendor Solutions': ['Discovery', 'Seller storefronts', 'Checkout'],
+  'Vendor & Catalog Management': ['Onboarding', 'Catalog', 'Permissions'],
+  'Search & Filtering Capabilities': ['Search', 'Filters', 'Availability'],
+  'Review & Rating Systems': ['Reviews', 'Moderation', 'Verified purchases'],
+  'Payment Gateway Integration': ['Payments', 'Payouts', 'Refunds'],
+  'Escrow Services Integration': ['Escrow', 'Fund release', 'Transactions'],
+  'Order & Transaction Management': ['Orders', 'Fulfillment', 'Disputes'],
+  'Analytics & Reporting Tools': ['Seller metrics', 'Buyer behavior', 'Reporting'],
+  'User-Centric Approach': ['Research', 'User goals', 'Workflows'],
+  'Strategic Design Process': ['Journey maps', 'Information architecture', 'Prototypes'],
+  'Collaborative Partnership': ['Stakeholder reviews', 'Shared reviews', 'Engineering handoff'],
+  'Design System & Consistency': ['Figma', 'Components', 'Design tokens'],
+  'Responsive & Adaptive Design': ['Responsive UI', 'Adaptive layouts', 'Touch interactions'],
+  'Visual Excellence': ['Typography', 'Color systems', 'Visual hierarchy'],
+  'Accessibility & Inclusivity': ['WCAG', 'Keyboard', 'Screen readers'],
+  'Iterative Testing & Refinement': ['Prototypes', 'Usability testing', 'Iteration'],
+  'Continuous Support & Optimization': ['Feedback', 'Journey review', 'Optimization'],
+};
+
 const offeringIcons: Record<IconName, LucideIcon> = {
   prototype: PencilRuler,
   design: PanelsTopLeft,
@@ -164,6 +220,9 @@ function ServiceOfferingGrid({ id, heading, description, services }: { id: strin
         <span className="service-offering-icon"><ServiceOfferingIcon name={service.icon} /></span>
         <h3>{service.title}</h3>
         <p>{service.description}</p>
+        <ul className="service-offering-tags" aria-label={`${service.title} technologies and features`}>
+          {(offeringTags[service.title] ?? []).map((tag) => <li key={tag}>{tag}</li>)}
+        </ul>
       </motion.article>)}
     </div>
   </section>;
