@@ -299,9 +299,11 @@ export const screenAspect = (name) => (name === 'app' ? 300 / 620 : 640 / 440);
 export function createScreen(name, theme, accent, offset = 0) {
   const canvas = document.createElement('canvas');
   const [w, h] = name === 'app' ? [300, 620] : [640, 440];
-  canvas.width = w;
-  canvas.height = h;
+  const resolutionScale = name === 'mobileCode' ? 2 : 1;
+  canvas.width = w * resolutionScale;
+  canvas.height = h * resolutionScale;
   const g = canvas.getContext('2d', { willReadFrequently: true }); // kept in memory, which uploads much faster
+  if (resolutionScale > 1) g.scale(resolutionScale, resolutionScale);
   const colors = { ...palettes[theme], accent };
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
