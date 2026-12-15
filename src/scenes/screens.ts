@@ -133,6 +133,56 @@ const drawings = {
     box(g, x + 40, 466, 90, 10, c.muted, 5);
   },
 
+  mobileCode(g, c, t) {
+    windowBar(g, c, 'BookingScreen.tsx');
+    const lines = [
+      [['import ', c.accent], ['React', '#b6d8f1'], [', { useState } ', c.text], ['from ', c.accent], ["'react'", '#d7c59a'], [';', c.text]],
+      [['import ', c.accent], ['{ Screen, Button } ', c.text], ['from ', c.accent], ["'./ui'", '#d7c59a'], [';', c.text]],
+      [],
+      [['export ', c.accent], ['function ', c.accent], ['BookingScreen() {', c.text]],
+      [['  const ', c.accent], ['[date, setDate]', c.text], [' = ', c.accent], ['useState', '#b6d8f1'], ['(today);', c.text]],
+      [],
+      [['  return ', c.accent], ['(', c.text]],
+      [['    <Screen ', c.text], ['safeArea', c.muted], ['>', c.text]],
+      [['      <Header ', c.text], ['title=', c.accent], ['"Book a visit"', '#d7c59a'], [' />', c.text]],
+      [['      <ScheduleList ', c.text], ['value=', c.accent], ['{date}', c.text], [' />', c.text]],
+      [['      <Button ', c.text], ['onPress=', c.accent], ['{confirmBooking}', c.text], ['>', c.text]],
+      [['        Confirm booking', c.text]],
+      [['      </Button>', c.text]],
+      [['    </Screen>', c.text]],
+      [['  );', c.text]],
+      [['}', c.text]],
+    ];
+    const total = lines.flat().reduce((sum, [text]) => sum + text.length, 0);
+    let remaining = Math.floor(part(t, 0.25, 5.4) * total);
+    let cursorX = 66;
+    let cursorY = 76;
+    lines.forEach((line, i) => {
+      const y = 78 + i * 22;
+      if (i === 9 && t > 2.2) box(g, 48, y - 10, 570, 20, c.accent, 3, 0.1);
+      write(g, String(i + 1).padStart(2, '0'), 31, y, 12, c.muted, 500, 'center');
+      let x = 62;
+      g.font = "500 14px Consolas, 'Courier New', monospace";
+      g.textAlign = 'left';
+      g.textBaseline = 'middle';
+      for (const [text, color] of line) {
+        const shown = text.slice(0, remaining);
+        remaining -= shown.length;
+        if (!shown) continue;
+        g.fillStyle = color;
+        g.fillText(shown, x, y);
+        x += g.measureText(shown).width;
+        cursorX = x;
+        cursorY = y;
+      }
+    });
+    if (t % 1 < 0.58) box(g, cursorX + 2, cursorY - 8, 2, 16, c.accent, 1);
+    box(g, 0, 430, 640, 1, c.line, 0);
+    box(g, 18, 446, 7, 7, c.accent, 4);
+    write(g, 'TypeScript   ·   Mobile preview', 36, 450, 11, c.muted, 500);
+    write(g, 'iOS / Android', 618, 450, 11, c.muted, 500, 'right');
+  },
+
   ai(g, c, t) {
     windowBar(g, c, 'AI assistant');
     const bubble = (start, mine, y, h, lines) => {

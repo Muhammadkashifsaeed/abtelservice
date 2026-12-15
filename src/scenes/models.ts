@@ -103,21 +103,35 @@ export function createModels(accent) {
       };
     },
 
-    // A booking made on two phones.
+    // App UI on a phone, with its code running on a laptop beside it.
     phone: () => {
-      const back = display('app', 2.3);
-      const front = display('app', 2.3, { theme: 'dark', offset: 4 });
+      const code = display('mobileCode', 3.6, { theme: 'dark', offset: 2 });
+      const front = display('app', 2.3, { offset: 4 });
+      const keys = [];
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 9; c++) {
+          keys.push(box(0.28, 0.045, 0.19, -3.15 + c * 0.34, 0.48, -0.34 + r * 0.29, mid));
+        }
+      }
       return {
         group: group(
-          box(8.6, 0.3, 6.6, 0, 0, 0, soft), box(3.6, 0.5, 2, -1.6, 0.3, -0.9), box(3.4, 0.25, 1.8, 1.7, 0.3, 1.1),
-          at(back.group, -1.6, 0.8, -0.9, 0.12), at(front.group, 1.7, 0.55, 1.1, 0.12),
+          box(8.6, 0.3, 6.6, 0, 0, 0, soft),
+          round(4.25, 0.16, 2.15, 0.08, -1.65, 0.3, 0.35, dark),
+          round(1.05, 0.025, 0.62, 0.04, -1.65, 0.46, 0.92, mid),
+          round(3.55, 0.14, 0.14, 0.05, -1.65, 0.42, -0.86, mid),
+          at(code.group, -1.65, 0.56, -1.66, 0.12),
+          round(2.8, 0.2, 1.9, 0.08, 1.7, 0.3, 1.1, soft),
+          at(front.group, 1.7, 0.5, 1.1, 0.12),
+          ...keys,
         ),
         anchors: [[-2.7, 5.8, -0.9], [2.9, 5.4, 1.1]],
         update(t) {
-          back.update(t);
+          code.update(t);
           front.update(t);
-          back.group.position.y = 0.95 + Math.sin(t * 0.9) * 0.12;
+          code.group.position.y = 0.56 + Math.sin(t * 0.9) * 0.08;
           front.group.position.y = 0.7 + Math.sin(t * 0.9 + 2) * 0.12;
+          const pressed = Math.floor(t * 7) % keys.length;
+          keys.forEach((key, i) => { key.position.y = 0.5025 - (i === pressed ? 0.02 : 0); });
         },
       };
     },

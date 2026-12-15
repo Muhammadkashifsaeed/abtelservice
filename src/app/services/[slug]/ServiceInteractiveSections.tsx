@@ -4,37 +4,14 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import type { ServicePillar, ServiceStage } from './service-experience';
-import { ServiceOfferingIcon, type IconName } from './ServiceOfferingsSection';
 
 const smooth = [0.22, 1, 0.36, 1] as const;
-
-function iconForOutput(output: string): IconName {
-  const text = output.toLowerCase();
-  if (/auth|secur|credential|permission|privacy|secret|access control/.test(text)) return 'security';
-  if (/endpoint|webhook|api contract|payload|data.flow|field mapping|idempot|reconcil|system|integration|sync|record|ownership/.test(text)) return 'api-build';
-  if (/error|retry|recover|monitor|log|alert|rate.limit|runbook|failure|timeout|dead.letter|diagnostic/.test(text)) return 'monitoring';
-  if (/test|qa|quality|defect|validat|cross.browser|device check|usability/.test(text)) return 'usability-testing';
-  if (/core web|vital|speed|latency|bundle|loading performance/.test(text)) return 'performance';
-  if (/analytics|event|track|report|measure|conversion|baseline|experiment|performance review/.test(text)) return 'analytics';
-  if (/campaign|audience|keyword|seo|search|channel|content|landing page|budget/.test(text)) return 'seo';
-  if (/checkout|cart|payment|shipping|purchase|fulfillment|refund/.test(text)) return /payment/.test(text) ? 'payment' : 'cart';
-  if (/order|transaction/.test(text)) return 'orders';
-  if (/catalog|product|inventory|collection/.test(text)) return /inventory/.test(text) ? 'inventory' : 'catalog';
-  if (/mobile|ios|android|device|platform|os support|store listing|app release/.test(text)) return 'platform';
-  if (/prototype|wireframe|interface|screen|visual|design|typograph|accessibility|responsive|component library/.test(text)) return /system|component library|tokens/.test(text) ? 'design-system' : 'design';
-  if (/deploy|launch|environment|production|handoff|hosting|rollback|release|submission/.test(text)) return 'hosting';
-  if (/architecture|assumption|risk|requirement|scope|discovery|stakeholder|journey|user flow|priority|strategy|roadmap|brief/.test(text)) return 'strategy';
-  if (/code|implementation|connector|application|service layer|middleware/.test(text)) return 'api';
-  return 'documentation';
-}
 
 function OutputList({ outputs, variant }: { outputs: string[]; variant: 'scope' | 'delivery' }) {
   return <ul className={`service-output-list service-output-list--${variant}`}>
     {outputs.map((output) => <li key={output}>
       <span className="service-output-icon" aria-hidden="true">
-        {variant === 'scope'
-          ? <svg className="service-output-check" viewBox="0 0 16 16" fill="none"><path d="m3.25 8.2 3 3 6.5-6.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          : <ServiceOfferingIcon name={iconForOutput(output)} />}
+        <svg className="service-output-check" viewBox="0 0 16 16" fill="none"><path d="m3.25 8.2 3 3 6.5-6.4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </span>
       <span>{output}</span>
     </li>)}
@@ -55,7 +32,7 @@ function moveTabFocus(event: KeyboardEvent<HTMLButtonElement>, index: number, co
   event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[target]?.focus();
 }
 
-export function ScopeSwitcher({ serviceTitle, pillars, showPanelKicker = true }: { serviceTitle: string; pillars: ServicePillar[]; showPanelKicker?: boolean }) {
+export function ScopeSwitcher({ serviceTitle, pillars }: { serviceTitle: string; pillars: ServicePillar[] }) {
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
   const selected = pillars[active];
@@ -70,7 +47,6 @@ export function ScopeSwitcher({ serviceTitle, pillars, showPanelKicker = true }:
     <div className="service-scope-panel-wrap">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={selected.label} className="service-scope-panel" id="scope-panel" role="tabpanel" aria-labelledby={`scope-tab-${active}`} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0 : 0.34, ease: smooth }}>
-          {showPanelKicker && <span className="service-scope-kicker">{serviceTitle} / {selected.label}</span>}
           <h3>{selected.title}</h3>
           <p>{selected.description}</p>
           <OutputList outputs={selected.outputs} variant="scope" />
@@ -96,10 +72,8 @@ export function DeliveryStepper({ serviceTitle, stages }: { serviceTitle: string
     <div className="service-delivery-content-wrap">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div key={selected.title} className="service-delivery-content" id="delivery-panel" role="tabpanel" aria-labelledby={`delivery-tab-${active}`} initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? undefined : { opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0 : 0.34, ease: smooth }}>
-          <span className="service-eyebrow">Stage {String(active + 1).padStart(2, '0')} / {String(stages.length).padStart(2, '0')}</span>
           <h3>{selected.title}</h3>
           <p>{selected.description}</p>
-          <span className="service-delivery-output-label">What this stage produces</span>
           <OutputList outputs={selected.outputs} variant="delivery" />
         </motion.div>
       </AnimatePresence>

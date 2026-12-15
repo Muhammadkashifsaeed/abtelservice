@@ -176,11 +176,10 @@ export function ServiceOfferingIcon({ name }: { name: IconName }) {
   </svg>;
 }
 
-function ServiceOfferingGrid({ id, label, heading, description, services }: { id: string; label?: string; heading: string; description: string; services: ServiceOffering[] }) {
+function ServiceOfferingGrid({ id, heading, description, services }: { id: string; heading: string; description: string; services: ServiceOffering[] }) {
   const reduceMotion = useReducedMotion();
   return <section className="service-offerings" data-theme="light" aria-labelledby={id}>
     <header className="service-offerings-heading">
-      {label && <span className="service-eyebrow">{label}</span>}
       <h2 id={id}>{heading.split('|').map((line, index) => <span key={`${id}-${index}`}>{line}</span>)}</h2>
       <p>{description}</p>
     </header>
