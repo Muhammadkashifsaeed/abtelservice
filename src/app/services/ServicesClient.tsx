@@ -2,6 +2,7 @@
 
 import { useText } from '@/lib/site';
 import { Divider, ArrowLink } from '@/components/ui';
+import DigiStartupForm from '@/components/DigiStartupForm';
 import { motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -47,6 +48,13 @@ export default function ServicesClient() {
           </motion.article>
         ))}
       </div>
+      <section className="band band-split" data-theme="light">
+        <div className="band-head">
+          <h2>{t('services.label.form')}</h2>
+          <p>{t('services.label.form_text')}</p>
+        </div>
+        <DigiStartupForm formId="wvYspF8AZAmrG8RIU9sB" formName="Services | ACS" height={489} />
+      </section>
     </>
   );
 }
