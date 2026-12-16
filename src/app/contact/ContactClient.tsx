@@ -2,7 +2,7 @@
 
 import { useText } from '@/lib/site';
 import { PageHero } from '@/components/ui';
-import LeadForm from '@/components/LeadForm';
+import DigiStartupForm from '@/components/DigiStartupForm';
 import { whatsappLink } from '@/lib/utils';
 
 function ContactDetails() {
@@ -28,7 +28,7 @@ export default function ContactClient() {
         <div className="band-head"><ContactDetails /></div>
         <div>
           <h2 className="form-title">{t('contact.form_title')}</h2>
-          <LeadForm service={t('form.service_general')} />
+          <DigiStartupForm />
         </div>
       </section>
     </>

@@ -2,7 +2,7 @@
 
 import { useText } from '@/lib/site';
 import { PageHero } from '@/components/ui';
-import LeadForm from '@/components/LeadForm';
+import DigiStartupForm from '@/components/DigiStartupForm';
 
 export default function ConsultationClient() {
   const t = useText();
@@ -17,7 +17,7 @@ export default function ConsultationClient() {
         </div>
         <div>
           <h2 className="form-title">{t('consultation.form_title')}</h2>
-          <LeadForm service={t('nav.consultation')} />
+          <DigiStartupForm />
         </div>
       </section>
     </>
