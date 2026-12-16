@@ -1,5 +1,8 @@
-export const PRODUCTION_SITE_URL = 'https://abtelservice.vercel.app';
+import type { Metadata } from 'next';
+
+export const PRODUCTION_SITE_URL = 'https://abtelcloudservices.com';
 export const DEVELOPMENT_SITE_URL = 'http://localhost:3000';
+export const SITE_NAME = 'Abtel Cloud Services';
 
 export function getSiteUrl(): string {
   if (process.env.NODE_ENV === 'development') {
@@ -18,3 +21,44 @@ export function getCanonicalUrl(path: string = ''): string {
 }
 
 export const brand = 'ACS';
+
+type PageSocialMetadataInput = {
+  title: string;
+  description: string;
+  pathname: string;
+  type?: 'website' | 'article';
+  authors?: string[];
+  publishedTime?: string;
+};
+
+export function getPageSocialMetadata({
+  title,
+  description,
+  pathname,
+  type = 'website',
+  authors,
+  publishedTime,
+}: PageSocialMetadataInput): Metadata {
+  const canonicalUrl = getCanonicalUrl(pathname);
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: canonicalUrl },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      type,
+      locale: 'en_US',
+      ...(authors ? { authors } : {}),
+      ...(publishedTime ? { publishedTime } : {}),
+    },
+    twitter: {
+      card: 'summary',
+      title,
+      description,
+    },
+  };
+}

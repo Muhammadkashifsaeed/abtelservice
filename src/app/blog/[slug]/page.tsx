@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import BlogPostClient from './BlogPostClient';
 import JsonLd from '@/components/JsonLd';
 import { brand, getArticleSchema, getBreadcrumbSchema } from '@/lib/structured-data';
-import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
+import { getCanonicalUrl, getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
 
 const posts = [
   {
@@ -192,34 +192,19 @@ export async function generateMetadata({ params }): Promise<Metadata> {
   const post = posts.find((p) => p.slug === slug);
   if (!post) return { title: 'Blog Post Not Found' };
 
-  const pageUrl = getCanonicalUrl(`/blog/${slug}`);
-
   const description = post.seoDescription || post.text;
-  const image = '/uploads/acs-app-icon-512.png';
+  const publishedTime = new Date(post.date).toISOString();
+  const title = `${post.title} | ${brand}`;
 
   return {
-    title: post.title,
-    description,
-    openGraph: {
-      title: `${post.title} | ${brand}`,
+    ...getPageSocialMetadata({
+      title,
       description,
-      url: pageUrl,
-      siteName: brand,
+      pathname: `/blog/${slug}`,
       type: 'article',
-      locale: 'en_US',
       authors: [post.author],
-      publishedTime: new Date(post.date).toISOString(),
-      images: [{ url: image, width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${post.title} | ${brand}`,
-      description,
-      images: [{ url: image, width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
-    },
-    alternates: {
-      canonical: pageUrl,
-    },
+      publishedTime,
+    }),
   };
 }
 

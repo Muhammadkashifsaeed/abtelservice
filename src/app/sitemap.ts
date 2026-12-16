@@ -22,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/blog',
     '/contact',
     '/consultation',
+    '/privacy-policy',
+    '/terms-and-conditions',
   ].map((route) => ({
     url: `${siteUrl}${route}`,
     changeFrequency: 'weekly' as const,

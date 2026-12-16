@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import ServiceDetailClient from './ServiceDetailClient';
 import JsonLd from '@/components/JsonLd';
 import { getServiceSchema, getBreadcrumbSchema } from '@/lib/structured-data';
-import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
+import { getCanonicalUrl, getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
 import siteData from '@/lib/site.json';
 
 const { services } = siteData;
@@ -17,32 +17,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = services.find(x => x.slug === slug);
   if (!s) return { title: 'Service Not Found' };
   
-  const pageUrl = getCanonicalUrl(`/services/${slug}`);
   const ogTitle = s.meta_title || `${s.title} | ACS`;
   const description = s.meta_description || s.summary || '';
-  const image = '/uploads/acs-app-icon-512.png';
 
   return {
-    title: s.meta_title ? { absolute: s.meta_title } : s.title,
-    description,
-    openGraph: {
+    ...getPageSocialMetadata({
       title: ogTitle,
       description,
-      url: pageUrl,
-      siteName: 'ACS',
-      type: 'website',
-      locale: 'en_US',
-      images: [{ url: image, width: 512, height: 512, alt: 'ACS logo' }],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: ogTitle,
-      description,
-      images: [{ url: image, width: 512, height: 512, alt: 'ACS logo' }],
-    },
-    alternates: {
-      canonical: pageUrl,
-    },
+      pathname: `/services/${slug}`,
+    }),
   };
 }
 

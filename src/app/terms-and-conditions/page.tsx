@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import LegalDocument from '@/components/LegalDocument';
+import { getPageSocialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Terms and Conditions',
-  description: 'Terms for using the Abtel Cloud Services website and information about our SMS inquiry and project update program.',
+  ...getPageSocialMetadata({ title: 'Terms and Conditions | ACS', description: 'Terms for using the Abtel Cloud Services website and information about our SMS inquiry and project update program.', pathname: '/terms-and-conditions' }),
 };
 
 export default function TermsAndConditions() {

@@ -3,7 +3,7 @@ import '@fontsource-variable/libre-franklin';
 import '@fontsource/almarai';
 import RootLayoutClient from './RootLayoutClient';
 import JsonLd from '@/components/JsonLd';
-import { getOrganizationSchema, getWebsiteSchema, brand } from '@/lib/structured-data';
+import { getOrganizationSchema, getWebsiteSchema } from '@/lib/structured-data';
 import { getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
@@ -43,21 +43,6 @@ export const metadata = {
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: siteUrl,
-    siteName: brand,
-    title: 'IT Services & Website Development Company | ACS',
-    description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
-    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'IT Services & Website Development Company | ACS',
-    description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
-    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
   },
   icons: {
     icon: [

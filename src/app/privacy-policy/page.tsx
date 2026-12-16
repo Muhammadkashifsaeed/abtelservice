@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 import LegalDocument from '@/components/LegalDocument';
+import { getPageSocialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
-  description: 'Learn what information Abtel Cloud Services collects through this website and how to contact us about your privacy.',
+  ...getPageSocialMetadata({ title: 'Privacy Policy | ACS', description: 'Learn what information Abtel Cloud Services collects through this website and how to contact us about your privacy.', pathname: '/privacy-policy' }),
 };
 
 export default function PrivacyPolicy() {

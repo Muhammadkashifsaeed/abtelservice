@@ -1,33 +1,10 @@
 import { Metadata } from 'next';
 import BlogClient from './BlogClient';
-import { getCanonicalUrl, getSiteUrl } from '@/lib/seo';
-import { brand } from '@/lib/structured-data';
-
-const siteUrl = getSiteUrl();
-const canonicalUrl = getCanonicalUrl('/blog');
+import { getPageSocialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Blog',
-  description: 'Practical insights on web development, digital marketing, mobile apps, Shopify e-commerce, UI/UX design, and API integrations from Abtel Cloud Services.',
+  ...getPageSocialMetadata({ title: 'Web Development & Digital Marketing Blog | ACS', description: 'Practical insights on web development, digital marketing, mobile apps, Shopify e-commerce, UI/UX design, and API integrations from Abtel Cloud Services.', pathname: '/blog' }),
   keywords: ['blog', 'web development', 'digital marketing', 'mobile apps', 'e-commerce', 'UI/UX design', 'API integrations', 'SEO', 'Shopify', 'AI'],
-  openGraph: {
-    title: 'Blog | ACS',
-    description: 'Practical insights on web development, digital marketing, mobile apps, Shopify e-commerce, UI/UX design, and API integrations from Abtel Cloud Services.',
-    url: canonicalUrl,
-    siteName: brand,
-    type: 'website',
-    locale: 'en_US',
-    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Blog | ACS',
-    description: 'Practical insights on web development, digital marketing, mobile apps, Shopify e-commerce, UI/UX design, and API integrations from Abtel Cloud Services.',
-    images: [{ url: '/uploads/acs-app-icon-512.png', width: 512, height: 512, alt: 'Abtel Cloud Services logo' }],
-  },
-  alternates: {
-    canonical: canonicalUrl,
-  },
 };
 
 export default function Blog() {
