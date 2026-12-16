@@ -1,11 +1,13 @@
 import { useEffect } from 'react';
+import type { DependencyList, RefObject } from 'react';
 import * as THREE from 'three';
+import type { SceneFactory } from './types';
 
 /**
  * Runs a three.js scene on a canvas. Rendering stops while the canvas is off screen or the tab is hidden.
  * `create` returns { scene, camera, update(time, delta), resize?(w, h), dispose?() }.
  */
-export function useScene(canvasRef, create, deps) {
+export function useScene<T extends HTMLElement>(canvasRef: RefObject<T | null>, create: SceneFactory, deps: DependencyList): void {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
@@ -27,7 +29,7 @@ export function useScene(canvasRef, create, deps) {
     let time = 0;
     let frame = 0;
 
-    const draw = (now) => {
+    const draw = (now: number) => {
       frame = requestAnimationFrame(draw);
       const delta = Math.min((now - (last || now)) / 1000, 0.05);
       last = now;
@@ -60,11 +62,13 @@ export function useScene(canvasRef, create, deps) {
       sizes.disconnect();
       visibility.disconnect();
       world.dispose?.();
-      world.scene.traverse((o) => {
-        o.geometry?.dispose();
-        for (const m of [o.material].flat()) {
-          m?.map?.dispose();
-          m?.dispose();
+      world.scene.traverse((object) => {
+        if (!(object instanceof THREE.Mesh || object instanceof THREE.Points || object instanceof THREE.Line)) return;
+        object.geometry.dispose();
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        for (const material of materials) {
+          if ('map' in material && material.map) material.map.dispose();
+          material.dispose();
         }
       });
       renderer.dispose();
@@ -76,27 +80,27 @@ export function useScene(canvasRef, create, deps) {
 }
 
 /** How far a tall section has been scrolled through, from 0 to 1. */
-export function sectionProgress(el) {
+export function sectionProgress(el: HTMLElement): number {
   const r = el.getBoundingClientRect();
   const distance = r.height - innerHeight;
   return distance > 0 ? Math.min(Math.max(-r.top / distance, 0), 1) : 0;
 }
 
 /** Moves `value` towards `target` at a speed that does not depend on the frame rate. */
-export const damp = (value, target, speed, delta) => THREE.MathUtils.lerp(value, target, 1 - Math.exp(-speed * delta));
+export const damp = (value: number, target: number, speed: number, delta: number): number => THREE.MathUtils.lerp(value, target, 1 - Math.exp(-speed * delta));
 
 /** Places an HTML label over a point in the scene. */
 const projected = new THREE.Vector3();
-export function placeLabel(el, point, camera, container, visible) {
+export function placeLabel(el: HTMLElement, point: THREE.Vector3, camera: THREE.Camera, container: HTMLElement, visible: boolean): void {
   projected.copy(point).project(camera);
   const x = (projected.x * 0.5 + 0.5) * container.clientWidth;
   const y = (-projected.y * 0.5 + 0.5) * container.clientHeight;
   el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-  el.style.opacity = visible ? 1 : 0;
+  el.style.opacity = visible ? '1' : '0';
 }
 
 /** Repeatable random numbers, so the scenes look the same on every visit. */
-export function random(seed) {
+export function random(seed: number): () => number {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;

@@ -1,10 +1,11 @@
 import { useRef } from 'react';
+import type { RefObject } from 'react';
 import * as THREE from 'three';
 import { placeLabel, sectionProgress, useScene } from './useScene';
 
 // The same height formula runs on the GPU (dots) and in JavaScript (to stand the pins on the ground).
-const waves = [[0.09, 0.05, 2.1, 0.11], [-0.05, 0.12, 1.5, 0.16], [0.17, -0.08, 0.7, 0.21], [0.03, 0.23, 0.5, 0.13]];
-const heightAt = (x, z, t) => waves.reduce((h, [a, b, amp, s]) => h + Math.sin(x * a + z * b + t * s + amp * 4) * amp, 0);
+const waves: Array<[number, number, number, number]> = [[0.09, 0.05, 2.1, 0.11], [-0.05, 0.12, 1.5, 0.16], [0.17, -0.08, 0.7, 0.21], [0.03, 0.23, 0.5, 0.13]];
+const heightAt = (x: number, z: number, t: number): number => waves.reduce((h, [a, b, amp, s]) => h + Math.sin(x * a + z * b + t * s + amp * 4) * amp, 0);
 const glslHeight = waves.map(([a, b, amp, s]) =>
   `sin(p.x * ${a.toFixed(3)} + p.y * ${b.toFixed(3)} + time * ${s.toFixed(3)} + ${(amp * 4).toFixed(3)}) * ${amp.toFixed(3)}`).join(' + ');
 
@@ -12,9 +13,9 @@ const COLS = 300;
 const ROWS = 170;
 
 /** A landscape of data points. One pin rises per phase of the process, joined by a climbing growth line. */
-export default function TerrainScene({ phases, accent, sectionRef }) {
-  const container = useRef(null);
-  const labels = useRef([]);
+export default function TerrainScene({ phases, accent, sectionRef }: { phases: Array<{ title: string; text: string }>; accent: string; sectionRef: RefObject<HTMLElement | null> }) {
+  const container = useRef<HTMLDivElement | null>(null);
+  const labels = useRef<Array<HTMLSpanElement | null>>([]);
 
   useScene(container, ({ container: el }) => {
     const scene = new THREE.Scene();
@@ -57,9 +58,9 @@ export default function TerrainScene({ phases, accent, sectionRef }) {
     scene.add(points);
 
     const pinGeometry = new THREE.CylinderGeometry(0.11, 0.11, 1, 16).translate(0, 0.5, 0);
+    const pinTops = phases.map(() => new THREE.Vector3());
     const pins = phases.map(() => {
       const pin = new THREE.Mesh(pinGeometry, new THREE.MeshBasicMaterial({ color: accent }));
-      pin.userData.top = new THREE.Vector3();
       scene.add(pin);
       return pin;
     });
@@ -81,7 +82,9 @@ export default function TerrainScene({ phases, accent, sectionRef }) {
         if (scaleUniform) scaleUniform.value = h * Math.min(devicePixelRatio, 1.75);
       },
       update(time) {
-        const progress = sectionProgress(sectionRef.current);
+        const sectionElement = sectionRef.current;
+        if (!sectionElement) return;
+        const progress = sectionProgress(sectionElement);
         const timeUniform = material.uniforms?.time;
         if (timeUniform) timeUniform.value = time;
         camera.position.set(0, 8.5 + progress * 3, 34 - progress * 5);
@@ -98,7 +101,7 @@ export default function TerrainScene({ phases, accent, sectionRef }) {
           pin.position.set(x, y, z);
           pin.scale.y = height;
           pin.visible = grown > 0;
-          const { top } = pin.userData;
+          const top = pinTops[i];
           top.set(x, y + height, z);
           dots[i].position.copy(top);
           dots[i].visible = grown > 0;

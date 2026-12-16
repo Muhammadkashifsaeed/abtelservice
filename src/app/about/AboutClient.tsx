@@ -39,12 +39,12 @@ function AnimatedStat({ value, suffix = '', label }: { value: number; suffix?: s
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+    let frame = 0;
     if (reduceMotion) {
-      setCount(value);
-      return;
+      frame = requestAnimationFrame(() => setCount(value));
+      return () => cancelAnimationFrame(frame);
     }
 
-    let frame = 0;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();

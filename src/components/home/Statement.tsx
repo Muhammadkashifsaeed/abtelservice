@@ -6,7 +6,7 @@ import { useText } from '@/lib/site';
 
 export default function Statement() {
   const t = useText();
-  const ref = useRef(null);
+  const ref = useRef<HTMLParagraphElement | null>(null);
   const words = t('home.statement.text').split(/\s+/);
 
   useEffect(() => {
@@ -14,6 +14,7 @@ export default function Statement() {
     let frame = 0;
     const paint = () => {
       frame = 0;
+      if (!el) return;
       const r = el.getBoundingClientRect();
       const progress = (innerHeight * 0.88 - r.top) / (innerHeight * 0.5 + r.height * 0.4);
       const lit = Math.ceil(Math.min(Math.max(progress, 0), 1) * el.children.length);

@@ -8,8 +8,8 @@ import { whatsappLink } from '@/lib/utils';
 import { navLinks } from './Header';
 import { ArrowLink, Divider } from './ui';
 
-const socials = [['settings.instagram', 'Instagram'], ['settings.facebook', 'Facebook'], ['settings.linkedin', 'LinkedIn']];
-const contactSocials = [['settings.facebook', 'Facebook'], ['settings.instagram', 'Instagram']];
+const socials = [['settings.instagram', 'Instagram'], ['settings.facebook', 'Facebook'], ['settings.linkedin', 'LinkedIn']] as const;
+const contactSocials = [['settings.facebook', 'Facebook'], ['settings.instagram', 'Instagram']] as const;
 
 function Wordmark({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement | null>(null);

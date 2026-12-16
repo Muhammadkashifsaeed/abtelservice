@@ -2,14 +2,25 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import type { CSSProperties } from 'react';
 
-export default function BlogPostClient({ post }) {
+type BlogPostView = {
+  title: string;
+  text: string;
+  authorImage: string;
+  author: string;
+  date: string;
+  body: string;
+  image: string;
+};
+
+export default function BlogPostClient({ post }: { post: BlogPostView }) {
   const pathname = usePathname();
 
   return (
     <main>
       <section className="page-hero dark blog-post-hero" data-theme="dark">
-        <div className="divider" style={{ '--at': '72%' }} aria-hidden="true">
+        <div className="divider" style={{ '--at': '72%' } as CSSProperties & { '--at': string }} aria-hidden="true">
           <i></i>
           <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
             <path d="M0 13.5 13.5 0" fill="none" stroke="currentColor" />

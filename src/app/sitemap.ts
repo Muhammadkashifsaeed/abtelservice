@@ -1,5 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getSiteUrl } from '@/lib/seo';
+import siteData from '@/lib/site.json';
 
 export const dynamic = 'force-static';
 
@@ -11,8 +12,7 @@ const blogSlugs = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
-  const siteData = require('@/lib/site.json');
-  const services = (siteData.services || []).filter((s) => s.is_active !== false);
+  const services = siteData.services.filter((service) => service.is_active !== false);
 
   const staticRoutes = [
     '',

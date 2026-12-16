@@ -1,6 +1,19 @@
 import * as THREE from 'three';
 
-const direction = (a, b) => {
+export type PathPoint = [number, number];
+export type TraceOptions = {
+  width?: number;
+  y?: number;
+  base: string;
+  pulse: string;
+  baseOpacity?: number;
+  speed?: number;
+  spacing?: number;
+  share?: number;
+  fog?: [number, number];
+};
+
+const direction = (a: PathPoint, b: PathPoint): PathPoint => {
   const dx = b[0] - a[0];
   const dz = b[1] - a[1];
   const l = Math.hypot(dx, dz) || 1;
@@ -8,7 +21,7 @@ const direction = (a, b) => {
 };
 
 /** Shifts a path sideways on the ground while keeping its corners clean. Points are [x, z]. */
-export function offsetPath(points, offset) {
+export function offsetPath(points: PathPoint[], offset: number): PathPoint[] {
   return points.map((p, i) => {
     const before = i > 0 ? direction(points[i - 1], p) : direction(p, points[i + 1]);
     const after = i < points.length - 1 ? direction(p, points[i + 1]) : before;
@@ -25,11 +38,11 @@ export function offsetPath(points, offset) {
  * Builds one flat mesh from many ground paths, with light pulses travelling along them.
  * `share` is the fraction of paths that carry light. `fog` fades the lines by distance from `center`.
  */
-export function traceMesh(paths, { width = 0.06, y = 0.02, base, pulse, baseOpacity = 1, speed = 5, spacing = 26, share = 1, fog = [1e5, 1e6] }) {
-  const position = [];
-  const along = [];
-  const phase = [];
-  const index = [];
+export function traceMesh(paths: PathPoint[][], { width = 0.06, y = 0.02, base, pulse, baseOpacity = 1, speed = 5, spacing = 26, share = 1, fog = [1e5, 1e6] }: TraceOptions): THREE.Mesh<THREE.BufferGeometry, THREE.ShaderMaterial> {
+  const position: number[] = [];
+  const along: number[] = [];
+  const phase: number[] = [];
+  const index: number[] = [];
   paths.forEach((path, n) => {
     const left = offsetPath(path, width / 2);
     const right = offsetPath(path, -width / 2);

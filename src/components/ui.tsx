@@ -21,7 +21,7 @@ export function ArrowLink({ to, href, label, children, direction }: ArrowLinkPro
 
 export function Divider({ at = '50%' }: { at?: string }) {
   return (
-    <div className="divider" style={{ '--at': at } as CSSProperties} aria-hidden="true">
+    <div className="divider" style={{ '--at': at } as CSSProperties & { '--at': string }} aria-hidden="true">
       <i />
       <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true"><path d="M0 13.5 13.5 0" fill="none" stroke="currentColor" /></svg>
       <i />

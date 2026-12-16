@@ -1,21 +1,25 @@
 'use client';
 
 import { Suspense, useEffect, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
 import { useText } from '@/lib/site';
 import TerrainScene from '@/scenes/TerrainScene';
 import { Phases } from './Phases';
 
-function Scene({ children }) {
+function Scene({ children }: { children: ReactNode }) {
   const [hasWebGL, setHasWebGL] = useState(false);
 
   useEffect(() => {
-    try {
-      const gl = document.createElement('canvas').getContext('webgl2');
-      gl?.getExtension('WEBGL_lose_context')?.loseContext();
-      setHasWebGL(Boolean(gl));
-    } catch {
-      setHasWebGL(false);
-    }
+    const frame = requestAnimationFrame(() => {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl2');
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+        setHasWebGL(Boolean(gl));
+      } catch {
+        setHasWebGL(false);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return hasWebGL ? <Suspense fallback={null}>{children}</Suspense> : null;
@@ -23,21 +27,9 @@ function Scene({ children }) {
 
 export default function Process() {
   const t = useText();
-  const section = useRef(null);
-  const wordmark = useRef(null);
+  const section = useRef<HTMLElement | null>(null);
+  const wordmark = useRef<HTMLParagraphElement | null>(null);
   const phases = t('home.process.phases');
-  const [hasWebGL, setHasWebGL] = useState(false);
-
-  useEffect(() => {
-    try {
-      const gl = document.createElement('canvas').getContext('webgl2');
-      gl?.getExtension('WEBGL_lose_context')?.loseContext();
-      setHasWebGL(Boolean(gl));
-    } catch {
-      setHasWebGL(false);
-    }
-  }, []);
-
   useEffect(() => {
     let frame = 0;
     const paint = () => {

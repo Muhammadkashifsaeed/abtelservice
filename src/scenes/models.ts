@@ -1,15 +1,23 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createScreen, screenAspect } from './screens';
+import type { ScreenName } from './screens';
 
 const smooth = THREE.MathUtils.smootherstep;
+type ModelName = 'browser' | 'store' | 'phone' | 'chip' | 'chart' | 'desktop' | 'blocks';
+type ModelDefinition = {
+  group: THREE.Group;
+  anchors: THREE.Vector3Tuple[];
+  update: (time: number) => void;
+};
+type DisplayDefinition = { group: THREE.Group; update: (time: number) => void };
 
 /**
  * Clay-style miniatures, one per service, each acting out that service. Every builder returns a
  * group standing on y = 0, roughly 8 units wide, two `anchors` where the technology labels attach,
  * and an optional `update(time)` that moves it.
  */
-export function createModels(accent) {
+export function createModels(accent: string) {
   const clay = new THREE.MeshStandardMaterial({ color: '#ecebe8', roughness: 0.85 });
   const soft = new THREE.MeshStandardMaterial({ color: '#d6d6d3', roughness: 0.85 });
   const mid = new THREE.MeshStandardMaterial({ color: '#a9abad', roughness: 0.7 });
@@ -17,35 +25,35 @@ export function createModels(accent) {
   const glow = new THREE.MeshStandardMaterial({ color: accent, roughness: 0.6, emissive: accent, emissiveIntensity: 0.35 });
 
   const unit = new THREE.BoxGeometry(1, 1, 1);
-  const finish = (mesh, x, y, z) => {
+  const finish = (mesh: THREE.Mesh, x: number, y: number, z: number): THREE.Mesh => {
     mesh.position.set(x, y, z);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     return mesh;
   };
   // Boxes are placed by the centre of their base.
-  const box = (w, h, d, x, y, z, material = clay) => {
+  const box = (w: number, h: number, d: number, x: number, y: number, z: number, material: THREE.Material = clay): THREE.Mesh => {
     const mesh = finish(new THREE.Mesh(unit, material), x, y + h / 2, z);
     mesh.scale.set(w, h, d);
     return mesh;
   };
-  const round = (w, h, d, r, x, y, z, material = clay) =>
+  const round = (w: number, h: number, d: number, r: number, x: number, y: number, z: number, material: THREE.Material = clay): THREE.Mesh =>
     finish(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, r), material), x, y + h / 2, z);
-  const cylinder = (r, h, x, y, z, material = clay) =>
+  const cylinder = (r: number, h: number, x: number, y: number, z: number, material: THREE.Material = clay): THREE.Mesh =>
     finish(new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40), material), x, y + h / 2, z);
-  const group = (...children) => {
+  const group = (...children: THREE.Object3D[]): THREE.Group => {
     const g = new THREE.Group();
     g.add(...children);
     return g;
   };
-  const at = (g, x, y, z, ry = 0) => {
+  const at = (g: THREE.Group, x: number, y: number, z: number, ry = 0): THREE.Group => {
     g.position.set(x, y, z);
     g.rotation.y = ry;
     return g;
   };
 
   /** A standing device whose face is an animated screen. Returns { group, update }. */
-  const display = (name, w, { theme = 'light', frame = 0.12, body = dark, offset = 0 } = {}) => {
+  const display = (name: ScreenName, w: number, { theme = 'light', frame = 0.12, body = dark, offset = 0 }: { theme?: 'light' | 'dark'; frame?: number; body?: THREE.Material; offset?: number } = {}): DisplayDefinition => {
     const h = w / screenAspect(name);
     const screen = createScreen(name, theme, accent, offset);
     const face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: screen.texture }));
@@ -53,7 +61,7 @@ export function createModels(accent) {
     return { group: group(round(w + frame * 2, h + frame * 2, 0.3, 0.12, 0, 0, 0, body), face), update: screen.update };
   };
 
-  const builders = {
+  const builders: Record<ModelName, () => ModelDefinition> = {
     // A web page assembling itself while its code is written next to it.
     browser: () => {
       const page = display('web', 6);
@@ -107,7 +115,7 @@ export function createModels(accent) {
     phone: () => {
       const code = display('mobileCode', 3.9, { theme: 'dark', offset: 2 });
       const front = display('app', 2.3, { offset: 4 });
-      const keys = [];
+      const keys: THREE.Mesh[] = [];
       for (let r = 0; r < 3; r++) {
         for (let c = 0; c < 9; c++) {
           keys.push(box(0.28, 0.045, 0.19, -3.15 + c * 0.34, 0.48, -0.34 + r * 0.29, mid));
@@ -140,7 +148,7 @@ export function createModels(accent) {
     chip: () => {
       const chat = display('ai', 4.6);
       const core = new THREE.Group();
-      const nodes = [[0, 0, 0], [1, -0.4, 0.4], [-0.9, -0.3, 0.6], [0.3, -0.3, -1], [-0.2, 0.8, 0.2]].map(([x, y, z], i) => {
+      const nodes = ([[0, 0, 0], [1, -0.4, 0.4], [-0.9, -0.3, 0.6], [0.3, -0.3, -1], [-0.2, 0.8, 0.2]] satisfies THREE.Vector3Tuple[]).map(([x, y, z], i) => {
         const node = finish(new THREE.Mesh(new THREE.SphereGeometry(i ? 0.22 : 0.38, 24, 16), i ? clay : glow), x, y, z);
         core.add(node);
         if (i) {
@@ -201,7 +209,7 @@ export function createModels(accent) {
     desktop: () => {
       const screen = display('desktop', 4.9);
       const receipt = box(0.9, 1, 0.04, 3.2, 0, 0.4, clay);
-      const keys = [];
+      const keys: THREE.Mesh[] = [];
       for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) keys.push(box(0.32, 0.08, 0.26, -3.1 + c * 0.4, 0.45, 1.36 + r * 0.34, soft));
       return {
         group: group(
@@ -241,13 +249,14 @@ export function createModels(accent) {
   };
 
   return {
-    build: (name) => {
-      const model = (builders[name] || builders.blocks)();
+    build: (name: string): ModelDefinition => {
+      const builder = Object.prototype.hasOwnProperty.call(builders, name) ? builders[name as ModelName] : builders.blocks;
+      const model = builder();
       model.update(0);
       return model;
     },
     /** Small plain blocks scattered between the main miniatures. */
-    filler: (rnd, x, z) => {
+    filler: (rnd: () => number, x: number, z: number): THREE.Group => {
       const g = group(box(2 + rnd() * 2, 0.5 + rnd() * 0.9, 1.6 + rnd() * 1.6, 0, 0, 0));
       if (rnd() > 0.4) g.add(box(0.9, 0.5, 0.9, 0.2, 0.9, 0, soft));
       g.add(box(0.8, 0.4, 0.8, 2.4, 0, 0.8, soft), box(0.8, 0.4, 0.8, 2.4, 0, -0.4, soft));

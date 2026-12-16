@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import { useText } from '@/lib/site';
 import { Divider } from '@/components/ui';
 
@@ -43,7 +44,7 @@ export default function BlogClient() {
   return (
     <main>
       <section className="page-hero dark" data-theme="dark">
-        <div className="divider" style={{ '--at': '72%' }} aria-hidden="true">
+        <div className="divider" style={{ '--at': '72%' } as CSSProperties & { '--at': string }} aria-hidden="true">
           <i></i>
           <svg viewBox="0 0 14 14" width="14" height="14" aria-hidden="true">
             <path d="M0 13.5 13.5 0" fill="none" stroke="currentColor" />
@@ -90,9 +91,9 @@ export default function BlogClient() {
           <h2>Explore More</h2>
         </div>
         <div className="link-list">
-          <a className="arrow-link" href="/services">
+          <Link className="arrow-link" href="/services">
             <span className="arrow-link-row">Our Services<svg className="arrow arrow-right" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true"><path d="M1.5 8h12M9 3.5 13.5 8 9 12.5" /></svg></span>
-          </a>
+          </Link>
         </div>
       </section>
     </main>

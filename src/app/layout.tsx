@@ -3,6 +3,7 @@ import '@fontsource-variable/libre-franklin';
 import '@fontsource/almarai';
 import RootLayoutClient from './RootLayoutClient';
 import JsonLd from '@/components/JsonLd';
+import type { ReactNode } from 'react';
 import { getOrganizationSchema, getWebsiteSchema } from '@/lib/structured-data';
 import { getSiteUrl } from '@/lib/seo';
 
@@ -57,7 +58,7 @@ export const metadata = {
   manifest: '/site.webmanifest',
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>

@@ -4,11 +4,11 @@ import { useText } from '@/lib/site';
 import { PageHero } from '@/components/ui';
 import DigiStartupForm from '@/components/DigiStartupForm';
 import { whatsappLink } from '@/lib/utils';
+import siteData from '@/lib/site.json';
 
 function ContactDetails() {
   const t = useText();
-  const { content } = require('@/lib/site.json');
-  const whatsapp = whatsappLink(content);
+  const whatsapp = whatsappLink(siteData.content);
   return (
     <dl className="details">
       <div><dt>{t('contact.label.email')}</dt><dd><a href={`mailto:${t('settings.email')}`}>{t('settings.email')}</a></dd></div>

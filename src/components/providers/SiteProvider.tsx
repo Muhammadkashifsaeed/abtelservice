@@ -1,9 +1,9 @@
 'use client';
 
-import { SiteContext } from '@/lib/site';
-import { site } from '@/lib/site-data';
+import { SiteContext, site } from '@/lib/site';
+import type { PropsWithChildren } from 'react';
 
-export default function SiteProvider({ children }) {
+export default function SiteProvider({ children }: PropsWithChildren) {
   return (
     <SiteContext value={site}>
       {children}

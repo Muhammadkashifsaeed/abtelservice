@@ -4,14 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSite, useText } from '@/lib/site';
+import type { ContentKey } from '@/lib/site';
 import { whatsappLink } from '@/lib/utils';
 
 export const navLinks = [
   ['/', 'nav.home'], ['/services', 'nav.services'], ['/work', 'nav.work'],
   ['/blog', 'nav.blog'], ['/about', 'nav.about'], ['/contact', 'nav.contact'],
-];
+] as const;
 
-const pageTitles: Record<string, string> = {
+const pageTitles = {
   '/': 'settings.brand_short',
   '/about': 'nav.about',
   '/services': 'nav.services',
@@ -19,25 +20,27 @@ const pageTitles: Record<string, string> = {
   '/blog': 'nav.blog',
   '/contact': 'nav.contact',
   '/consultation': 'nav.consultation',
-};
+} as const satisfies Record<string, ContentKey>;
 
-function getPageTitle(pathname: string): string {
+type PageTitleKey = (typeof pageTitles)[keyof typeof pageTitles] | 'nav.services' | 'nav.blog';
+
+function getPageTitle(pathname: string): PageTitleKey {
   if (pathname.startsWith('/services/') && pathname !== '/services') {
     return 'nav.services';
   }
   if (pathname.startsWith('/blog/') && pathname !== '/blog') {
     return 'nav.blog';
   }
-  return pageTitles[pathname] || 'settings.brand_short';
+  return pageTitles[pathname as keyof typeof pageTitles] || 'settings.brand_short';
 }
 
 export default function Header() {
   const t = useText();
   const { content, services } = useSite();
   const pathname = usePathname();
-  const dialog = useRef(null);
+  const dialog = useRef<HTMLDialogElement | null>(null);
   const [open, setOpen] = useState(false);
-  const [theme, setTheme] = useState('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [scrolled, setScrolled] = useState(false);
   const [goingDown, setGoingDown] = useState(false);
 
@@ -47,11 +50,11 @@ export default function Header() {
     const read = () => {
       frame = 0;
       const y = 44;
-      const behind = [...document.querySelectorAll('[data-theme]')].findLast((el) => {
+      const behind = [...document.querySelectorAll<HTMLElement>('[data-theme]')].findLast((el) => {
         const r = el.getBoundingClientRect();
         return r.top <= y && r.bottom > y;
       });
-      setTheme(behind?.dataset.theme || 'light');
+      setTheme(behind?.dataset.theme === 'dark' ? 'dark' : 'light');
       if (Math.abs(window.scrollY - lastY) > 4) {
         setGoingDown(window.scrollY > lastY && window.scrollY > 120);
         lastY = window.scrollY;
@@ -85,7 +88,7 @@ export default function Header() {
       </Link>
       <button
         className="menu-button" type="button" aria-haspopup="dialog" aria-expanded={open} aria-label="Open menu"
-        onClick={() => { dialog.current.showModal(); setOpen(true); }}
+        onClick={() => { dialog.current?.showModal(); setOpen(true); }}
       >
         <span>{currentPageTitle}</span>
         <svg viewBox="0 0 22 12" width="22" height="12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
@@ -93,7 +96,7 @@ export default function Header() {
         </svg>
       </button>
 
-      <dialog ref={dialog} className="menu dark" aria-label="Menu" onClose={() => setOpen(false)} onClick={(e) => e.target === dialog.current && close()}>
+      <dialog ref={dialog} className="menu dark" aria-label="Menu" onClose={() => setOpen(false)} onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="menu-inner">
           <button className="menu-button" type="button" aria-label="Close menu" onClick={close}>
             <span>{currentPageTitle}</span>

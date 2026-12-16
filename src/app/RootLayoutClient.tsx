@@ -1,12 +1,13 @@
 'use client';
 
 import { useLayoutEffect } from 'react';
+import type { ReactNode } from 'react';
 import { useSite } from '@/lib/site';
 import SiteProvider from '@/components/providers/SiteProvider';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
-export default function RootLayoutClient({ children }) {
+export default function RootLayoutClient({ children }: { children: ReactNode }) {
   const { content } = useSite();
   const accent = content['settings.accent'];
   const onAccent = content['settings.on_accent'];

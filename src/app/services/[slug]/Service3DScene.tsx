@@ -155,7 +155,7 @@ function Phone({ position, scale, angle = 0, animate, variant = 'product' }: { p
           <RoundedBox args={[0.1, 0.018, 0.012]} position={[0, -0.145, 0.01]} radius={0.008}><meshBasicMaterial color={index === 1 ? BLUE : '#8BA5AF'} /></RoundedBox>
         </group>)}
         <RoundedBox args={[0.57, 0.12, 0.025]} position={[0, -0.65, 0.095]} radius={0.035}><meshStandardMaterial color="#DCEEF4" /></RoundedBox>
-        <mesh position={[0.21, -0.65, 0.12]}><sphereGeometry args={[0.035, 16, 16]} /><meshBasicMaterial color="#45A786" emissive="#45A786" emissiveIntensity={0.22} /></mesh>
+        <mesh position={[0.21, -0.65, 0.12]}><sphereGeometry args={[0.035, 16, 16]} /><meshBasicMaterial color="#45A786" /></mesh>
       </> : <>
         <RoundedBox args={[0.62, 0.4, 0.025]} position={[0, 0.32, 0.094]} radius={0.075}>
           <meshPhysicalMaterial color="#BFE5F2" metalness={0.12} roughness={0.28} clearcoat={0.75} />

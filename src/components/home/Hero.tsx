@@ -1,22 +1,26 @@
 'use client';
 
 import { Suspense, useState, useEffect } from 'react';
+import type { ReactNode } from 'react';
 import { ArrowLink } from '@/components/ui';
 import { Arrow } from '@/components/Arrow';
 import { useText } from '@/lib/site';
 import HeroScene from '@/scenes/HeroScene';
 
-function Scene({ children }) {
+function Scene({ children }: { children: ReactNode }) {
   const [hasWebGL, setHasWebGL] = useState(false);
 
   useEffect(() => {
-    try {
-      const gl = document.createElement('canvas').getContext('webgl2');
-      gl?.getExtension('WEBGL_lose_context')?.loseContext();
-      setHasWebGL(Boolean(gl));
-    } catch {
-      setHasWebGL(false);
-    }
+    const frame = requestAnimationFrame(() => {
+      try {
+        const gl = document.createElement('canvas').getContext('webgl2');
+        gl?.getExtension('WEBGL_lose_context')?.loseContext();
+        setHasWebGL(Boolean(gl));
+      } catch {
+        setHasWebGL(false);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return hasWebGL ? <Suspense fallback={null}>{children}</Suspense> : null;

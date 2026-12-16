@@ -9,18 +9,25 @@ const CYCLE = 9;
 // Where a loop rests. Visitors who prefer reduced motion see this moment.
 const REST = 6.5;
 
+export type ScreenName = 'web' | 'shop' | 'app' | 'mobileCode' | 'ai' | 'seo' | 'code' | 'desktop';
+
 const palettes = {
   dark: { bg: '#141821', panel: '#232936', line: '#394253', text: '#eef0f4', muted: '#8a93a5' },
   light: { bg: '#fafaf8', panel: '#e4e4e1', line: '#cdcdc9', text: '#1b1d20', muted: '#8f9194' },
 };
+type ScreenTheme = keyof typeof palettes;
+type ScreenColors = { bg: string; panel: string; line: string; text: string; muted: string; accent: string };
+type ScreenDraw = (context: CanvasRenderingContext2D, colors: ScreenColors, time: number) => void;
+type TextSegment = [text: string, color: string];
+type ScreenCodeLine = TextSegment[];
 const FONT = "'Libre Franklin Variable', Arial, sans-serif";
 
-const part = (t, start, length) => {
+const part = (t: number, start: number, length: number): number => {
   const x = Math.min(Math.max((t - start) / length, 0), 1);
   return x * x * (3 - 2 * x);
 };
 
-function box(g, x, y, w, h, color, r = 6, alpha = 1) {
+function box(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, color: string, r = 6, alpha = 1): void {
   if (w <= 0 || h <= 0 || alpha <= 0) return;
   g.globalAlpha = alpha;
   g.fillStyle = color;
@@ -29,23 +36,23 @@ function box(g, x, y, w, h, color, r = 6, alpha = 1) {
   g.fill();
   g.globalAlpha = 1;
 }
-function write(g, text, x, y, size, color, weight = 600, align = 'left') {
+function write(g: CanvasRenderingContext2D, text: string, x: number, y: number, size: number, color: string, weight = 600, align: CanvasTextAlign = 'left'): void {
   g.font = `${weight} ${size}px ${FONT}`;
   g.textAlign = align;
   g.textBaseline = 'middle';
   g.fillStyle = color;
   g.fillText(text, x, y);
 }
-function windowBar(g, c, title) {
+function windowBar(g: CanvasRenderingContext2D, c: ScreenColors, title: string): void {
   box(g, 0, 0, 640, 46, c.panel, 0);
   [c.accent, c.muted, c.muted].forEach((color, i) => box(g, 18 + i * 22, 17, 12, 12, color, 6));
   write(g, title, 320, 24, 17, c.muted, 500, 'center');
 }
 
-const drawings = {
+const drawings: Record<ScreenName, ScreenDraw> = {
   web(g, c, t) {
     windowBar(g, c, 'yourbusiness.com');
-    const rise = (start) => [part(t, start, 0.7), (1 - part(t, start, 0.7)) * 36];
+    const rise = (start: number): [number, number] => [part(t, start, 0.7), (1 - part(t, start, 0.7)) * 36];
     let [a, dy] = rise(0.2);
     box(g, 30, 66 + dy, 70, 16, c.text, 4, a);
     for (let i = 0; i < 3; i++) box(g, 400 + i * 72, 68 + dy, 52, 10, c.muted, 4, a);
@@ -75,7 +82,7 @@ const drawings = {
     write(g, 'New arrivals', 30, 80, 26, c.text);
     box(g, 534, 62, 76, 36, c.accent, 18);
     write(g, `Cart ${added}`, 572, 81, 17, '#070707', 650, 'center');
-    const shapes = [(x) => box(g, x + 46, 160, 90, 70, c.muted, 12), (x) => box(g, x + 61, 138, 60, 100, c.muted, 30), (x) => box(g, x + 36, 184, 110, 44, c.muted, 22)];
+    const shapes: Array<(x: number) => void> = [(x) => box(g, x + 46, 160, 90, 70, c.muted, 12), (x) => box(g, x + 61, 138, 60, 100, c.muted, 30), (x) => box(g, x + 36, 184, 110, 44, c.muted, 22)];
     for (let i = 0; i < 3; i++) {
       const x = 30 + i * 197;
       const start = 1.2 + i * 1.4;
@@ -135,7 +142,7 @@ const drawings = {
 
   mobileCode(g, c, t) {
     windowBar(g, c, 'BookingScreen.tsx');
-    const lines = [
+    const lines: ScreenCodeLine[] = [
       [['import ', c.accent], ['{ useState } ', c.text], ['from ', c.accent], ["'react'", '#d7c59a'], [';', c.text]],
       [['import ', c.accent], ['{ Screen, Button } ', c.text], ['from ', c.accent], ["'./ui'", '#d7c59a'], [';', c.text]],
       [],
@@ -185,7 +192,7 @@ const drawings = {
 
   ai(g, c, t) {
     windowBar(g, c, 'AI assistant');
-    const bubble = (start, mine, y, h, lines) => {
+    const bubble = (start: number, mine: boolean, y: number, h: number, lines: string[]) => {
       const a = part(t, start, 0.4);
       const w = 340;
       const x = mine ? 610 - w : 30;
@@ -196,7 +203,7 @@ const drawings = {
         g.globalAlpha = 1;
       });
     };
-    const typing = (from, to, y) => {
+    const typing = (from: number, to: number, y: number) => {
       if (t < from || t > to) return;
       box(g, 30, y, 92, 50, c.panel, 16);
       for (let i = 0; i < 3; i++) box(g, 52 + i * 19, y + 20 - Math.max(Math.sin(t * 9 - i), 0) * 7, 10, 10, c.muted, 5);
@@ -222,7 +229,7 @@ const drawings = {
     g.stroke();
     // Your page climbs from fourth to first while the others move down.
     const climb = part(t, 2, 0.6) + part(t, 2.9, 0.6) + part(t, 3.8, 0.6);
-    const row = (slot, mine) => {
+    const row = (slot: number, mine: boolean) => {
       const y = 100 + slot * 82;
       box(g, 30, y, 580, 70, mine ? c.accent : c.panel, 10);
       box(g, 88, y + 17, mine ? 0 : 220, 14, c.text, 4, 0.6);
@@ -237,7 +244,7 @@ const drawings = {
   code(g, c, t) {
     windowBar(g, c, 'App.jsx');
     // Each line is a list of [text, colour].
-    const lines = [
+    const lines: ScreenCodeLine[] = [
       [['import ', c.accent], ['{ Store } ', c.text], ['from ', c.accent], ["'./store'", c.muted]],
       [],
       [['export function ', c.accent], ['Website() {', c.text]],
@@ -251,7 +258,7 @@ const drawings = {
     ];
     const total = lines.flat().reduce((n, [s]) => n + s.length, 0);
     let left = Math.floor(Math.min(t / 5.5, 1) * total);
-    let cursor = [66, 76];
+    let cursor: [number, number] = [66, 76];
     g.textAlign = 'left';
     g.textBaseline = 'middle';
     g.font = "500 22px Consolas, 'Courier New', monospace";
@@ -293,23 +300,24 @@ const drawings = {
 };
 
 /** Width divided by height. */
-export const screenAspect = (name) => (name === 'app' ? 300 / 620 : 640 / 440);
+export const screenAspect = (name: ScreenName): number => (name === 'app' ? 300 / 620 : 640 / 440);
 
 /** Creates one animated screen. Call `update(time)` each frame; it redraws at most 20 times a second. */
-export function createScreen(name, theme, accent, offset = 0) {
+export function createScreen(name: ScreenName, theme: ScreenTheme, accent: string, offset = 0) {
   const canvas = document.createElement('canvas');
   const [w, h] = name === 'app' ? [300, 620] : [640, 440];
   const resolutionScale = name === 'mobileCode' ? 2 : 1;
   canvas.width = w * resolutionScale;
   canvas.height = h * resolutionScale;
   const g = canvas.getContext('2d', { willReadFrequently: true }); // kept in memory, which uploads much faster
+  if (!g) throw new Error('A 2D canvas context is required to draw the scene screens.');
   if (resolutionScale > 1) g.scale(resolutionScale, resolutionScale);
   const colors = { ...palettes[theme], accent };
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = name === 'mobileCode' ? 16 : 8;
   let last = -1;
-  const update = (time) => {
+  const update = (time: number) => {
     const now = Math.floor(time * 20);
     if (now === last) return;
     last = now;

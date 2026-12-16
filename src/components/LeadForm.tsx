@@ -1,19 +1,42 @@
 'use client';
 
 import { useId, useState } from 'react';
+import type { ChangeEvent, FormEvent, ReactNode } from 'react';
 import { useSite, useText } from '@/lib/site';
 
-function Field({ label, name, as: Tag = 'input', children, ...rest }) {
+type FieldProps = {
+  label: string;
+  name: string;
+  as?: 'input' | 'select' | 'textarea';
+  children?: ReactNode;
+  autoComplete?: string;
+  maxLength?: number;
+  required?: boolean;
+  type?: string;
+  className?: string;
+  rows?: number;
+  placeholder?: string;
+  defaultValue?: string;
+  onChange?: (event: ChangeEvent<HTMLSelectElement>) => void;
+};
+
+function Field({ label, name, as = 'input', children, ...rest }: FieldProps) {
   const id = useId();
+  const field = as === 'select'
+    ? <select id={id} name={name} className={rest.className} defaultValue={rest.defaultValue} onChange={rest.onChange} required={rest.required}>{children}</select>
+    : as === 'textarea'
+      ? <textarea id={id} name={name} rows={rest.rows} maxLength={rest.maxLength} placeholder={rest.placeholder} required={rest.required} />
+      : <input id={id} name={name} autoComplete={rest.autoComplete} maxLength={rest.maxLength} required={rest.required} type={rest.type} />;
+
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <Tag id={id} name={name} {...rest}>{children}</Tag>
+      {field}
     </div>
   );
 }
 
-export default function LeadForm({ service }) {
+export default function LeadForm({ service }: { service: string }) {
   const t = useText();
   const { services } = useSite();
   const [opened, setOpened] = useState(false);
@@ -21,13 +44,22 @@ export default function LeadForm({ service }) {
   const options = [t('nav.consultation'), ...services.map((s) => s.title), t('form.service_general')];
   const email = t('settings.email');
 
-  function submit(e) {
+  function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const v = Object.fromEntries(new FormData(e.currentTarget));
-    const lines = [v.message, '', `Name: ${v.name}`, `Email: ${v.email}`];
-    if (v.phone) lines.push(`Phone: ${v.phone}`);
+    const data = new FormData(e.currentTarget);
+    const value = (name: string) => {
+      const entry = data.get(name);
+      return typeof entry === 'string' ? entry : '';
+    };
+    const message = value('message');
+    const name = value('name');
+    const emailAddress = value('email');
+    const phone = value('phone');
+    const selectedService = value('service');
+    const lines = [message, '', `Name: ${name}`, `Email: ${emailAddress}`];
+    if (phone) lines.push(`Phone: ${phone}`);
     const body = lines.join('\n').replace(/\r?\n/g, '\r\n');
-    window.location.href = `mailto:${email}?subject=${encodeURIComponent(`${v.service}: ${v.name}`)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(`${selectedService}: ${name}`)}&body=${encodeURIComponent(body)}`;
     setOpened(true);
   }
 
