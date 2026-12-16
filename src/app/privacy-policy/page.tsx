@@ -16,7 +16,7 @@ export default function PrivacyPolicy() {
   >
     <section>
       <h2>Who this policy covers</h2>
-      <p>This policy applies to the website operated by Abtel Cloud Services (ACS) at abtelcloudservices.com and to information you provide when you contact us through this website. It does not describe the privacy practices of third-party websites, email providers, or messaging services mentioned on our pages.</p>
+      <p>This policy applies to the website operated by Abtel Cloud Services (ACS) at abtelservice.vercel.app and to information you provide when you contact us through this website. It does not describe the privacy practices of third-party websites, email providers, or messaging services mentioned on our pages.</p>
     </section>
     <section>
       <h2>Information you choose to provide</h2>

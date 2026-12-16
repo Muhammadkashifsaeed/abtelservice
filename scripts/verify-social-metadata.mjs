@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const outputDirectory = path.resolve('out');
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://abtelcloudservices.com').replace(/\/+$/, '');
+const siteUrl = 'https://abtelservice.vercel.app';
 const requiredKeys = [
   'og:title',
   'og:description',
