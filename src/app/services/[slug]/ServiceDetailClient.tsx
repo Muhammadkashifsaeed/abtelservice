@@ -7,7 +7,7 @@ import type { PointerEvent as ReactPointerEvent } from 'react';
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react';
 import { Check, CodeXml, Target } from 'lucide-react';
 import { ArrowLink, Divider } from '@/components/ui';
-import LeadForm from '@/components/LeadForm';
+import DigiStartupForm from '@/components/DigiStartupForm';
 import { DeliveryStepper, FaqAccordion, ScopeSwitcher } from './ServiceInteractiveSections';
 import { ApiServicesSection, DesignServicesSection, EcommerceServicesSection, MarketplaceServicesSection, MobileServicesSection, WebServicesSection } from './ServiceOfferingsSection';
 import { serviceExperience } from './service-experience';
@@ -109,7 +109,7 @@ export default function ServiceDetailClient({ service, others }: { service: Serv
       <FaqAccordion faqs={s.faqs} />
     </section>}
 
-    <section className="service-contact dark" data-theme="dark" id="start"><div className="service-contact-heading"><h2>Let’s make the<br/>next move count.</h2><p>Tell us what you’re working on. We’ll help clarify the right scope and next steps.</p></div><LeadForm service={s.title} /></section>
+    <section className="service-contact dark" data-theme="dark" id="start"><div className="service-contact-heading"><h2>Let’s make the<br/>next move count.</h2><p>Tell us what you’re working on. We’ll help clarify the right scope and next steps.</p></div><DigiStartupForm formId="wvYspF8AZAmrG8RIU9sB" formName="Services | ACS" height={489} /></section>
 
     {others.length > 0 && <section className="service-more" data-theme="light"><div><h2>Connected expertise.</h2></div><div className="service-more-links">{others.slice(0, 4).map(o => <ArrowLink key={o.id} to={`/services/${o.slug}`} href="" label="" direction="right">{o.title}</ArrowLink>)}</div></section>}
   </div>;
