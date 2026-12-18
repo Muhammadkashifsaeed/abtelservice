@@ -4,7 +4,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import type { ReactNode } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowUpRight, Check, ChevronDown, ClipboardCheck, FileCheck2, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, ClipboardCheck, FileCheck2, Minus, Plus, ShieldCheck } from 'lucide-react';
 import { Divider } from '@/components/ui';
 import { infrastructureServices } from './infrastructure-services';
 import type { InfrastructureService } from './infrastructure-services';
@@ -86,7 +86,6 @@ export default function InfrastructureServicePage({ service }: { service: Infras
           </div>
         </div>
         <div className="infra-service-hero-art" aria-hidden="true">
-          <div className="infra-service-art-label"><span>{service.scene.replace(/-/g, ' ')}</span><i /></div>
           <JourneyModelScene scene={service.scene} />
         </div>
         <div className="infra-service-hero-footer">
@@ -223,7 +222,13 @@ export default function InfrastructureServicePage({ service }: { service: Infras
         <div className="infra-faq-list">
           {service.faqs.map((faq) => (
             <details key={faq.question}>
-              <summary>{faq.question}<ChevronDown size={18} aria-hidden="true" /></summary>
+              <summary>
+                <span>{faq.question}</span>
+                <span className="infra-faq-toggle" aria-hidden="true">
+                  <Plus className="infra-faq-toggle-plus" size={17} strokeWidth={1.7} />
+                  <Minus className="infra-faq-toggle-minus" size={17} strokeWidth={1.7} />
+                </span>
+              </summary>
               <p>{faq.answer}</p>
             </details>
           ))}

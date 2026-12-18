@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { ArrowUpRight, CheckCircle2, Info } from 'lucide-react';
 import ProjectInquiryForm from '@/components/ProjectInquiryForm';
 import siteData from '@/lib/site.json';
+import { whatsappLink } from '@/lib/utils';
+
+const whatsapp = whatsappLink(siteData.content);
 
 export default function ConsultationClient() {
   return (
@@ -21,7 +24,7 @@ export default function ConsultationClient() {
           <span className="phase8-eyebrow-light">PROJECT INTAKE</span>
           <h2>Help us understand the work package.</h2>
           <p>Use the form to describe objectives, constraints, deliverables and timing. Specific scope, availability, service coverage and responsibilities are confirmed during project review.</p>
-          <div className="phase8-project-notes"><article><span>01</span><div><h3>Share only what is needed</h3><p>Use a city or region. Do not submit passwords, credentials, network diagrams, access instructions or restricted facility identifiers.</p></div></article><article><span>02</span><div><h3>Engagement is subject to review</h3><p>Recurring managed operations require management approval and confirmed delivery capacity.</p></div></article><article><span>03</span><div><h3>Prefer a direct contact?</h3><p><a href={`mailto:${siteData.content['settings.email']}`}>{siteData.content['settings.email']}</a><br /><a href={`tel:${siteData.content['settings.phone'].replace(/[^+\d]/g, '')}`}>{siteData.content['settings.phone']}</a></p></div></article></div>
+          <div className="phase8-project-notes"><article><span>01</span><div><h3>Share only what is needed</h3><p>Use a city or region. Do not submit passwords, credentials, network diagrams, access instructions or restricted facility identifiers.</p></div></article><article><span>02</span><div><h3>Engagement is subject to review</h3><p>Recurring managed operations require management approval and confirmed delivery capacity.</p></div></article><article><span>03</span><div><h3>Prefer a direct contact?</h3><p><a href={`mailto:${siteData.content['settings.email']}`}>{siteData.content['settings.email']}</a>{whatsapp && <><br /><a href={whatsapp} target="_blank" rel="noreferrer">Message ACS on WhatsApp</a></>}</p></div></article></div>
           <Link className="phase8-policy-link" href="/privacy-policy">Review the Privacy Policy <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </aside>
         <div className="phase8-project-form-card" id="project-inquiry-form">

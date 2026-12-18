@@ -28,21 +28,24 @@ export default function Hero() {
   const t = useText();
   return (
     <section className="hero dark" data-theme="dark">
-      <Scene><HeroScene accent={t('settings.accent')} /></Scene>
-      <div className="hero-shade" />
-      <div className="hero-row">
-        <p className="hero-brand">{t('settings.brand')}</p>
-        <h1>{t('home.hero.title')}</h1>
+      <div className="hero-stage">
+        <div className="hero-fallback" aria-hidden="true" />
+        <Scene><HeroScene accent={t('settings.accent')} /></Scene>
+        <div className="hero-shade" />
+        <div className="hero-row">
+          <p className="hero-brand">{t('settings.brand')}</p>
+          <h1>{t('home.hero.title')}</h1>
+        </div>
+        <div className="hero-foot">
+          <h2>{t('home.hero.eyebrow')}</h2>
+          <p>{t('home.hero.text')}</p>
+        </div>
+        <a className="hero-more" href="#statement" aria-label="Scroll to learn about ACS">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M10 2.5v14m-5-5 5 5 5-5" />
+          </svg>
+        </a>
       </div>
-      <div className="hero-foot">
-        <h2>{t('home.hero.eyebrow')}</h2>
-        <p>{t('home.hero.text')}</p>
-      </div>
-      <a className="hero-more" href="#statement" aria-label="Scroll to learn about ACS">
-        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M10 2.5v14m-5-5 5 5 5-5" />
-        </svg>
-      </a>
     </section>
   );
 }

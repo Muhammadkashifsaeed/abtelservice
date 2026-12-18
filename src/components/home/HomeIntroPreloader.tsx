@@ -8,13 +8,14 @@ function nextPaint(): Promise<void> {
 }
 
 export default function HomeIntroPreloader() {
-  const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState<'visible' | 'exiting' | 'finished'>('visible');
 
   useEffect(() => {
     const root = document.documentElement;
     if (root.getAttribute('data-acs-home-intro') !== 'pending') return;
 
+    const startedAt = performance.now();
+    const minimumVisibleMs = 1800;
     let cancelled = false;
     let didFinish = false;
     let exitTimer: number | undefined;
@@ -39,17 +40,17 @@ export default function HomeIntroPreloader() {
     void (async () => {
       await pageLoaded;
       if (cancelled || didFinish) return;
-      setProgress(45);
 
       await (document.fonts?.ready ?? Promise.resolve());
       if (cancelled || didFinish) return;
-      setProgress(78);
 
       await nextPaint();
       if (cancelled || didFinish) return;
-      setProgress(100);
       window.clearTimeout(failSafe);
-      await new Promise((resolve) => window.setTimeout(resolve, 400));
+      const remainingTime = Math.max(0, minimumVisibleMs - (performance.now() - startedAt));
+      if (remainingTime > 0) {
+        await new Promise((resolve) => window.setTimeout(resolve, remainingTime));
+      }
       if (cancelled || didFinish) return;
       finish();
     })();
@@ -73,17 +74,7 @@ export default function HomeIntroPreloader() {
       aria-atomic="true"
     >
       <div className="acs-home-intro__content">
-        <Image className="acs-home-intro__favicon" src="/favicon.svg" width={100} height={100} alt="" priority />
-        <div
-          className="acs-home-intro__track"
-          role="progressbar"
-          aria-label="Homepage readiness"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={progress}
-        >
-          <span style={{ transform: `scaleX(${progress / 100})` }} />
-        </div>
+        <Image className="acs-home-intro__favicon" src="/uploads/favinsocnss.svg" width={1448} height={1086} alt="" priority />
       </div>
     </div>
   );

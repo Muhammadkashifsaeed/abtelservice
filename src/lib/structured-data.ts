@@ -25,7 +25,7 @@ export function getOrganizationSchema() {
     '@id': `${siteUrl}/#organization`,
     name: fullBrand,
     url: siteUrl,
-    logo: absoluteUrl('/uploads/acs-logo-light.svg'),
+    logo: absoluteUrl('/uploads/black_acs_cloud_services_logo.png'),
     sameAs: socialProfiles,
     contactPoint: {
       '@type': 'ContactPoint',
@@ -107,7 +107,7 @@ export function getArticleSchema({ title, description, url, image, authorName, d
       '@id': `${siteUrl}/#organization`,
       logo: {
         '@type': 'ImageObject',
-        url: absoluteUrl('/uploads/acs-logo-light.svg'),
+        url: absoluteUrl('/uploads/black_acs_cloud_services_logo.png'),
       },
     },
     datePublished,

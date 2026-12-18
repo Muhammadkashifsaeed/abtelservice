@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react';
 import siteData from '@/lib/site.json';
 import ContactInquiryForm from '@/components/ContactInquiryForm';
 import { whatsappLink } from '@/lib/utils';
@@ -20,7 +20,6 @@ export default function ContactClient() {
           <Link className="button" href="/consultation">Discuss a Project <ArrowUpRight size={17} aria-hidden="true" /></Link>
           <div className="phase8-contact-methods" aria-label="Verified ACS contact details">
             <a href={`mailto:${details['settings.email']}`}><Mail size={17} aria-hidden="true" /><span><small>BUSINESS EMAIL</small>{details['settings.email']}</span></a>
-            <a href={`tel:${details['settings.phone'].replace(/[^+\d]/g, '')}`}><Phone size={17} aria-hidden="true" /><span><small>PHONE</small>{details['settings.phone']}</span></a>
             {whatsapp && <a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle size={17} aria-hidden="true" /><span><small>WHATSAPP</small>Message ACS</span></a>}
             <div><MapPin size={17} aria-hidden="true" /><span><small>OFFICE LOCATION</small>{details['settings.address']}</span></div>
           </div>
