@@ -246,7 +246,7 @@
         "Tailwind CSS"
       ],
       "cta_label": "Transform Your Website",
-      "image": "/images/services/web-development.svg",
+      "image": "",
       "gallery": [
         {
           "src": "/uploads/web-g1.webp",
@@ -327,7 +327,7 @@
         "Firebase"
       ],
       "cta_label": "Launch Your App",
-      "image": "/images/services/mobile-app-development.svg",
+      "image": "",
       "gallery": [
         {
           "src": "/uploads/app-g1.webp",
@@ -428,7 +428,7 @@
       ],
       "meta_title": "Digital Marketing Services in San Antonio | ACS",
       "meta_description": "Data-driven digital marketing combining SEO, paid campaigns, content, and conversion analytics with transparent performance reporting.",
-      "image": "/images/services/digital-marketing.svg",
+      "image": "",
       "gallery": [
         {
           "src": "/uploads/marketing-g1.jpg",
@@ -485,7 +485,7 @@
         "REST APIs"
       ],
       "cta_label": "Launch My Shopify Store",
-      "image": "/images/services/digital-commerce.svg",
+      "image": "",
       "gallery": [
         {
           "src": "/uploads/shopify-g1.webp",
@@ -564,7 +564,7 @@
         "WCAG guidance"
       ],
       "cta_label": "Design My Product",
-      "image": "/images/services/ui-ux-design.svg",
+      "image": "",
       "gallery": [
         {
           "src": "/uploads/ui-ux-g1.jpg",
@@ -667,7 +667,7 @@
       ],
       "meta_title": "API Integration Services in San Antonio | ACS",
       "meta_description": "Connect REST APIs, webhooks, CRMs, payment platforms, and business systems with reliable data flows and monitoring.",
-      "image": "/images/services/api-integrations.svg",
+      "image": "",
       "gallery": [
         {
           "src": "/uploads/api-g1.jpg",
