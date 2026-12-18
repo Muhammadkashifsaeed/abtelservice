@@ -12,6 +12,7 @@ import Customers from '@/components/home/Customers';
 import JsonLd from '@/components/JsonLd';
 import { getLocalBusinessSchema, getBreadcrumbSchema } from '@/lib/structured-data';
 import { getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
+import HomeIntroPreloader from '@/components/home/HomeIntroPreloader';
 
 const siteUrl = getSiteUrl();
 
@@ -37,6 +38,7 @@ export default function Home() {
     <>
       <JsonLd data={getLocalBusinessSchema()} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }])} />
+      <HomeIntroPreloader />
       <Hero />
       <Statement />
       <WhoWeSupport />

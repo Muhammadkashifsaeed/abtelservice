@@ -13,7 +13,7 @@ const COLS = 300;
 const ROWS = 170;
 
 /** A landscape of data points. One pin rises per phase of the process, joined by a climbing growth line. */
-export default function TerrainScene({ phases, accent, sectionRef }: { phases: ReadonlyArray<{ title: string; text: string }>; accent: string; sectionRef: RefObject<HTMLElement | null> }) {
+export default function TerrainScene({ phases, accent, sectionRef }: { phases: ReadonlyArray<{ title: string; text: string; sceneLabel?: string }>; accent: string; sectionRef: RefObject<HTMLElement | null> }) {
   const container = useRef<HTMLDivElement | null>(null);
   const labels = useRef<Array<HTMLSpanElement | null>>([]);
 
@@ -77,7 +77,10 @@ export default function TerrainScene({ phases, accent, sectionRef }: { phases: R
       scene,
       camera,
       resize(w, h) {
-        spread = Math.min((w / h) * 14, 24) * (w < h ? 0.7 : 1);
+        const desktop = w >= 900;
+        spread = desktop
+          ? Math.min((w / h) * 16, 28)
+          : Math.min((w / h) * 14, 24) * (w < h ? 0.7 : 1);
         const scaleUniform = material.uniforms?.scale;
         if (scaleUniform) scaleUniform.value = h * Math.min(devicePixelRatio, 1.75);
       },
@@ -85,10 +88,14 @@ export default function TerrainScene({ phases, accent, sectionRef }: { phases: R
         const sectionElement = sectionRef.current;
         if (!sectionElement) return;
         const progress = sectionProgress(sectionElement);
+        const activeLabel = Math.round(progress * Math.max(phases.length - 1, 0));
+        const desktop = el.clientWidth >= 900;
+        const cameraOffsetX = desktop ? -3 : 0;
+        const cameraOffsetY = desktop ? 4 : 0;
         const timeUniform = material.uniforms?.time;
         if (timeUniform) timeUniform.value = time;
-        camera.position.set(0, 8.5 + progress * 3, 34 - progress * 5);
-        camera.lookAt(0, 3.5 - progress, -8);
+        camera.position.set(cameraOffsetX, 8.5 + progress * 3 + cameraOffsetY, 34 - progress * 5);
+        camera.lookAt(cameraOffsetX, 3.5 - progress + cameraOffsetY, -8);
         camera.updateMatrixWorld();
         pins.forEach((pin, i) => {
           const k = phases.length > 1 ? i / (phases.length - 1) : 0.5;
@@ -114,7 +121,8 @@ export default function TerrainScene({ phases, accent, sectionRef }: { phases: R
             line.quaternion.setFromUnitVectors(up, step.normalize());
             line.visible = grown > 0;
           }
-          if (labels.current[i]) placeLabel(labels.current[i], top, camera, el, grown > 0.5);
+          const showLabel = desktop ? grown > 0.35 : i === activeLabel && grown > 0.35;
+          if (labels.current[i]) placeLabel(labels.current[i], top, camera, el, showLabel);
         });
       },
     };
@@ -123,7 +131,7 @@ export default function TerrainScene({ phases, accent, sectionRef }: { phases: R
   return (
     <div ref={container} className="scene" aria-hidden="true">
       {phases.map((p, i) => (
-        <span key={i} className="scene-label is-solid" ref={(el) => { labels.current[i] = el; }}><span>{p.title}</span></span>
+        <span key={i} className="scene-label is-solid" ref={(el) => { labels.current[i] = el; }}><span>{p.sceneLabel ?? p.title}</span></span>
       ))}
     </div>
   );

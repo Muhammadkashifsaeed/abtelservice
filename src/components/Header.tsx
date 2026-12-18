@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useSite, useText } from '@/lib/site';
 import type { ContentKey } from '@/lib/site';
 import { whatsappLink } from '@/lib/utils';
+import { capabilities } from '@/components/home/home-content';
 
 export const navLinks = [
   ['/', 'nav.home'], ['/services', 'nav.services'], ['/work', 'nav.work'],
@@ -113,6 +114,16 @@ export default function Header() {
             {navLinks.map(([to, key]) => {
               const active = isNavigationLinkActive(pathname, to);
               return <Link key={to} href={to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={close}>{t(key)}</Link>;
+            })}
+          </nav>
+          <nav className="menu-services" aria-label="Infrastructure services">
+            {capabilities.map((capability) => {
+              const active = isNavigationLinkActive(pathname, capability.href);
+              return (
+                <Link key={capability.href} href={capability.href} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={close}>
+                  {capability.title}
+                </Link>
+              );
             })}
           </nav>
           <div className="menu-contact">

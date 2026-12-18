@@ -92,7 +92,8 @@ export const audiences = [
 
 export const deliveryStages = [
   {
-    title: 'Plan & Coordinate',
+    title: 'Plan Coordination',
+    sceneLabel: 'Plan',
     text: 'Align scope, stakeholders, readiness checks and deployment schedules before work begins.',
     deliverables: 'Readiness checklists · Deployment schedules',
   },

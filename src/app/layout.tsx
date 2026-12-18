@@ -6,6 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import type { ReactNode } from 'react';
 import { getOrganizationSchema, getWebsiteSchema } from '@/lib/structured-data';
 import { getSiteUrl, isProductionDeployment } from '@/lib/seo';
+import Script from 'next/script';
 
 const siteUrl = getSiteUrl();
 
@@ -42,11 +43,21 @@ export const metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#3E9ACF" />
         <JsonLd data={getOrganizationSchema()} />
         <JsonLd data={getWebsiteSchema()} />
+        <Script id="acs-home-intro-boot" strategy="beforeInteractive">
+          {`try {
+            if (location.pathname === '/' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+              document.documentElement.setAttribute('data-acs-home-intro', 'pending');
+              window.setTimeout(() => {
+                document.documentElement.removeAttribute('data-acs-home-intro');
+              }, 6000);
+            }
+          } catch {}`}
+        </Script>
       </head>
       <body suppressHydrationWarning>
         <RootLayoutClient>{children}</RootLayoutClient>
