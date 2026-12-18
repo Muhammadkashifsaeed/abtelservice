@@ -149,7 +149,7 @@ html { scrollbar-color: var(--accent) var(--paper); scrollbar-width: thin; }
 .menu .button { align-self: end; }
 
 /* ---- Home: hero ---- */
-.hero { position: relative; height: calc(max(100svh, 600px) + 65svh); min-height: 0; }
+.hero { position: relative; height: calc(max(100svh, 600px) + 110svh); min-height: 0; }
 .hero-stage { position: sticky; top: 0; height: max(100svh, 600px); overflow: hidden; isolation: isolate; background: #080b10; }
 .hero-fallback { position: absolute; inset: 0; background: radial-gradient(ellipse at 72% 45%, rgb(32 105 149 / .3), transparent 34%), linear-gradient(90deg, #070a10 0%, #0a1119 52%, #101a25 100%); }
 .hero-fallback::after { position: absolute; inset: 0; content: ''; opacity: .32; background: repeating-linear-gradient(90deg, transparent 0 8.4%, rgb(90 143 179 / .24) 8.5% 8.62%, transparent 8.72% 16.8%), repeating-linear-gradient(0deg, transparent 0 8.2%, rgb(102 152 185 / .18) 8.3% 8.42%, transparent 8.52% 16.4%); mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 100%); }
@@ -179,7 +179,7 @@ html { scrollbar-color: var(--accent) var(--paper); scrollbar-width: thin; }
 .statement-text .is-lit { color: #fff; }
 
 /* ---- Home: services journey ---- */
-.journey { position: relative; height: calc(var(--steps) * 110vh); background: var(--paper); }
+.journey { position: relative; height: calc(var(--steps) * 110svh); background: var(--paper); }
 .journey-stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
 .scene-label { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 0.4s; pointer-events: none; }
 .scene-label span { position: absolute; left: 0; bottom: 0; margin-bottom: 14px; padding: 6px 9px; border-left: 2px solid var(--accent); background: rgb(255 255 255 / 0.94); font-size: 14px; font-weight: 550; line-height: 1; white-space: nowrap; }
@@ -1238,7 +1238,7 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
 }
 
 @media (max-width: 600px) {
-  .hero { height: calc(max(100svh, 680px) + 48svh); min-height: 0; }
+  .hero { height: calc(max(100svh, 680px) + 82svh); min-height: 0; }
   .hero-stage { height: max(100svh, 680px); }
   .hero-row { top: 31%; }
   .hero h1 { max-width: 11ch; font-size: clamp(42px, 11vw, 62px); }
@@ -1695,6 +1695,8 @@ body:has(.whatsapp) .journey-nav { right: calc(var(--gutter) + 76px); }
 @media (max-width: 700px) {
   .page-hero h1 { max-width: 18ch; font-size: clamp(34px, 8.5vw, 58px); }
   .statement-text { max-width: 24ch; font-size: clamp(28px, 7.4vw, 44px); }
+  .journey-text li { transition: opacity .34s ease, visibility 0s .34s; }
+  .journey-text .is-active { transition: opacity .48s cubic-bezier(.2, .7, .1, 1); }
   .journey-text h2 { max-width: 13ch; font-size: clamp(34px, 9vw, 56px); }
   .journey-nav button { width: 32px; height: 44px; padding: 20px 0; }
   .journey-nav [aria-current] { width: 42px; }
@@ -2485,12 +2487,6 @@ main :is(
 /* ---- ACS infrastructure service details ---- */
 .infra-service-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); align-items: center; min-height: min(790px, 96svh); padding: 142px var(--gutter) 92px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 78% 48%, rgb(62 154 207 / .16), transparent 40%), linear-gradient(120deg, #101012 0%, #111518 62%, #0a141a 100%); }
 .infra-service-hero::before { position: absolute; z-index: -1; inset: 0; content: ''; opacity: .18; background-image: linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px); background-size: 58px 58px; mask-image: linear-gradient(90deg, #000, transparent 95%); }
-.infra-breadcrumb { position: absolute; top: 104px; right: var(--gutter); left: var(--gutter); z-index: 2; color: #a8b0b5; font-size: 11px; }
-.infra-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
-.infra-breadcrumb li:not(:last-child)::after { margin-left: 9px; color: #69757b; content: '/'; }
-.infra-breadcrumb a { transition: color .2s; }
-.infra-breadcrumb a:hover { color: #8bd9ff; }
-.infra-breadcrumb [aria-current="page"] { max-width: min(42vw, 390px); overflow: hidden; color: #f2f4f5; text-overflow: ellipsis; white-space: nowrap; }
 .infra-service-hero-copy { position: relative; z-index: 2; max-width: 740px; }
 .infra-service-hero-copy .eyebrow, .infra-service-page .eyebrow { color: #83c9ec; font-size: 11px; font-weight: 650; letter-spacing: .15em; text-transform: uppercase; }
 .infra-service-hero-copy h1 { max-width: 11ch; margin: 22px 0; font-size: clamp(52px, 6vw, 88px); font-weight: 520; line-height: .96; letter-spacing: -.065em; }
@@ -2606,7 +2602,6 @@ main :is(
 }
 @media (max-width: 720px) {
   .infra-service-hero { grid-template-columns: 1fr; align-content: start; gap: 30px; min-height: 0; padding-top: 132px; padding-bottom: 82px; }
-  .infra-breadcrumb { top: 94px; }
   .infra-service-hero-copy h1 { max-width: 12ch; font-size: clamp(48px, 10vw, 72px); }
   .infra-service-hero-art { height: min(72vw, 420px); min-height: 280px; }
   .infra-service-hero-footer { bottom: 20px; font-size: 8px; }
@@ -2621,7 +2616,6 @@ main :is(
 }
 @media (max-width: 560px) {
   .infra-service-hero { padding-top: 126px; }
-  .infra-breadcrumb { top: 90px; font-size: 10px; }
   .infra-service-hero-copy h1 { max-width: 11ch; font-size: clamp(43px, 11vw, 61px); }
   .infra-service-hero-actions { align-items: flex-start; flex-direction: column; }
   .infra-scope-grid, .infra-output-columns, .infra-quality-list, .infra-related ul { grid-template-columns: 1fr; }
@@ -2631,7 +2625,7 @@ main :is(
   .infra-service-hero-footer { gap: 8px; font-size: 7px; letter-spacing: .08em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .infra-breadcrumb a, .infra-back-link, .infra-faq-toggle, .infra-faq-toggle svg, .infra-related-overview, .infra-related li a { transition: none; }
+  .infra-back-link, .infra-faq-toggle, .infra-faq-toggle svg, .infra-related-overview, .infra-related li a { transition: none; }
   .infra-faq-list details[open] > p { animation: none; }
 }
 

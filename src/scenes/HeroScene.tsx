@@ -88,6 +88,7 @@ export default function HeroScene({ accent }: { accent: string }) {
     let handleIndex = 0;
     let blueLedIndex = 0;
     let softLedIndex = 0;
+    const blueLedPhases: number[] = [];
 
     for (const side of [-1, 1]) {
       for (let depth = 0; depth < rackDepth; depth++) {
@@ -114,6 +115,7 @@ export default function HeroScene({ accent }: { accent: string }) {
           }
           if (row % 2 === 0) {
             place(blueLeds, blueLedIndex++, 0.46, y, 1.058);
+            blueLedPhases.push(depth * 0.58 + row * 0.83 + (side < 0 ? 0 : Math.PI));
             place(softLeds, softLedIndex++, 0.53, y, 1.058);
           }
         }
@@ -124,6 +126,7 @@ export default function HeroScene({ accent }: { accent: string }) {
       mesh.instanceMatrix.needsUpdate = true;
       scene.add(mesh);
     }
+    if (blueLeds.instanceColor) blueLeds.instanceColor.needsUpdate = true;
 
     const trayMaterial = new THREE.MeshStandardMaterial({ color: '#1a2632', metalness: 0.68, roughness: 0.34 });
     const trayRail = new THREE.BoxGeometry(0.055, 0.07, 76);
@@ -222,6 +225,7 @@ export default function HeroScene({ accent }: { accent: string }) {
     const scrollState = { progress: 0 };
     const signalPoint = new THREE.Vector3();
     const signalObject = new THREE.Object3D();
+    const ledColor = new THREE.Color();
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const hero = container.current?.closest<HTMLElement>('.hero');
     const heroStage = container.current?.closest<HTMLElement>('.hero-stage');
@@ -240,37 +244,42 @@ export default function HeroScene({ accent }: { accent: string }) {
         eased.y = reducedMotion ? 0 : damp(eased.y, pointer.y, 1.5, delta);
         const scrollRange = Math.max((hero?.offsetHeight ?? innerHeight) - (heroStage?.clientHeight ?? innerHeight), 1);
         const targetProgress = reducedMotion ? 0 : THREE.MathUtils.clamp((scrollY - heroStart) / scrollRange, 0, 1);
-        scrollState.progress = reducedMotion ? 0 : damp(scrollState.progress, targetProgress, 4.2, delta);
+        scrollState.progress = reducedMotion ? 0 : damp(scrollState.progress, targetProgress, 3.35, delta);
         const progress = scrollState.progress;
         const idleMotion = reducedMotion ? 0 : 1;
-        const aislePan = Math.sin(progress * Math.PI) * 0.16;
+        const aislePan = Math.sin(progress * Math.PI * 2) * 0.52;
 
         camera.position.set(
           eased.x * 0.42 + aislePan + Math.sin(time * 0.12) * 0.08 * idleMotion,
-          2.42 + eased.y * 0.1 + Math.sin(time * 0.16) * 0.025 * idleMotion,
-          14.2 - progress * 8.2 + Math.sin(time * 0.1) * 0.08 * idleMotion,
+          2.42 - progress * 0.18 + eased.y * 0.1 + Math.sin(time * 0.16) * 0.025 * idleMotion,
+          14.2 - progress * 15 + Math.sin(time * 0.1) * 0.08 * idleMotion,
         );
         camera.lookAt(
           eased.x * 0.16 + aislePan * 0.48 + Math.sin(time * 0.09) * 0.025 * idleMotion,
-          2.22 + Math.cos(time * 0.13) * 0.014 * idleMotion,
-          -7.8 - progress * 8.2,
+          2.22 - progress * 0.12 + Math.cos(time * 0.13) * 0.014 * idleMotion,
+          -7.8 - progress * 15,
         );
 
-        aisleGlow.position.set(Math.sin(time * 0.2) * 1.4, 3.15, 3 - progress * 17);
-        aisleGlow.intensity = 76 + progress * 30;
-        fill.position.set(-2.1, 2.1, -8 - progress * 8.2 + Math.cos(time * 0.16) * 2.6);
-        ledBlue.color.copy(blue).multiplyScalar(0.74 + 0.26 * (0.5 + 0.5 * Math.sin(time * 1.6)));
+        aisleGlow.position.set(Math.sin(time * 0.2) * 1.4, 3.15, 3 - progress * 22);
+        aisleGlow.intensity = 74 + progress * 44;
+        fill.position.set(-2.1, 2.1, -8 - progress * 15 + Math.cos(time * 0.16) * 2.6);
+        for (let index = 0; index < blueLedPhases.length; index++) {
+          const breathe = 0.32 + 0.68 * (0.5 + 0.5 * Math.sin(time * 1.55 - blueLedPhases[index] + progress * 3));
+          ledColor.copy(blue).multiplyScalar(breathe);
+          blueLeds.setColorAt(index, ledColor);
+        }
+        if (blueLeds.instanceColor) blueLeds.instanceColor.needsUpdate = true;
 
         const traceUniforms = traces.material.uniforms;
         if (traceUniforms.time) traceUniforms.time.value = time;
-        if (traceUniforms.speed) traceUniforms.speed.value = 3.2 + progress * 4.8;
+        if (traceUniforms.speed) traceUniforms.speed.value = 3.2 + progress * 7.2;
         if (traceUniforms.share) traceUniforms.share.value = 0.32 + progress * 0.68;
         if (traceUniforms.center?.value?.set) traceUniforms.center.value.set(0, 0, -progress * 15);
 
         for (let index = 0; index < pulseCount; index++) {
           const route = fiberRoutes[index % fiberRoutes.length];
           const lane = Math.floor(index / fiberRoutes.length);
-          const routeProgress = (time * (0.065 + progress * 0.13) + lane * 0.48 + (index % fiberRoutes.length) * 0.075) % 1;
+          const routeProgress = (time * (0.11 + progress * 0.26) + lane * 0.48 + (index % fiberRoutes.length) * 0.075) % 1;
           route.getPointAt(routeProgress, signalPoint);
           signalObject.position.copy(signalPoint);
           signalObject.scale.setScalar(0.72 + 0.28 * Math.sin(routeProgress * Math.PI));

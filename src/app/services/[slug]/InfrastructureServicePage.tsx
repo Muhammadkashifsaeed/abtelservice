@@ -55,13 +55,6 @@ export default function InfrastructureServicePage({ service }: { service: Infras
   return (
     <div className="infra-service-page" data-service={service.slug}>
       <section className="infra-service-hero dark" data-theme="dark" aria-labelledby="infra-service-title">
-        <nav className="infra-breadcrumb" aria-label="Breadcrumb">
-          <ol>
-            <li><Link href="/">Home</Link></li>
-            <li><Link href="/services">Capabilities</Link></li>
-            <li aria-current="page">{service.title}</li>
-          </ol>
-        </nav>
         <div className="infra-service-hero-copy">
           <p className="eyebrow">Capability {service.number} / 06</p>
           <motion.h1

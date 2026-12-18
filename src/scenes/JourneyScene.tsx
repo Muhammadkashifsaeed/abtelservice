@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { createModels } from './models';
 import { offsetPath, traceMesh } from './traces';
 import type { PathPoint } from './traces';
-import { damp, placeLabel, random, sectionProgress, useScene } from './useScene';
+import { damp, placeLabel, random, useScene } from './useScene';
 import type { SceneService } from './types';
 
 const GAP = 30;
@@ -71,6 +71,7 @@ export default function JourneyScene({ services, accent, sectionRef, onActive }:
   useScene(container, ({ renderer, container: el }) => {
     const count = services.length;
     const rnd = random(21);
+    let compact = el.clientWidth < 768;
     renderer.shadowMap.enabled = true;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(24, 1, 1, 200);
@@ -117,23 +118,27 @@ export default function JourneyScene({ services, accent, sectionRef, onActive }:
       camera,
       resize(w, h) {
         const wide = w >= 900;
-        const compact = w < 768;
+        compact = w < 768;
         // Keeps the model clear of the text: on the right on desktop, in the upper half on phones.
         distance = wide ? 46 : compact
           ? Math.min(40 + Math.max(h / w - 1, 0) * 18, 64)
           : Math.min(46 + (h / w - 1) * 22, 78);
-        sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048);
+        sun.shadow.mapSize.set(compact ? 512 : 2048, compact ? 512 : 2048);
         camera.setViewOffset(w, h, wide ? -w * 0.17 : 0, wide ? 0 : h * 0.2, w, h);
       },
       update(time, delta) {
         const sectionElement = sectionRef.current;
         if (!sectionElement || count === 0) return;
-        const raw = sectionProgress(sectionElement) * (count - 1);
+        const stageElement = el.closest<HTMLElement>('.journey-stage');
+        const sectionStart = sectionElement.getBoundingClientRect().top + scrollY;
+        const scrollRange = Math.max(sectionElement.offsetHeight - (stageElement?.clientHeight ?? innerHeight), 1);
+        const progress = THREE.MathUtils.clamp((scrollY - sectionStart) / scrollRange, 0, 1);
+        const raw = progress * (count - 1);
         const index = Math.min(Math.floor(raw), Math.max(count - 2, 0));
         const between = raw - index;
         // Rest at each station, then travel quickly through the middle.
         const target = index + THREE.MathUtils.smootherstep(between, 0.18, 0.82);
-        position = started ? damp(position, target, 5, delta) : target;
+        position = started ? damp(position, target, compact ? 7.2 : 5, delta) : target;
         started = true;
 
         const from = Math.max(Math.min(Math.floor(position), count - 1), 0);
