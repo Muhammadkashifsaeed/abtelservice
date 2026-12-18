@@ -2640,7 +2640,7 @@ html[data-acs-home-intro="pending"] .acs-home-intro { display: grid; place-items
   gap: 18px;
   width: min(180px, calc(100vw - var(--gutter) - var(--gutter)));
 }
-.acs-home-intro__favicon { display: block; width: 52px; height: 52px; object-fit: contain; }
+.acs-home-intro__favicon { display: block; width: 100px; height: 100px; object-fit: contain; filter: none; box-shadow: none; }
 .acs-home-intro__track {
   position: relative;
   width: 100%;
@@ -2649,11 +2649,11 @@ html[data-acs-home-intro="pending"] .acs-home-intro { display: grid; place-items
 }
 .acs-home-intro__track span {
   position: absolute;
-  top: -3px;
+  top: -2.8px;
   left: 0;
   display: block;
   width: 100%;
-  height: 8px;
+  height: 7.6px;
   background: #fff;
   box-shadow: 0 0 10px rgb(255 255 255 / 36%);
   transform-origin: left center;
@@ -2661,7 +2661,7 @@ html[data-acs-home-intro="pending"] .acs-home-intro { display: grid; place-items
 }
 @media (max-width: 600px) {
   .acs-home-intro__content { width: min(160px, calc(100vw - var(--gutter) - var(--gutter))); gap: 15px; }
-  .acs-home-intro__favicon { width: 44px; height: 44px; }
+  .acs-home-intro__favicon { width: 82px; height: 82px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .acs-home-intro, .acs-home-intro__track span { transition: none; }

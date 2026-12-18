@@ -73,7 +73,7 @@ export default function HomeIntroPreloader() {
       aria-atomic="true"
     >
       <div className="acs-home-intro__content">
-        <Image className="acs-home-intro__favicon" src="/uploads/acs-favicon-32.png" width={32} height={32} alt="" priority />
+        <Image className="acs-home-intro__favicon" src="/favicon.svg" width={100} height={100} alt="" priority />
         <div
           className="acs-home-intro__track"
           role="progressbar"
