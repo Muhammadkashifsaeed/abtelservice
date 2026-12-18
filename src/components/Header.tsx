@@ -12,6 +12,10 @@ export const navLinks = [
   ['/blog', 'nav.blog'], ['/about', 'nav.about'], ['/contact', 'nav.contact'],
 ] as const;
 
+export function isNavigationLinkActive(pathname: string, href: string): boolean {
+  return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+}
+
 const pageTitles = {
   '/': 'settings.brand_short',
   '/about': 'nav.about',
@@ -22,21 +26,15 @@ const pageTitles = {
   '/consultation': 'nav.consultation',
 } as const satisfies Record<string, ContentKey>;
 
-type PageTitleKey = (typeof pageTitles)[keyof typeof pageTitles] | 'nav.services' | 'nav.blog';
-
-function getPageTitle(pathname: string): PageTitleKey {
-  if (pathname.startsWith('/services/') && pathname !== '/services') {
-    return 'nav.services';
-  }
-  if (pathname.startsWith('/blog/') && pathname !== '/blog') {
-    return 'nav.blog';
-  }
+function getPageTitle(pathname: string): ContentKey {
+  if (pathname.startsWith('/services/')) return 'nav.services';
+  if (pathname.startsWith('/blog/')) return 'nav.blog';
   return pageTitles[pathname as keyof typeof pageTitles] || 'settings.brand_short';
 }
 
 export default function Header() {
   const t = useText();
-  const { content, services } = useSite();
+  const { content } = useSite();
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement | null>(null);
   const [open, setOpen] = useState(false);
@@ -77,8 +75,7 @@ export default function Header() {
 
   const brand = t('settings.brand');
   const whatsapp = whatsappLink(content);
-  const currentPageKey = getPageTitle(pathname);
-  const currentPageTitle = t(currentPageKey);
+  const currentPageTitle = String(t(getPageTitle(pathname)));
 
   return (
     <header className={`header on-${theme} ${pathname === '/' && !scrolled ? 'is-large' : ''} ${goingDown ? 'is-down' : ''}`}>
@@ -87,8 +84,16 @@ export default function Header() {
         <img className="logo-light" src={t('settings.logo')} alt="" />
       </Link>
       <button
-        className="menu-button" type="button" aria-haspopup="dialog" aria-expanded={open} aria-label="Open menu"
-        onClick={() => { dialog.current?.showModal(); setOpen(true); }}
+        className="menu-button" type="button" aria-haspopup="dialog" aria-expanded={open} aria-controls="site-navigation-menu"
+        aria-label={open ? 'Close navigation menu' : `Open menu, current page: ${currentPageTitle}`}
+        onClick={() => {
+          if (dialog.current?.open) {
+            close();
+            return;
+          }
+          dialog.current?.showModal();
+          setOpen(true);
+        }}
       >
         <span>{currentPageTitle}</span>
         <svg viewBox="0 0 22 12" width="22" height="12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
@@ -96,25 +101,25 @@ export default function Header() {
         </svg>
       </button>
 
-      <dialog ref={dialog} className="menu dark" aria-label="Menu" onClose={() => setOpen(false)} onClick={(e) => e.target === e.currentTarget && close()}>
+      <dialog id="site-navigation-menu" ref={dialog} className="menu dark" aria-label="Navigation menu" onClose={() => setOpen(false)} onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="menu-inner">
           <button className="menu-button" type="button" aria-label="Close menu" onClick={close}>
-            <span>{currentPageTitle}</span>
+            <span>Close</span>
             <svg viewBox="0 0 22 12" width="22" height="12" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
               <path d="m6 1 10 10M16 1 6 11" />
             </svg>
           </button>
-          <nav className="menu-main" aria-label="Main">
-            {navLinks.map(([to, key]) => <Link key={to} href={to} onClick={close}>{t(key)}</Link>)}
-          </nav>
-          <nav className="menu-services" aria-label={t('nav.services')}>
-            {services.map((s) => <Link key={s.id} href={`/services/${s.slug}`} onClick={close}>{s.short_title || s.title}</Link>)}
+          <nav className="menu-main" aria-label="Primary">
+            {navLinks.map(([to, key]) => {
+              const active = isNavigationLinkActive(pathname, to);
+              return <Link key={to} href={to} className={active ? 'active' : undefined} aria-current={active ? 'page' : undefined} onClick={close}>{t(key)}</Link>;
+            })}
           </nav>
           <div className="menu-contact">
             <a href={`mailto:${t('settings.email')}`}>{t('settings.email')}</a>
             {whatsapp && <a href={whatsapp} target="_blank" rel="noreferrer">{t('contact.label.whatsapp')}</a>}
           </div>
-          <Link className="button" href="/consultation" onClick={close}>{t('nav.consultation')}</Link>
+          <Link className="button" href="/consultation" aria-current={pathname === '/consultation' ? 'page' : undefined} onClick={close}>{t('nav.consultation')}</Link>
         </div>
       </dialog>
     </header>

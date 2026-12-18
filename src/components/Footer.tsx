@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useSite, useText } from '@/lib/site';
 import { whatsappLink } from '@/lib/utils';
-import { navLinks } from './Header';
+import { isNavigationLinkActive, navLinks } from './Header';
 import { ArrowLink, Divider } from './ui';
+import { capabilities } from './home/home-content';
 
-const socials = [['settings.instagram', 'Instagram'], ['settings.facebook', 'Facebook'], ['settings.linkedin', 'LinkedIn']] as const;
 const contactSocials = [['settings.facebook', 'Facebook'], ['settings.instagram', 'Instagram']] as const;
 
 function Wordmark({ text }: { text: string }) {
@@ -32,7 +32,7 @@ function Wordmark({ text }: { text: string }) {
 
 export default function Footer() {
   const t = useText();
-  const { content, services } = useSite();
+  const { content } = useSite();
   const pathname = usePathname();
   const whatsapp = whatsappLink(content);
   const hasForm = ['/contact', '/consultation'].includes(pathname) || pathname.startsWith('/services/');
@@ -112,10 +112,13 @@ export default function Footer() {
           </div>
         </div>
         <nav className="footer-main" aria-label="Footer">
-          {navLinks.map(([to, key]) => <Link key={to} href={to}>{t(key)}</Link>)}
+          {navLinks.map(([to, key]) => {
+            const active = isNavigationLinkActive(pathname, to);
+            return <Link key={to} href={to} aria-current={active ? 'page' : undefined}>{t(key)}</Link>;
+          })}
         </nav>
         <nav className="footer-services" aria-label={t('nav.services')}>
-          {services.map((s) => <Link key={s.id} href={`/services/${s.slug}`}>{s.title}</Link>)}
+          {capabilities.map((capability) => <Link key={capability.number} href={capability.href}>{capability.title}</Link>)}
         </nav>
       </div>
 

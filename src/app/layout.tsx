@@ -5,41 +5,23 @@ import RootLayoutClient from './RootLayoutClient';
 import JsonLd from '@/components/JsonLd';
 import type { ReactNode } from 'react';
 import { getOrganizationSchema, getWebsiteSchema } from '@/lib/structured-data';
-import { getSiteUrl } from '@/lib/seo';
+import { getSiteUrl, isProductionDeployment } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: 'IT Services & Website Development Company | ACS',
-    template: '%s | ACS',
-  },
-  description: 'Abtel Cloud Services builds high-converting websites, mobile apps, Shopify stores, AI tools, and SEO campaigns for growing businesses.',
-  keywords: [
-    'IT services',
-    'website development',
-    'web design',
-    'mobile app development',
-    'digital marketing',
-    'e-commerce development',
-    'UI/UX design',
-    'API integration',
-    'Shopify development',
-    'AI integration',
-    'SEO services',
-    'San Antonio web agency',
-    'ACS',
-  ],
+  title: { default: 'Data Center Infrastructure & DevOps | ACS', template: '%s | ACS' },
+  description: 'ACS supports data center deployment, network and infrastructure automation, technical validation, platform engineering and operational handoff.',
   authors: [{ name: 'Abtel Cloud Services', url: siteUrl }],
   creator: 'Abtel Cloud Services',
   publisher: 'Abtel Cloud Services',
   robots: {
-    index: true,
-    follow: true,
+    index: isProductionDeployment(),
+    follow: isProductionDeployment(),
     googleBot: {
-      index: true,
-      follow: true,
+      index: isProductionDeployment(),
+      follow: isProductionDeployment(),
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,

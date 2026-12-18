@@ -1,36 +1,34 @@
 import { Metadata } from 'next';
 import Hero from '@/components/home/Hero';
 import Statement from '@/components/home/Statement';
+import WhoWeSupport from '@/components/home/WhoWeSupport';
+import HomeCapabilities from '@/components/home/HomeCapabilities';
 import Journey from '@/components/home/Journey';
-import Build from '@/components/home/Build';
+import WhyACS from '@/components/home/WhyACS';
 import Process from '@/components/home/Process';
+import ProjectExperiencePreview from '@/components/home/ProjectExperiencePreview';
+import HomeProjectCTA from '@/components/home/HomeProjectCTA';
 import Customers from '@/components/home/Customers';
 import JsonLd from '@/components/JsonLd';
 import { getLocalBusinessSchema, getBreadcrumbSchema } from '@/lib/structured-data';
-import { getCanonicalUrl, getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
+import { getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
-const canonicalUrl = getCanonicalUrl('');
 
 export const metadata: Metadata = {
   ...getPageSocialMetadata({
-    title: 'IT Services & Website Development Company | ACS',
-    description: 'IT services and website development that turn visitors into clients. Custom websites, Shopify stores, mobile apps, AI, and SEO. Free consultation.',
+    title: 'Data Center Infrastructure & DevOps | ACS',
+    description: 'ACS supports data center deployment, network and infrastructure automation, technical validation and operational handoff for project teams.',
     pathname: '/',
   }),
   keywords: [
-    'IT services',
-    'website development',
-    'web design',
-    'mobile app development',
-    'digital marketing',
-    'e-commerce development',
-    'UI/UX design',
-    'API integration',
-    'Shopify development',
-    'AI integration',
-    'SEO services',
-    'San Antonio web agency',
+    'data center infrastructure',
+    'data center deployment',
+    'infrastructure automation',
+    'network automation',
+    'DevOps',
+    'technical validation',
+    'operational handoff',
   ],
 };
 
@@ -41,9 +39,13 @@ export default function Home() {
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }])} />
       <Hero />
       <Statement />
+      <WhoWeSupport />
+      <HomeCapabilities />
       <Journey />
-      <Build />
+      <WhyACS />
       <Process />
+      <ProjectExperiencePreview />
+      <HomeProjectCTA />
       <Customers />
     </>
   );

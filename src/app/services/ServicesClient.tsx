@@ -1,52 +1,203 @@
 'use client';
 
-import { useText } from '@/lib/site';
-import { Divider, ArrowLink } from '@/components/ui';
-import { motion, useReducedMotion } from 'motion/react';
-import Image from 'next/image';
 import Link from 'next/link';
-import siteData from '@/lib/site.json';
+import { Activity, ArrowDown, ArrowUpRight, Cable, Check, ClipboardCheck, CloudCog, Network, Workflow } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Divider } from '@/components/ui';
+import { capabilities } from '@/components/home/home-content';
 import ServicesHeroVisual from './ServicesHeroVisual';
 
+const capabilityIcons = {
+  deployment: Cable,
+  network: Network,
+  automation: Workflow,
+  platform: CloudCog,
+  observability: Activity,
+  validation: ClipboardCheck,
+} as const;
+
+const engagementModels = [
+  {
+    number: '01',
+    title: 'Defined Project Package',
+    text: 'A defined work package with agreed scope, deliverables, responsibilities and acceptance criteria.',
+  },
+  {
+    number: '02',
+    title: 'Time-and-Materials Support',
+    text: 'Project support aligned to agreed priorities, working arrangements and access requirements.',
+  },
+  {
+    number: '03',
+    title: 'Recurring Managed Operations',
+    text: 'A recurring operations model considered against management approval and confirmed delivery capacity.',
+  },
+] as const;
+
+const scopeItems = [
+  'Scope and expected outcomes',
+  'Assumptions and dependencies',
+  'Client responsibilities',
+  'Applicable tools and access requirements',
+  'Deliverables and acceptance criteria',
+  'Support and operational coverage, where applicable',
+] as const;
+
+const technicalContext = [
+  'Data center deployment',
+  'Network implementation',
+  'Infrastructure as code',
+  'CI/CD and platform environments',
+  'Monitoring and incident workflows',
+  'Inspection and test evidence',
+] as const;
+
 export default function ServicesClient() {
-  const t = useText();
-  const { services } = siteData;
   const reduceMotion = useReducedMotion();
-  const title = t('services.hero.title');
-  const text = t('services.hero.text');
-  const titleWords = title.split(' ');
-  const titleLines = [titleWords[0], titleWords.slice(1).join(' ')];
-  
+
   return (
-    <>
-      <section className="service-index-hero dark" data-theme="dark" aria-labelledby="service-index-title">
-        <div className="service-index-copy">
-          <motion.h1 id="service-index-title" initial={reduceMotion ? false : 'hidden'} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.075, delayChildren: reduceMotion ? 0 : 0.08 } } }}>
-            {titleLines.map((line, index) => <motion.span className="service-index-title-line" key={`${line}-${index}`} aria-hidden="true" variants={reduceMotion ? { hidden: { opacity: 0 }, visible: { opacity: 1 } } : { hidden: { opacity: 0, y: 28, filter: 'blur(8px)' }, visible: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.62, ease: [0.2, 0.7, 0.1, 1] } } }}>{line}</motion.span>)}
-            <span className="visually-hidden">{title}</span>
+    <div className="capabilities-page">
+      <section className="capabilities-hero dark" data-theme="dark" aria-labelledby="capabilities-title">
+        <div className="capabilities-hero-copy">
+          <p className="eyebrow">ACS / Capabilities</p>
+          <motion.h1
+            id="capabilities-title"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.2, 0.7, 0.1, 1] }}
+          >
+            Infrastructure Services for Every Stage of Delivery
           </motion.h1>
-          <motion.p className="lead" initial={reduceMotion ? false : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 0.5, duration: 0.55 }}>{text}</motion.p>
+          <motion.p
+            className="capabilities-hero-lead"
+            initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.12 }}
+          >
+            From deployment readiness and network implementation to automation, platform operations and technical turnover, engage ACS for a defined work package or an integrated scope.
+          </motion.p>
+          <div className="capabilities-hero-actions">
+            <Link className="button" href="/consultation">Discuss a Project <ArrowUpRight size={17} aria-hidden="true" /></Link>
+            <Link className="capabilities-text-link" href="#capability-list">Explore Capabilities <ArrowDown size={16} aria-hidden="true" /></Link>
+          </div>
         </div>
-        <ServicesHeroVisual />
-        <div className="service-index-meta"><a href="#service-list">Explore services <span aria-hidden="true">&#8595;</span></a></div>
+        <div className="capabilities-hero-art" aria-hidden="true">
+          <ServicesHeroVisual />
+        </div>
         <Divider at="72%" />
       </section>
-      <div className="service-list service-list-vip" data-theme="light" id="service-list">
-        {services.map((s, i) => (
-          <motion.article key={s.id} initial={reduceMotion ? false : { opacity: 0, y: 28 }} whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.55, delay: (i % 3) * 0.06 }}>
-            <Divider at="38%" />
-            <div className="service-head">
-              <h2><Link href={`/services/${s.slug}`} className="service-title-link">{s.title}</Link></h2>
-            </div>
-            {(s.listing_image || s.image) && <Link className="cover notch service-list-visual" href={`/services/${s.slug}`} aria-label={`View ${s.title} service details`}><Image src={s.listing_image || s.image} alt="" width={1600} height={900} sizes="(max-width: 820px) 100vw, 34vw" loading={i ? 'lazy' : 'eager'} /></Link>}
-            <div className="service-body">
-              {'intro' in s && typeof s.intro === 'string' && s.intro && <p>{s.intro}</p>}
-              <ul className="ticks">{s.outcomes.slice(0, 3).map((o) => <li key={o}>{o}</li>)}</ul>
-              <ArrowLink to={`/services/${s.slug}`} href="" label="" direction="right">{t('services.details')}</ArrowLink>
-            </div>
-          </motion.article>
-        ))}
-      </div>
-    </>
+
+      <section className="capabilities-overview" id="capability-list" aria-labelledby="capability-list-title">
+        <div className="capabilities-section-heading">
+          <div>
+            <p className="eyebrow">Six connected service pillars</p>
+            <h2 id="capability-list-title">Infrastructure delivery, from readiness to turnover.</h2>
+          </div>
+          <p>The outcome statements describe project objectives. Scope, deliverables and acceptance criteria are confirmed for each engagement.</p>
+        </div>
+
+        <ol className="capability-grid">
+          {capabilities.map((capability, index) => {
+            const Icon = capabilityIcons[capability.icon];
+
+            return (
+              <motion.li
+                key={capability.number}
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.45, delay: reduceMotion ? 0 : (index % 3) * 0.06 }}
+              >
+                <article className="capability-card" aria-labelledby={`capability-${capability.number}`}>
+                  <div className="capability-card-top">
+                    <span className="capability-number">{capability.number} <span>/ 06</span></span>
+                    <span className="capability-icon" aria-hidden="true"><Icon size={22} strokeWidth={1.55} /></span>
+                  </div>
+                  <h3 id={`capability-${capability.number}`}>{capability.title}</h3>
+                  <p className="capability-summary">{capability.summary}</p>
+
+                  <div className="capability-detail-block">
+                    <p className="capability-detail-label">Outcome focus</p>
+                    <ul className="capability-outcomes">
+                      {capability.outcomes.map((outcome) => <li key={outcome}><Check size={14} aria-hidden="true" />{outcome}</li>)}
+                    </ul>
+                  </div>
+
+                  <div className="capability-detail-block capability-deliverables-block">
+                    <p className="capability-detail-label">Selected deliverables</p>
+                    <ul className="capability-deliverables">
+                      {capability.deliverables.slice(0, 4).map((deliverable) => <li key={deliverable}>{deliverable}</li>)}
+                    </ul>
+                  </div>
+
+                  <Link className="capability-card-link" href={capability.href} aria-label={`Explore ${capability.title}`}>
+                    Explore Capability <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
+                </article>
+              </motion.li>
+            );
+          })}
+        </ol>
+
+        <div className="capabilities-technical-context">
+          <div>
+            <p className="eyebrow">Technical context</p>
+            <p>Specific tools, access and responsibilities are confirmed for each agreed scope.</p>
+          </div>
+          <ul aria-label="Technical work areas">
+            {technicalContext.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="capabilities-engagement dark" data-theme="dark" aria-labelledby="engagement-title">
+        <div className="capabilities-engagement-heading">
+          <div>
+            <p className="eyebrow">Engagement models</p>
+            <h2 id="engagement-title">A delivery model shaped around the work.</h2>
+          </div>
+          <p>Engagement options are subject to management approval and confirmed delivery capacity.</p>
+        </div>
+        <ol className="engagement-grid">
+          {engagementModels.map((model) => (
+            <li key={model.number}>
+              <Divider at="76%" />
+              <span className="engagement-number">{model.number}</span>
+              <h3>{model.title}</h3>
+              <p>{model.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="capabilities-scope" aria-labelledby="scope-title">
+        <div className="capabilities-scope-copy">
+          <p className="eyebrow">Scope and responsibilities</p>
+          <h2 id="scope-title">Clear expectations for every work package.</h2>
+          <p>Each engagement is defined around its individual project scope. The working plan establishes what is included, what each team owns and how completion will be reviewed.</p>
+        </div>
+        <ul className="scope-checklist">
+          {scopeItems.map((item, index) => (
+            <li key={item}>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <p>{item}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="capabilities-cta dark" data-theme="dark" aria-labelledby="capabilities-cta-title">
+        <div>
+          <p className="eyebrow">Start with the work to be done</p>
+          <h2 id="capabilities-cta-title">Discuss a defined infrastructure work package.</h2>
+        </div>
+        <p>Share the project context, delivery stage and support required. ACS can discuss a defined package or an integrated scope.</p>
+        <div className="capabilities-cta-actions">
+          <Link className="button" href="/consultation">Discuss a Project <ArrowUpRight size={17} aria-hidden="true" /></Link>
+          <Link className="capabilities-text-link" href="/contact">Contact ACS <ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <Divider at="72%" />
+      </section>
+    </div>
   );
 }

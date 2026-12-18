@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { useText } from '@/lib/site';
 import TerrainScene from '@/scenes/TerrainScene';
 import { Phases } from './Phases';
+import { deliveryStages } from './home-content';
 
 function Scene({ children }: { children: ReactNode }) {
   const [hasWebGL, setHasWebGL] = useState(false);
@@ -29,7 +30,7 @@ export default function Process() {
   const t = useText();
   const section = useRef<HTMLElement | null>(null);
   const wordmark = useRef<HTMLParagraphElement | null>(null);
-  const phases = t('home.process.phases');
+  const phases = deliveryStages;
   useEffect(() => {
     let frame = 0;
     const paint = () => {
@@ -57,15 +58,16 @@ export default function Process() {
     <>
       <section className="process" data-theme="light" ref={section}>
         <div className="process-stage">
-          <p className="process-word" ref={wordmark} aria-hidden="true">{t('home.process.wordmark')}</p>
+          <p className="process-word" ref={wordmark} aria-hidden="true">Infrastructure Lifecycle</p>
           <Scene><TerrainScene phases={phases} accent={t('settings.accent')} sectionRef={section} /></Scene>
           <div className="process-text">
-            <h2>{t('home.process.title')}</h2>
-            <p>{t('home.process.text')}</p>
+            <p className="eyebrow">Delivery lifecycle</p>
+            <h2>Plan. Deploy. Validate. Operate.</h2>
+            <p>Physical delivery and DevOps workflows connect through traceable records, approved changes and operational handoff. Each phase closes against agreed quality gates.</p>
           </div>
         </div>
       </section>
-      <Phases />
+      <Phases phases={phases} />
     </>
   );
 }

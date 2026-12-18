@@ -6,15 +6,17 @@ import { getCanonicalUrl, getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
 const canonicalUrl = getCanonicalUrl('/work');
+const title = 'Project Experience | Data Center Infrastructure & DevOps | ACS';
+const description = 'Learn how ACS defines project scope, responsibilities and evidence when presenting data center infrastructure experience.';
 
 export const metadata: Metadata = {
-  ...getPageSocialMetadata({ title: 'Our Work | Web, Mobile, Shopify & AI Case Studies', description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify storefronts, mobile apps, desktop software, AI tools, and SEO campaigns.', pathname: '/work' }),
+  ...getPageSocialMetadata({ title, description, pathname: '/work', image: '/og/work.jpg', keywords: ['data center project experience', 'infrastructure delivery', 'project scope', 'deployment evidence'] }),
 };
 
 export default function Work() {
   return (
     <>
-      <JsonLd data={getWebPageSchema({ title: 'Our Work | Web, Mobile, Shopify & AI Case Studies', description: 'Explore Abtel Cloud Services portfolio: custom websites, Shopify storefronts, mobile apps, desktop software, AI tools, and SEO campaigns.', url: canonicalUrl })} />
+      <JsonLd data={getWebPageSchema({ title, description, url: canonicalUrl })} />
       <JsonLd data={getBreadcrumbSchema([{ name: 'Home', url: siteUrl }, { name: 'Our Work', url: canonicalUrl }])} />
       <WorkClient />
     </>

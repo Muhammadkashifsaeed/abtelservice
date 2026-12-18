@@ -6,10 +6,10 @@ import { getCanonicalUrl, getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl();
 const canonicalUrl = getCanonicalUrl('/contact');
-const contactBusinessSchema = (({ telephone, ...business }) => business)(getLocalBusinessSchema());
+const contactBusinessSchema = getLocalBusinessSchema();
 
 export const metadata: Metadata = {
-  ...getPageSocialMetadata({ title: 'Contact Us | Free Consultation, San Antonio, TX', description: 'Contact ACS in San Antonio, TX by email or WhatsApp to discuss your website, app, e-commerce, or software project.', pathname: '/contact' }),
+  ...getPageSocialMetadata({ title: 'Contact ACS | Infrastructure Project Inquiries', description: 'Contact ACS about data center deployment, automation, validation, project schedules or operational handoff requirements.', pathname: '/contact', image: '/og/contact.jpg', keywords: ['contact ACS', 'data center project inquiry', 'infrastructure deployment', 'automation support'] }),
 };
 
 export default function Contact() {

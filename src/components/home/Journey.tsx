@@ -1,40 +1,30 @@
 'use client';
 
 import { Suspense, useRef, useState, useEffect } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { CSSProperties } from 'react';
 import { ArrowLink } from '@/components/ui';
-import { useSite, useText } from '@/lib/site';
-import type { SiteData } from '@/lib/site';
+import { useText } from '@/lib/site';
+import type { SceneService } from '@/scenes/types';
 import JourneyScene from '@/scenes/JourneyScene';
+import { capabilities } from './home-content';
 
-function Scene({ children }: { children: ReactNode }) {
-  const [hasWebGL, setHasWebGL] = useState(false);
+const sceneServices: SceneService[] = capabilities.map((capability) => ({
+  id: capability.number,
+  scene: capability.scene,
+  technologies: [...capability.technologies],
+}));
 
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => {
-      try {
-        const gl = document.createElement('canvas').getContext('webgl2');
-        gl?.getExtension('WEBGL_lose_context')?.loseContext();
-        setHasWebGL(Boolean(gl));
-      } catch {
-        setHasWebGL(false);
-      }
-    });
-    return () => cancelAnimationFrame(frame);
-  }, []);
+function CapabilityText({ index, active }: { index: number; active: boolean }) {
+  const capability = capabilities[index];
+  if (!capability) return null;
 
-  return hasWebGL ? <Suspense fallback={null}>{children}</Suspense> : null;
-}
-
-function ServiceText({ service, active }: { service: SiteData['services'][number]; active: boolean }) {
-  const t = useText();
   return (
     <li className={active ? 'is-active' : ''}>
-      <h2>{(service.short_title || service.title).replaceAll('-', '‑')}</h2>
+      <h2>{capability.title}</h2>
       <div>
-        <h3>{t('home.journey.prefix')}</h3>
-        <p>{service.summary}</p>
-        <ArrowLink to={`/services/${service.slug}`}>{t('home.journey.link')}</ArrowLink>
+        <h3>{capability.number} / 06 · Infrastructure capability</h3>
+        <p>{capability.summary}</p>
+        <ArrowLink to={capability.href}>Explore capability</ArrowLink>
       </div>
     </li>
   );
@@ -42,10 +32,10 @@ function ServiceText({ service, active }: { service: SiteData['services'][number
 
 export default function Journey() {
   const t = useText();
-  const { services } = useSite();
   const section = useRef<HTMLElement | null>(null);
   const [active, setActive] = useState(0);
   const [hasWebGL, setHasWebGL] = useState(false);
+  const count = sceneServices.length;
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
@@ -60,31 +50,34 @@ export default function Journey() {
     return () => cancelAnimationFrame(frame);
   }, []);
 
-  if (!services.length) return null;
-
   if (!hasWebGL) {
-    return <section className="journey-plain" data-theme="light"><ol>{services.map((s) => <ServiceText key={s.id} service={s} active />)}</ol></section>;
+    return (
+      <section className="journey-plain" data-theme="light" aria-label="Infrastructure capability journey">
+        <ol>{capabilities.map((_, index) => <CapabilityText key={capabilities[index]?.number} index={index} active />)}</ol>
+      </section>
+    );
   }
 
-  const goTo = (i: number) => {
-    const el = section.current;
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + scrollY;
-    scrollTo({ top: top + ((el.offsetHeight - innerHeight) * i) / Math.max(services.length - 1, 1), behavior: 'smooth' });
+  const goTo = (index: number) => {
+    const element = section.current;
+    if (!element) return;
+    const top = element.getBoundingClientRect().top + scrollY;
+    scrollTo({
+      top: top + ((element.offsetHeight - innerHeight) * index) / Math.max(count - 1, 1),
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
   };
 
   return (
-    <section className="journey" data-theme="light" ref={section} style={{ '--steps': services.length } as CSSProperties & { '--steps': number }}>
+    <section className="journey" data-theme="light" ref={section} style={{ '--steps': count } as CSSProperties & { '--steps': number }} aria-label="Scroll through ACS infrastructure capabilities">
       <div className="journey-stage">
-        <Scene><JourneyScene services={services} accent={t('settings.accent')} sectionRef={section} onActive={setActive} /></Scene>
+        <Suspense fallback={null}><JourneyScene services={sceneServices} accent={t('settings.accent')} sectionRef={section} onActive={setActive} /></Suspense>
         <div className="journey-shade" />
-        <ol className="journey-text">
-          {services.map((s, i) => <ServiceText key={s.id} service={s} active={i === active} />)}
-        </ol>
-        <div className="journey-nav">
-          {services.map((s, i) => (
-            <button key={s.id} type="button" aria-label={s.title} aria-current={i === active ? 'step' : undefined} onClick={() => goTo(i)}>
-              <span className="visually-hidden">{s.title}</span>
+        <ol className="journey-text">{capabilities.map((capability, index) => <CapabilityText key={capability.number} index={index} active={index === active} />)}</ol>
+        <div className="journey-nav" role="group" aria-label="Select a capability">
+          {capabilities.map((capability, index) => (
+            <button key={capability.number} type="button" aria-label={`${capability.number}: ${capability.title}`} aria-current={index === active ? 'step' : undefined} onClick={() => goTo(index)}>
+              <span className="visually-hidden">{capability.title}</span>
             </button>
           ))}
         </div>

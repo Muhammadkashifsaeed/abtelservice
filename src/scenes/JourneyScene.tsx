@@ -117,8 +117,12 @@ export default function JourneyScene({ services, accent, sectionRef, onActive }:
       camera,
       resize(w, h) {
         const wide = w >= 900;
+        const compact = w < 768;
         // Keeps the model clear of the text: on the right on desktop, in the upper half on phones.
-        distance = wide ? 46 : Math.min(46 + (h / w - 1) * 22, 78);
+        distance = wide ? 46 : compact
+          ? Math.min(40 + Math.max(h / w - 1, 0) * 18, 64)
+          : Math.min(46 + (h / w - 1) * 22, 78);
+        sun.shadow.mapSize.set(compact ? 1024 : 2048, compact ? 1024 : 2048);
         camera.setViewOffset(w, h, wide ? -w * 0.17 : 0, wide ? 0 : h * 0.2, w, h);
       },
       update(time, delta) {

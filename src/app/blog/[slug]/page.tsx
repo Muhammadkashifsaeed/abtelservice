@@ -4,6 +4,7 @@ import BlogPostClient from './BlogPostClient';
 import JsonLd from '@/components/JsonLd';
 import { brand, getArticleSchema, getBreadcrumbSchema } from '@/lib/structured-data';
 import { getCanonicalUrl, getPageSocialMetadata, getSiteUrl } from '@/lib/seo';
+import { getTechnicalArticle, technicalArticles } from '../technical-articles';
 
 const posts = [
   {
@@ -184,7 +185,7 @@ const posts = [
 ];
 
 export function generateStaticParams() {
-  return posts.map((p) => ({ slug: p.slug }));
+  return [...posts.map((p) => ({ slug: p.slug })), ...technicalArticles.map((article) => ({ slug: article.slug }))];
 }
 
 type BlogRouteProps = { params: Promise<{ slug: string }> };
@@ -192,6 +193,20 @@ type BlogRouteProps = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: BlogRouteProps): Promise<Metadata> {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
+  const technicalArticle = getTechnicalArticle(slug);
+  if (technicalArticle) {
+    return {
+      ...getPageSocialMetadata({
+        title: technicalArticle.metaTitle,
+        description: technicalArticle.metaDescription,
+        pathname: `/blog/${slug}`,
+        type: 'article',
+        image: '/og/blog.jpg',
+      }),
+      keywords: [technicalArticle.category, technicalArticle.title, 'data center infrastructure', 'DevOps', 'operational readiness'],
+      robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
+    };
+  }
   if (!post) return { title: 'Blog Post Not Found' };
 
   const description = post.seoDescription || post.text;
@@ -204,17 +219,46 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
       description,
       pathname: `/blog/${slug}`,
       type: 'article',
+      image: post.image,
+      keywords: [post.title, 'ACS insights', 'data center infrastructure', 'DevOps'],
       authors: [post.author],
       publishedTime,
     }),
+    // Preserve prior editorial URLs without indexing outdated agency-focused copy.
+    robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
   };
 }
 
 export default async function BlogPost({ params }: BlogRouteProps) {
   const { slug } = await params;
   const post = posts.find((p) => p.slug === slug);
-  if (!post) notFound();
+  const technicalArticle = getTechnicalArticle(slug);
+  if (!post && !technicalArticle) notFound();
   const pageUrl = getCanonicalUrl(`/blog/${slug}`);
+
+  if (technicalArticle) {
+    return (
+      <>
+        <JsonLd data={{
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: technicalArticle.title,
+          description: technicalArticle.metaDescription,
+          articleSection: technicalArticle.category,
+          mainEntityOfPage: { '@type': 'WebPage', '@id': pageUrl },
+          publisher: { '@type': 'Organization', name: 'Abtel Cloud Services', url: getSiteUrl() },
+        }} />
+        <JsonLd data={getBreadcrumbSchema([
+          { name: 'Home', url: getSiteUrl() },
+          { name: 'Insights', url: getCanonicalUrl('/blog') },
+          { name: technicalArticle.title, url: pageUrl },
+        ])} />
+        <BlogPostClient post={technicalArticle} />
+      </>
+    );
+  }
+
+  if (!post) notFound();
   const datePublished = new Date(post.date).toISOString();
 
   return (
@@ -230,7 +274,7 @@ export default async function BlogPost({ params }: BlogRouteProps) {
       })} />
       <JsonLd data={getBreadcrumbSchema([
         { name: 'Home', url: getSiteUrl() },
-        { name: 'Blog', url: getCanonicalUrl('/blog') },
+        { name: 'Insights', url: getCanonicalUrl('/blog') },
         { name: post.title, url: pageUrl },
       ])} />
       <BlogPostClient post={post} />

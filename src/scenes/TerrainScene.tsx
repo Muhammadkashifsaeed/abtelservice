@@ -13,7 +13,7 @@ const COLS = 300;
 const ROWS = 170;
 
 /** A landscape of data points. One pin rises per phase of the process, joined by a climbing growth line. */
-export default function TerrainScene({ phases, accent, sectionRef }: { phases: Array<{ title: string; text: string }>; accent: string; sectionRef: RefObject<HTMLElement | null> }) {
+export default function TerrainScene({ phases, accent, sectionRef }: { phases: ReadonlyArray<{ title: string; text: string }>; accent: string; sectionRef: RefObject<HTMLElement | null> }) {
   const container = useRef<HTMLDivElement | null>(null);
   const labels = useRef<Array<HTMLSpanElement | null>>([]);
 
@@ -107,7 +107,7 @@ export default function TerrainScene({ phases, accent, sectionRef }: { phases: A
           dots[i].visible = grown > 0;
           if (i > 0) {
             const line = lines[i - 1];
-            const before = pins[i - 1].userData.top;
+            const before = pinTops[i - 1];
             step.copy(top).sub(before);
             line.position.copy(before);
             line.scale.y = Math.max(step.length() * THREE.MathUtils.smoothstep(grown, 0, 0.8), 0.001);

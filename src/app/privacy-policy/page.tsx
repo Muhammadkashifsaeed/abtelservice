@@ -3,64 +3,50 @@ import LegalDocument from '@/components/LegalDocument';
 import { getPageSocialMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  ...getPageSocialMetadata({ title: 'Privacy Policy | ACS', description: 'Learn what information Abtel Cloud Services collects through this website and how to contact us about your privacy.', pathname: '/privacy-policy' }),
+  ...getPageSocialMetadata({ title: 'Privacy Policy | ACS', description: 'How Abtel Cloud Services handles information submitted through its website and project inquiry forms.', pathname: '/privacy-policy', keywords: ['ACS privacy policy', 'website data privacy', 'project inquiry information', 'Abtel Cloud Services privacy'] }),
 };
 
 export default function PrivacyPolicy() {
   return <LegalDocument
     title="Privacy Policy"
-    summary="How Abtel Cloud Services handles information when you visit our website or contact us about a project."
+    summary="How Abtel Cloud Services handles information when you visit this website or contact ACS about an infrastructure project."
     eyebrow="PRIVACY"
     overviewTitle="Your information, clearly explained."
-    topics={["Website forms and project inquiries", "Email, phone, WhatsApp, and text", "Inquiry replies and project update SMS"]}
+    topics={["Information in project inquiries", "Website hosting and embedded forms", "Retention and privacy requests"]}
   >
     <section>
-      <h2>Who this policy covers</h2>
-      <p>This policy applies to the website operated by Abtel Cloud Services (ACS) at abtelservice.vercel.app and to information you provide when you contact us through this website. It does not describe the privacy practices of third-party websites, email providers, or messaging services mentioned on our pages.</p>
+      <h2>Scope and information you provide</h2>
+      <p>This policy describes information handled through the Abtel Cloud Services (ACS) website. Depending on the route and form, an inquiry may include your name, company, role, business email, optional phone number, project type, selected services, project location and phase, target dates, engagement preferences, and project scope or message.</p>
+      <p>The contact and consultation forms on this website prepare a message in your email application addressed to ACS. The website does not transmit those form details when you press its form button; your email provider sends them only if you choose to send the prepared message. Capability detail pages also embed a DigiStartup form widget served from app.digistartup.io. Information submitted there is handled through that third-party service. ACS must confirm the form account, recipient routing, provider role, retention settings, and applicable terms before publication.</p>
     </section>
     <section>
-      <h2>Information you choose to provide</h2>
-      <p>When you use a contact or consultation form, you may provide your name, email address, phone number, the service you are interested in, and the project details you include in your message. A phone number is optional where the form marks it as optional. The form opens your email application to send the message to ACS; the website itself does not submit that form to an ACS database.</p>
-      <p>If you contact us by phone, email, WhatsApp, or text, the information in that conversation is handled by the relevant communication provider as well as by ACS when we receive it.</p>
+      <h2>How information is used</h2>
+      <p>ACS may use information it receives to respond to general inquiries, assess infrastructure project requirements, communicate with prospective clients, coordinate project discussions, maintain business records, and operate or protect its website and services. Website and service improvement should use inquiry data only where appropriate and after management confirms the practice.</p>
     </section>
     <section>
-      <h2>How we use information</h2>
-      <ul>
-        <li>To reply to your question and discuss the service or project you asked about.</li>
-        <li>To coordinate an inquiry or an active project when you have asked us to do so.</li>
-        <li>To operate, maintain, and protect the website and our communications.</li>
-        <li>To meet legal obligations or respond to valid legal requests.</li>
-      </ul>
-      <p>We do not use SMS consent or opt-in information to send promotional texts. ACS text messages are limited to inquiry replies and project updates when you have agreed to receive them.</p>
-    </section>
-    <section>
-      <h2>When information may be shared</h2>
-      <p>We do not share personal information for third parties’ or affiliates’ own marketing, and mobile opt-in or consent information is not shared for promotional purposes. Information may be handled by service providers that help operate our website, email, or communications, and may be disclosed when required by law or needed to protect rights, safety, or the service. Those providers process information for the service they provide.</p>
-      <p>When you use WhatsApp, social media, or another third-party service, that provider’s privacy terms apply to your activity there.</p>
-    </section>
-    <section>
-      <h2>Cookies and technical information</h2>
-      <p>The website code does not add advertising pixels or analytics cookies. When a browser requests a website, hosting and security infrastructure may process basic technical request information to deliver and protect the pages. Your browser may also store information according to the settings of linked third-party services.</p>
-    </section>
-    <section>
-      <h2>Text messages</h2>
-      <p>If you opt in to receive ACS text messages, we use your phone number and consent only to send inquiry replies and project updates. Message frequency varies with your inquiry or project. Message and data rates may apply. Reply <strong>STOP</strong> to opt out or <strong>HELP</strong> for assistance. Mobile opt-in and consent information is not shared for third-party marketing. The Terms and Conditions describe the messaging terms.</p>
+      <h2>Website providers, cookies, and technical information</h2>
+      <p>The repository and deployment configuration identify Vercel as the website hosting platform. Hosting and security systems can process technical request information, such as network and browser details, to serve and protect the site; ACS must confirm the applicable account settings, retention and contractual processing terms. The six capability detail pages load an embedded DigiStartup form and its form script. The provider may process information entered in that widget and may use browser storage or similar technologies under its own practices. Confirm its privacy notice, cookies, routing, retention and data-processing terms before launch.</p>
+      <p>No ACS analytics product, advertising pixel, or analytics tag was found in the inspected application configuration. This is a codebase inspection, not a verification of external deployment settings or third-party widget behavior. When you choose email, telephone, WhatsApp, or a social platform to contact ACS, the relevant provider handles that communication under its own terms.</p>
     </section>
     <section>
       <h2>Retention and security</h2>
-      <p>We keep inquiry and project communications for as long as reasonably needed to respond, manage the work, maintain business records, and meet legal obligations. We use reasonable safeguards for information we handle, but no website, email, or storage method can be guaranteed completely secure.</p>
+      <p>ACS has not provided a confirmed retention schedule for website inquiries or project records. Management must approve the retention periods and deletion process before this policy is published. Providers may retain technical or form data under their own configured terms, which ACS must verify. No online form or communication channel can be represented as completely secure.</p>
     </section>
     <section>
-      <h2>Your choices and privacy requests</h2>
-      <p>You can ask us to correct or delete information you have sent us, or ask a question about how it is used. Depending on your location and applicable law, you may have additional privacy rights. Contact sales@abtelcloudservices.com with your request. We may need to verify your identity before acting and may retain information where the law or a legitimate business record requires it.</p>
+      <h2>Sensitive infrastructure information</h2>
+      <p><strong>Visitors should not submit passwords, credentials, confidential network diagrams, restricted facility details or sensitive infrastructure identifiers through public website forms.</strong> If sensitive project documents need to be shared, contact ACS first to agree an approved secure channel before sending them. No secure transfer channel is identified in the current website configuration.</p>
     </section>
     <section>
-      <h2>Children’s information</h2>
-      <p>This website is intended for businesses and adults. We do not knowingly collect personal information from children under 13 through this website.</p>
+      <h2>Privacy questions and requests</h2>
+      <p>For a privacy question or a request concerning information you provided, contact ACS at <a href="mailto:sales@abtelcloudservices.com">sales@abtelcloudservices.com</a> or <a href="tel:+18004844204">+1 800 484 4204</a>. Applicable procedures and rights depend on the facts and applicable law; ACS should have qualified counsel review its response process before publication.</p>
     </section>
     <section>
-      <h2>Changes and contact</h2>
-      <p>We may update this policy when our website or practices change. The revised version will be posted on this page with an updated date. Questions about this policy can be sent to sales@abtelcloudservices.com or +1 (800) 484-4204. ACS is based in San Antonio, Texas.</p>
+      <h2>Updates and approval status</h2>
+      <p>This draft reflects the application code inspected for the current website. Before publication, ACS management must verify the actual hosting and embedded-form arrangements, email and messaging providers, cookies and tracking, retention and deletion practices, security processes, and the privacy contact details. Qualified legal counsel should review this policy for the company’s operations and applicable jurisdictions. No statement here represents a certification or legal-compliance determination.</p>
+    </section>
+    <section>
+      <h2>Contact and location</h2>
+      <p>Abtel Cloud Services (ACS) lists its contact location as San Antonio, Texas. Contact ACS at <a href="mailto:sales@abtelcloudservices.com">sales@abtelcloudservices.com</a> or <a href="tel:+18004844204">+1 800 484 4204</a>.</p>
     </section>
   </LegalDocument>;
 }

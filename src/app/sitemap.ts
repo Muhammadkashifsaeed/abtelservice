@@ -1,18 +1,12 @@
 import { MetadataRoute } from 'next';
-import { getSiteUrl } from '@/lib/seo';
-import siteData from '@/lib/site.json';
+import { getSiteUrl, isProductionDeployment } from '@/lib/seo';
+import { infrastructureServices } from './services/[slug]/infrastructure-services';
 
 export const dynamic = 'force-static';
 
-const blogSlugs = [
-  { slug: 'the-roi-of-a-professional-website', lastModified: '2025-04-04' },
-  { slug: 'why-diy-website-builders-cost-you-more-in-the-long-run', lastModified: '2025-02-07' },
-  { slug: '5-things-every-small-business-website-needs-in-2025', lastModified: '2025-01-03' },
-];
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  if (!isProductionDeployment()) return [];
   const siteUrl = getSiteUrl();
-  const services = siteData.services.filter((service) => service.is_active !== false);
 
   const staticRoutes = [
     '',
@@ -30,18 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route === '' ? 1 : 0.8,
   }));
 
-  const serviceRoutes = services.map((service) => ({
-    url: `${siteUrl}/services/${service.slug}`,
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }));
+  const serviceRoutes = infrastructureServices.map((service) => ({
+      url: `${siteUrl}/services/${service.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    }));
 
-  const blogRoutes = blogSlugs.map((post) => ({
-    url: `${siteUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.lastModified),
-    changeFrequency: 'monthly' as const,
-    priority: 0.6,
-  }));
-
-  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
+  return [...staticRoutes, ...serviceRoutes];
 }

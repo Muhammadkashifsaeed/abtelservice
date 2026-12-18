@@ -40,7 +40,8 @@ export function useScene<T extends HTMLElement>(canvasRef: RefObject<T | null>, 
     const resize = () => {
       const { clientWidth: w, clientHeight: h } = canvas;
       if (!w || !h) return;
-      renderer.setPixelRatio(Math.min(devicePixelRatio, w < 800 ? 1.5 : 1.75));
+      const pixelRatioLimit = w < 600 ? 1.25 : w < 800 ? 1.5 : 1.75;
+      renderer.setPixelRatio(Math.min(devicePixelRatio, pixelRatioLimit));
       renderer.setSize(w, h, false);
       world.camera.aspect = w / h;
       world.resize?.(w, h);

@@ -31,8 +31,9 @@ export default function Statement() {
 
   return (
     <section className="statement dark" data-theme="dark" id="statement">
+      <p className="eyebrow">Infrastructure delivery</p>
       <p className="statement-text" ref={ref}>{words.map((w, i) => <span key={i}>{w} </span>)}</p>
-      <ArrowLink to="/services" label={t('home.statement.link_label')}>{t('home.statement.link_text')}</ArrowLink>
+      <ArrowLink to="/services" label="Explore capabilities">Explore Capabilities</ArrowLink>
     </section>
   );
 }

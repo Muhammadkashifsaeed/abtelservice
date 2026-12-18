@@ -31,9 +31,8 @@ export function getOrganizationSchema() {
       '@type': 'ContactPoint',
       telephone: siteContent['settings.phone'],
       email: siteContent['settings.email'],
-      contactType: 'customer service',
+      contactType: 'business inquiries',
       availableLanguage: 'English',
-      areaServed: 'United States',
     },
     address: {
       '@type': 'PostalAddress',
@@ -81,7 +80,6 @@ export function getServiceSchema({ title, description, url, image, provider = fu
       url: siteUrl,
       '@id': `${siteUrl}/#organization`,
     },
-    areaServed: 'US',
     availableChannel: {
       '@type': 'ServiceChannel',
       serviceUrl: `${siteUrl}/consultation`,
@@ -122,13 +120,19 @@ export function getArticleSchema({ title, description, url, image, authorName, d
 }
 
 export function getBreadcrumbSchema(items: { name: string; url: string }[]) {
+  const navigationLabels: Record<string, string> = {
+    Services: 'Capabilities',
+    'Our Work': 'Project Experience',
+    Blog: 'Insights',
+  };
+
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: item.name,
+      name: navigationLabels[item.name] ?? item.name,
       item: item.url,
     })),
   };
