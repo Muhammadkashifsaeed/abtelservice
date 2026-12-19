@@ -204,7 +204,6 @@ export async function generateMetadata({ params }: BlogRouteProps): Promise<Meta
         image: '/og/blog.jpg',
       }),
       keywords: [technicalArticle.category, technicalArticle.title, 'data center infrastructure', 'DevOps', 'operational readiness'],
-      robots: { index: false, follow: true, googleBot: { index: false, follow: true } },
     };
   }
   if (!post) return { title: 'Blog Post Not Found' };

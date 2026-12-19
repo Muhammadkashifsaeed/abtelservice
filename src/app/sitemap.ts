@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { getSiteUrl, isProductionDeployment } from '@/lib/seo';
 import { infrastructureServices } from './services/[slug]/infrastructure-services';
+import { technicalArticles } from './blog/technical-articles';
 
 export const dynamic = 'force-static';
 
@@ -30,5 +31,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     }));
 
-  return [...staticRoutes, ...serviceRoutes];
+  const blogRoutes = technicalArticles.map((article) => ({
+      url: `${siteUrl}/blog/${article.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }));
+
+  return [...staticRoutes, ...serviceRoutes, ...blogRoutes];
 }
