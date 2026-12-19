@@ -74,7 +74,7 @@ export default function HomeIntroPreloader() {
       aria-atomic="true"
     >
       <div className="acs-home-intro__content">
-        <Image className="acs-home-intro__favicon" src="/uploads/favinsocnss.svg" width={1448} height={1086} alt="" priority />
+        <Image className="acs-home-intro__favicon" src="/uploads/favinsocnss-v2.svg" width={512} height={384} alt="" priority />
       </div>
     </div>
   );
