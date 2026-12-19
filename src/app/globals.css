@@ -2637,7 +2637,7 @@ html[data-acs-home-intro="pending"] { overflow: hidden; scrollbar-gutter: stable
   inset: 0;
   display: none;
   overflow: hidden;
-  background: var(--ink);
+  background: #000;
   color: #fff;
   pointer-events: auto;
   transition: transform 1500ms cubic-bezier(.76, 0, .18, 1);
@@ -2652,13 +2652,25 @@ html[data-acs-home-intro="pending"] .acs-home-intro { display: grid; place-items
 .acs-home-intro__content {
   display: grid;
   justify-items: center;
-  width: min(164px, calc(100vw - var(--gutter) - var(--gutter)));
+  width: min(180px, calc(100vw - 48px));
 }
-.acs-home-intro__favicon { display: block; width: 144px; height: auto; object-fit: contain; filter: none; box-shadow: none; }
+.acs-home-intro__favicon {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 24px rgb(35 148 224 / 16%));
+  box-shadow: none;
+  animation: acs-loader-arrive 650ms cubic-bezier(.2, .75, .25, 1) both;
+}
+@keyframes acs-loader-arrive {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
 @media (max-width: 600px) {
-  .acs-home-intro__content { width: min(136px, calc(100vw - var(--gutter) - var(--gutter))); }
-  .acs-home-intro__favicon { width: 120px; }
+  .acs-home-intro__content { width: min(160px, calc(100vw - 44px)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .acs-home-intro { transition: none; }
+  .acs-home-intro__favicon { animation: none; }
 }
