@@ -15,7 +15,7 @@
     <style>@media (prefers-reduced-motion: reduce) { animateTransform { display: none; } }</style>
   </defs>
   <rect width="512" height="384" fill="url(#ring-flow)" mask="url(#ring-shape)" />
-  <path fill="#000000" d="M256 192 L512 94 L512 290 Z">
+  <path fill="#000000" d="M256 192 L512 105 L512 279 Z">
     <animateTransform attributeName="transform" type="rotate" from="0 256 192" to="360 256 192" dur="3.6s" calcMode="linear" repeatCount="indefinite" />
   </path>
 </svg>

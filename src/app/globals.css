@@ -2659,7 +2659,7 @@ html[data-acs-home-intro="pending"] .acs-home-intro { display: grid; place-items
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 0 24px rgb(35 148 224 / 16%));
+  filter: none;
   box-shadow: none;
   animation: acs-loader-arrive 650ms cubic-bezier(.2, .75, .25, 1) both;
 }
