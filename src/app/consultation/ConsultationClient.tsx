@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import Script from 'next/script';
 import { ArrowUpRight, CheckCircle2, Info } from 'lucide-react';
-import ProjectInquiryForm from '@/components/ProjectInquiryForm';
 import siteData from '@/lib/site.json';
 import { whatsappLink } from '@/lib/utils';
 
@@ -28,7 +28,26 @@ export default function ConsultationClient() {
           <Link className="phase8-policy-link" href="/privacy-policy">Review the Privacy Policy <ArrowUpRight size={15} aria-hidden="true" /></Link>
         </aside>
         <div className="phase8-project-form-card" id="project-inquiry-form">
-          <ProjectInquiryForm />
+          <iframe
+            src="https://app.digistartup.io/widget/form/wvYspF8AZAmrG8RIU9sB"
+            style={{ width: '100%', height: '1966px', border: 'none', borderRadius: '8px' }}
+            id="inline-wvYspF8AZAmrG8RIU9sB"
+            data-layout='{"id":"INLINE"}'
+            data-trigger-type="alwaysShow"
+            data-trigger-value=""
+            data-activation-type="alwaysActivated"
+            data-activation-value=""
+            data-deactivation-type="neverDeactivate"
+            data-deactivation-value=""
+            data-form-name="Consultation | ACS"
+            data-height="1966"
+            data-layout-iframe-id="inline-wvYspF8AZAmrG8RIU9sB"
+            data-form-id="wvYspF8AZAmrG8RIU9sB"
+            data-cookie-consent="true"
+            data-cookie-consent-provider="auto"
+            title="Consultation | ACS"
+          />
+          <Script src="https://app.digistartup.io/js/form_embed.js" strategy="afterInteractive" />
         </div>
       </section>
     </main>
