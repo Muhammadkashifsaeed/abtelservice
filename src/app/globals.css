@@ -894,13 +894,13 @@ main > .band:last-child, main > .card-grid:last-child { padding-bottom: var(--sp
 .phase8-project-body { display: grid; grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 5vw, 72px); align-items: start; padding: 66px var(--gutter) 110px; background: #f2f6f7; color: #1b2c34; }
 .phase8-project-aside { position: sticky; top: 110px; }
 .phase8-project-aside h2 { max-width: 13ch; margin-top: 15px; font-size: clamp(30px, 3.5vw, 45px); font-weight: 540; line-height: 1.04; letter-spacing: -.05em; }
-.phase8-project-aside > p { max-width: 45ch; margin-top: 15px; color: #63747c; font-size: 13px; line-height: 1.7; }
+.phase8-project-aside > p { max-width: 45ch; margin-top: 15px; color: #52666f; font-size: 16px; line-height: 1.7; }
 .phase8-project-notes { display: grid; gap: 0; margin-top: 29px; border-top: 1px solid #d4dfe3; }
 .phase8-project-notes article { display: grid; grid-template-columns: 27px 1fr; gap: 10px; padding: 15px 0; border-bottom: 1px solid #d4dfe3; }
-.phase8-project-notes article > span { padding-top: 3px; color: #4187a0; font-size: 9px; }
-.phase8-project-notes h3 { color: #243a43; font-size: 12px; font-weight: 620; }
-.phase8-project-notes p { margin-top: 5px; color: #6c7b81; font-size: 10px; line-height: 1.62; }
-.phase8-policy-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 19px; font-size: 10px; text-decoration: none; }
+.phase8-project-notes article > span { padding-top: 3px; color: #4187a0; font-size: 13px; }
+.phase8-project-notes h3 { color: #243a43; font-size: 18px; font-weight: 620; line-height: 1.35; }
+.phase8-project-notes p { margin-top: 7px; color: #52666f; font-size: 16px; line-height: 1.7; }
+.phase8-policy-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 19px; font-size: 15px; text-decoration: none; }
 .phase8-project-form-card { min-width: 0; scroll-margin-top: 24px; }
 .phase8-project-form { padding: clamp(24px, 3.5vw, 46px); }
 .phase8-form-loading { min-height: 240px; padding: 30px; color: #687981; }
@@ -2673,4 +2673,30 @@ html[data-acs-home-intro="pending"] .acs-home-intro { display: grid; place-items
 @media (prefers-reduced-motion: reduce) {
   .acs-home-intro { transition: none; }
   .acs-home-intro__favicon { animation: none; }
+}
+
+/* Keep supporting copy easy to read across the site. */
+.card .muted,
+.rows .muted,
+.work-project-copy p,
+.about-capability-card p,
+.phase6-evidence-card p,
+.phase6-engagement-grid p,
+.phase6-evidence-note p,
+.phase6-mission-grid p,
+.phase6-delivery-list p,
+.service-contact-heading p,
+.service-page .service-offering-card p,
+.service-faq-answer p,
+.capability-summary,
+.capability-outcomes li,
+.engagement-grid p,
+.scope-checklist p,
+.infra-scope-card p,
+.infra-quality-item p,
+.infra-experience-note > p,
+.infra-faq-list details > p,
+.infra-service-cta > p,
+.consultation-service-context p {
+  font-size: 16px;
 }
